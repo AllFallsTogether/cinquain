@@ -11,6 +11,7 @@ export function Footer() {
         <nav aria-label={t("Footer", "Pied de page")}>
           <Link href="/a-propos">{t("About", "À propos")}</Link>
           <Link href="/premium">Premium</Link>
+          <Link href="/nouveautes">{t("What's new", "Nouveautés")}</Link>
           <Link href="/parametres">{t("Settings", "Paramètres")}</Link>
           <Link href="/confidentialite">{t("Privacy", "Confidentialité")}</Link>
           <Link href="/cgv">{t("Terms", "CGV")}</Link>

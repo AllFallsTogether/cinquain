@@ -33,7 +33,7 @@ export function Header() {
       <header className="site-header" data-scrolled={scrolled}>
         <div className="wrap bar">
           <Link href="/" className="brand" aria-label={t(`Cinquain — home. ${doneCount} of 5 games done today.`, `Cinquain — accueil. ${doneCount} jeu(x) sur 5 terminé(s) aujourd'hui.`)}>
-            <Mark size={34} done={today?.done ?? {}} />
+            <Mark size={34} done={today?.done ?? {}} order={today?.order} />
             <span className="brand-name">Cinquain</span>
           </Link>
           <nav className="nav" aria-label={t("Main navigation", "Navigation principale")}>

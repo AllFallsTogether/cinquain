@@ -6,6 +6,9 @@ import { todayState } from "@/lib/server/today";
 import { dayStats } from "@/lib/server/stats";
 import { getT } from "@/lib/i18n/server";
 import { addDays, formatDateLong } from "@/lib/time";
+import { upcomingLineups } from "@/lib/server/daily";
+import { GameIcon } from "@/components/Icons";
+import { gameName } from "@/lib/games/meta";
 
 export const dynamic = "force-dynamic";
 
@@ -23,7 +26,7 @@ export default async function Home() {
           <span className="eyebrow">{formatDateLong(s.date, L)}</span>
         </div>
         <h1>{t("Five games.", "Cinq jeux.")} <span className="accent">{t("One day.", "Un jour.")}</span><br />{t("Everyone plays the same.", "Les mêmes pour tous.")}</h1>
-        <p className="lede">{t("Direction, perception, history, magnitudes and colour. Ten minutes, a score out of 500, and something new learned every day.", "Orientation, perception, histoire, ordres de grandeur et couleur. Dix minutes, un score sur 500, et quelque chose d'appris chaque jour.")}</p>
+        <p className="lede">{t("Places, perception, time, magnitudes and memory. Five short games that change every day, ten minutes, one score out of 500.", "Lieux, perception, temps, grandeurs et mémoire. Cinq jeux courts qui changent chaque jour, dix minutes, un score sur 500.")}</p>
       </section>
 
       <div className="home-grid">
@@ -34,15 +37,26 @@ export default async function Home() {
       <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME} />
 
       <section style={{ marginTop: 44 }}>
-        <h2 style={{ marginBottom: 16 }}>{t("The ritual", "Le rituel")}</h2>
+        <h2 style={{ marginBottom: 16 }}>{t("How it works", "Le principe")}</h2>
         <div className="stat-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
           {[
-            ["🎯", t("Play the five", "Jouez les cinq"), t("One to two minutes each. Identical for every player in the world.", "Une à deux minutes chacun. Identiques pour tous les joueurs.")],
-            ["💡", t("Learn the answer", "Découvrez la réponse"), t("Every round ends with the solution and a surprising fact.", "Chaque manche se termine par la solution et un fait étonnant.")],
-            ["🏆", t("Compare and share", "Comparez et partagez"), t("Score out of 500, daily ranking, friends, streaks — and tomorrow, five new games.", "Score sur 500, classement, amis, séries — et demain, cinq nouveaux jeux.")],
-          ].map(([ico, h, p], i) => (
-            <div key={h} className="stat" style={{ ["--i" as any]: i }}><span style={{ fontSize: "1.8rem" }}>{ico}</span><h3 style={{ margin: "8px 0 4px" }}>{h}</h3><p className="small muted">{p}</p></div>
+            [t("Same for everyone", "Les mêmes pour tous"), t("One game per family, a minute or two each. Every player gets the exact same challenges.", "Un jeu par famille, une à deux minutes chacun. Tous les joueurs ont exactement les mêmes défis.")],
+            [t("A new mix every day", "Un nouveau mélange chaque jour"), t("Eleven games rotate: colours one day, sound the next. The same game never comes back two days running.", "Onze jeux tournent : les couleurs un jour, le son le lendemain. Un même jeu ne revient jamais deux jours de suite.")],
+            [t("Compare, then come back", "Comparez, puis revenez"), t("Score out of 500, daily ranking, friends and streaks. Every answer comes with the real value and some context.", "Score sur 500, classement du jour, amis et séries. Chaque réponse est suivie de la vraie valeur et d'un peu de contexte.")],
+          ].map(([h, p], i) => (
+            <div key={h} className="stat" style={{ ["--i" as any]: i }}><span className="eyebrow">0{i + 1}</span><h3 style={{ margin: "8px 0 4px" }}>{h}</h3><p className="small muted">{p}</p></div>
           ))}
+        </div>
+        <div className="card pad" style={{ marginTop: 18 }}>
+          <div className="eyebrow">{t("Coming up", "À venir")}</div>
+          <div className="upcoming">
+            {upcomingLineups(s.date, 3).map((d) => (
+              <div key={d.date} className="up-day">
+                <span className="small muted">{formatDateLong(d.date, L)}</span>
+                <span className="up-games">{d.order.map((g) => <span key={g} className="chip soft" data-game={g}><GameIcon id={g} width={14} height={14} style={{ color: "var(--g)" }} /> {gameName(g, L)}</span>)}</span>
+              </div>
+            ))}
+          </div>
         </div>
         {s.number > 1 && (
           <p className="muted" style={{ marginTop: 22 }}>

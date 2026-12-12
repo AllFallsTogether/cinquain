@@ -85,6 +85,12 @@ create table if not exists billing_events (
   id text primary key,
   created_at timestamptz not null default now()
 );
+create table if not exists password_resets (
+  token_hash text primary key,
+  player_id text not null references players(id) on delete cascade,
+  expires_at timestamptz not null,
+  used boolean not null default false
+);
 create table if not exists bank_items (
   id text primary key,
   game text not null,

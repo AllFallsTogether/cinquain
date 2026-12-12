@@ -77,3 +77,11 @@ Configuration : voir [06-deploiement.md](06-deploiement.md#paiement-stripe).
 | Revenu publicitaire | ≈ 1 à 3 € RPM sur les pages accueil/résultats (très variable) |
 
 Suivre aussi un indicateur **de santé** : la part de joueurs qui terminent en moins de 15 min. Si le temps passé explose, c'est un signal à surveiller, pas une victoire.
+
+## Mise à jour v3
+
+- **Bonus Premium** : 3 jeux **qui ne sont pas dans l'édition du jour** (et non plus des variantes des mêmes jeux). L'abonné joue donc 8 jeux différents par jour.
+- **Profil** : personnage composable. Les options de base sont gratuites ; davantage de coiffures, couleurs, yeux, bouches et accessoires sont réservés à Premium.
+- **Bannières** : 16 au total, dont 4 gratuites, 8 Premium et 4 à gagner avec un badge.
+- **Nouveauté visible** : l'accueil annonce les 3 prochaines éditions, et une page `/nouveautes` liste les mises à jour.
+- **Stratégie long terme** (pubs, calendrier des mises à jour, nouveaux jeux, exploitation) : voir [10](10-long-terme-pubs-maj.md).

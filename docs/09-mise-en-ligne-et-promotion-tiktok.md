@@ -220,3 +220,16 @@ Rythme : **1 vidéo par jour** au minimum, à heure fixe. Testez 12 h 30 et 19 h
 - Pas d'achat d'abonnés ou de vues : l'algorithme le détecte et coupe la portée.
 - Pas de réutilisation de musiques non autorisées hors de la bibliothèque TikTok, surtout en compte Business.
 - Ne pas montrer les réponses du **jour même** avant la fin de la journée : ça gâche le jeu des autres. Utilisez des éditions passées ou des questions dédiées aux vidéos.
+
+## Mise à jour v3 : formats TikTok pour les nouveaux jeux
+
+La rotation donne une **raison de publier chaque jour** : « Le jeu du jour est… ». Le soir, l'accueil annonce aussi les éditions des jours suivants.
+
+| Format | Jeu | Accroche | Pourquoi ça marche |
+|---|---|---|---|
+| « Chante la note » | Diapason | Le son joue 2 s. Le créateur tente de le fredonner, puis l'accordeur montre l'écart en cents | Défi sonore ; les duos et les réactions fonctionnent très bien |
+| « Pose l'épingle » | Globe | « Où est Ulan Bator ? » Le globe tourne, l'épingle tombe, et l'écran affiche « 412 km » | Ce format très visuel provoque des commentaires du type « j'aurais fait mieux » |
+| « Tu retiens combien de notes ? » | Écho | Une suite de 8 notes. « Commente ton score » | Format de défi, facile à rejouer |
+| « Quelle année ? » | Millésime | 3 événements, et un compte à rebours avant chaque réponse | Fonctionne en série (« partie 2 demain ») |
+| « Lequel est le plus grand ? » | Duel | « Le poids de la tour Eiffel ou celui de toutes les fourmis de Paris ? » | Les comparaisons absurdes se partagent |
+| « Nouveau jeu lundi » | — | Teasing d'un futur jeu, flouté | Crée un rendez-vous, voir [10](10-long-terme-pubs-maj.md#102-calendrier-de-mises-à-jour-conseillé) |

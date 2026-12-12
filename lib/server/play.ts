@@ -1,10 +1,10 @@
 import "server-only";
 import { randomBytes } from "node:crypto";
-import { BONUS_ORDER, GAMES, GAME_ORDER, type GameId } from "../games";
+import { GAMES, type GameId } from "../games";
 import { titleFor } from "../games/meta";
 import type { Locale } from "../i18n";
 import { editionDate, rankedWindowOpen } from "../time";
-import { getOrCreateDay, publicDay, type DayRecord } from "./daily";
+import { dayBonusOrder, dayOrder, getOrCreateDay, publicDay, type DayRecord } from "./daily";
 import { q } from "./db";
 import { isPremium } from "./premium";
 
@@ -21,7 +21,7 @@ export interface GameState { rounds: RoundState[]; done: boolean; score: number 
 export const gameScore = (rounds: { acc: number | null; done: boolean }[]) =>
   rounds.every((r) => r.done) ? Math.round((100 * rounds.reduce((s, r) => s + (r.acc ?? 0), 0)) / rounds.length) : null;
 
-export const gamesFor = (mode: Mode) => (mode === "bonus" ? BONUS_ORDER : GAME_ORDER);
+export const gamesFor = (day: DayRecord, mode: Mode) => (mode === "bonus" ? dayBonusOrder(day.payload) : dayOrder(day.payload));
 const contentFor = (day: DayRecord, mode: Mode) => (mode === "bonus" ? day.payload.bonus ?? {} : day.payload.games) as Record<GameId, any>;
 
 async function loadRows(playerId: string | null, date: string, mode: Mode) {
@@ -34,7 +34,7 @@ async function loadRows(playerId: string | null, date: string, mode: Mode) {
 function buildProgress(day: DayRecord, mode: Mode, plays: PlayRow[], L: Locale) {
   const progress = {} as Record<GameId, GameState>;
   const content = contentFor(day, mode);
-  for (const id of gamesFor(mode)) {
+  for (const id of gamesFor(day, mode)) {
     const full = content[id];
     const mod = GAMES[id];
     const rounds: RoundState[] = [];
@@ -69,7 +69,7 @@ export async function getState(playerId: string | null, date: string, requested:
   if (mode === "practice" && date === today) mode = "daily"; // pas d'entraînement sur l'édition du jour
   const { plays, run } = mode === "daily" ? dailyRows : await loadRows(playerId, date, mode);
   const progress = buildProgress(day, mode, plays, L);
-  const order = gamesFor(mode);
+  const order = gamesFor(day, mode);
   const finished = order.every((g) => progress[g].done);
   const total = order.reduce((s, g) => s + (progress[g].score ?? 0), 0);
   return {
@@ -95,7 +95,7 @@ async function guard(playerId: string, date: string, mode: Mode, L: Locale) {
 }
 
 function checkOrder(day: DayRecord, mode: Mode, plays: PlayRow[], game: GameId, round: number, L: Locale) {
-  if (!gamesFor(mode).includes(game)) throw new PlayError("game", L === "fr" ? "Jeu indisponible dans ce mode." : "Game not available in this mode.");
+  if (!gamesFor(day, mode).includes(game)) throw new PlayError("game", L === "fr" ? "Jeu indisponible dans ce mode." : "Game not available in this mode.");
   const n = GAMES[game].rounds(contentFor(day, mode)[game]);
   if (!Number.isInteger(round) || round < 0 || round >= n) throw new PlayError("round", L === "fr" ? "Manche invalide." : "Invalid round.");
   for (let r = 0; r < round; r++) if (!plays.find((p) => p.game === game && p.round === r && p.done)) throw new PlayError("order", L === "fr" ? "Terminez d'abord la manche précédente." : "Finish the previous round first.", 409);

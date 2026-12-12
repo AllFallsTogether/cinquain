@@ -1,8 +1,8 @@
 import { body, fail, handle, json } from "@/lib/server/http";
 import { isAdmin } from "@/lib/server/admin";
 import { q } from "@/lib/server/db";
-import { ensureDays, generateGame, getOrCreateDay, MAX_FUTURE_DAYS, readDay, verifyPayload, type DayPayload } from "@/lib/server/daily";
-import { GAMES, GAME_ORDER, isGameId } from "@/lib/games";
+import { dayOrder, ensureDays, generateGame, getOrCreateDay, MAX_FUTURE_DAYS, readDay, verifyPayload, type DayPayload } from "@/lib/server/daily";
+import { GAMES, isGameId } from "@/lib/games";
 import { addDays, editionDate, isValidDate } from "@/lib/time";
 
 async function playsCount(date: string) {
@@ -57,6 +57,7 @@ export async function POST(req: Request) {
         const plays = await playsCount(date);
         if (plays[game]) return fail("played", `${plays[game]} joueur(s) ont déjà commencé ce jeu : modification bloquée.`, 409);
         const day = await getOrCreateDay(date);
+        if (!dayOrder(day.payload).includes(game)) return fail("lineup", "Ce jeu ne fait pas partie de cette édition.", 409);
         let full: unknown;
         if (b.action === "reroll") full = await generateGame(date, game, `reroll-${Date.now()}`);
         else {

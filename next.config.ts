@@ -3,6 +3,9 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   serverExternalPackages: ["@electric-sql/pglite", "postgres"],
   poweredByHeader: false,
+  // pas de fichiers générés automatiquement dans le dépôt
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   outputFileTracingIncludes: { "/api/og/**": ["./assets/fonts/**"] },
   async headers() {
     return [

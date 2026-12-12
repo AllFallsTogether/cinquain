@@ -34,10 +34,8 @@ const check = (c, l) => { console.log(`${c ? '✓' : '✗'} ${l}`); if (!c) erro
   const tiles = await p.locator('.tile').count();
   check(tiles === 3, 'trois jeux bonus');
   await p.locator('.tile').first().click(); await p.click('button:has-text("C\'est parti")');
-  const dial = await p.waitForSelector('.dial-wrap'); const bb = await dial.boundingBox();
-  await p.mouse.click(bb.x + bb.width * 0.7, bb.y + bb.height * 0.3);
-  await p.click('button:has-text("Valider ce cap")'); await p.waitForSelector('.verdict');
-  check(true, 'manche bonus jouée');
+  await p.waitForSelector('.prompt');
+  check(true, 'jeu bonus ouvert (les trois jeux bonus sont joués en entier par play.js avec BONUS=1)');
   // Profil : options Premium, bio, sauvegarde
   await p.goto(BASE + '/profil');
   await p.fill('#nick', 'Lyra' + (Date.now() % 10000));

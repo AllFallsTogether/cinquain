@@ -1,4 +1,4 @@
-import type { GameId } from "./types";
+import { familyOf, type Family, type GameId } from "./types";
 import type { Locale } from "../i18n";
 
 interface MetaText { name: string; skill: string; tagline: string; rules: string[]; steps: [string, string, string] }
@@ -43,7 +43,7 @@ export const GAMES_META: Record<GameId, Meta> = {
       steps: ["Une question folle", "Glissez entre les puissances de dix", "À quel point étiez-vous proche ?"] },
   },
   prisme: {
-    color: "var(--c-prisme)", emoji: "🎨", square: "🟪", rounds: 3,
+    color: "var(--c-prisme)", emoji: "🎨", square: "🟦", rounds: 3,
     en: { name: "Prism", skill: "Colour memory", tagline: "See a colour for a heartbeat. Mix it back from memory.",
       rules: ["A colour appears for a few seconds, once.", "Recreate it with the hue strip and the colour pad.", "The closer to the eye, the more points."],
       steps: ["A colour flashes", "Remember it…", "Mix it back"] },
@@ -51,7 +51,71 @@ export const GAMES_META: Record<GameId, Meta> = {
       rules: ["Une couleur apparaît quelques secondes, une seule fois.", "Recréez-la avec la bande de teintes et le nuancier.", "Plus elle est fidèle à l'œil, plus vous marquez."],
       steps: ["Une couleur apparaît", "Retenez-la…", "Recréez-la"] },
   },
+  globe: {
+    color: "var(--c-globe)", emoji: "🌍", square: "🟩", rounds: 3,
+    en: { name: "Globe", skill: "Geography", tagline: "Spin the planet. Drop the pin.",
+      rules: ["A city is named.", "Spin the globe and tap where you think it is — no borders, no labels.", "Within 75 km scores in full."],
+      steps: ["A city is named", "Spin the globe", "Drop your pin"] },
+    fr: { name: "Globe", skill: "Géographie", tagline: "Faites tourner la planète. Plantez l'épingle.",
+      rules: ["Une ville est annoncée.", "Faites tourner le globe et touchez l'endroit où elle se trouve : ni frontières, ni noms.", "À moins de 75 km, le score est plein."],
+      steps: ["Une ville est annoncée", "Faites tourner le globe", "Plantez l'épingle"] },
+  },
+  diapason: {
+    color: "var(--c-diapason)", emoji: "🎵", square: "🟦", rounds: 3,
+    en: { name: "Pitch", skill: "Pitch memory", tagline: "Hear a tone once. Tune it back by ear.",
+      rules: ["A tone plays — you can hear it twice at most.", "Slide to retune it: the slider plays your own tone.", "Within a semitone already scores well."],
+      steps: ["Listen to the tone", "Slide to tune", "Compare the hertz"] },
+    fr: { name: "Diapason", skill: "Mémoire des sons", tagline: "Un son, une fois. Retrouvez sa hauteur à l'oreille.",
+      rules: ["Un son est joué : deux écoutes au maximum.", "Glissez pour le reproduire : le curseur joue votre propre son.", "À un demi-ton près, c'est déjà un bon score."],
+      steps: ["Écoutez le son", "Glissez pour l'accorder", "Comparez les hertz"] },
+  },
+  millesime: {
+    color: "var(--c-millesime)", emoji: "📅", square: "🟨", rounds: 3,
+    en: { name: "Vintage", skill: "Dates", tagline: "One event, one year. How close can you get?",
+      rules: ["An event is named.", "Set the year you think it happened.", "The tolerance grows with age: a recent date must be precise."],
+      steps: ["An event is named", "Set the year", "See how far off you were"] },
+    fr: { name: "Millésime", skill: "Dates", tagline: "Un événement, une année. À combien près ?",
+      rules: ["Un événement est annoncé.", "Indiquez l'année où il a eu lieu.", "La tolérance grandit avec l'ancienneté : une date récente doit être précise."],
+      steps: ["Un événement est annoncé", "Réglez l'année", "Mesurez l'écart"] },
+  },
+  duel: {
+    color: "var(--c-duel)", emoji: "⚖️", square: "🟥", rounds: 3,
+    en: { name: "Duel", skill: "Comparison", tagline: "Two quantities face off. Which wins — and by how much?",
+      rules: ["Two questions, each with a hidden number.", "Pick the larger one.", "Then say by how much: the right gap doubles your points."],
+      steps: ["Two quantities", "Pick the larger", "Guess the gap"] },
+    fr: { name: "Duel", skill: "Comparaison", tagline: "Deux grandeurs s'affrontent. Laquelle gagne, et de combien ?",
+      rules: ["Deux questions, chacune cache un nombre.", "Choisissez la plus grande.", "Puis l'écart : le bon écart double vos points."],
+      steps: ["Deux grandeurs", "Choisissez la plus grande", "Estimez l'écart"] },
+  },
+  mosaique: {
+    color: "var(--c-mosaique)", emoji: "▦", square: "🟪", rounds: 3,
+    en: { name: "Mosaic", skill: "Visual memory", tagline: "A pattern lights up. Rebuild it from memory.",
+      rules: ["Some tiles light up for a few seconds.", "Tap the same tiles back.", "Every wrong tile costs a right one."],
+      steps: ["Tiles light up", "Remember the pattern", "Rebuild it"] },
+    fr: { name: "Mosaïque", skill: "Mémoire visuelle", tagline: "Un motif s'allume. Reconstruisez-le de mémoire.",
+      rules: ["Des cases s'allument quelques secondes.", "Touchez les mêmes cases.", "Chaque case fausse annule une case juste."],
+      steps: ["Des cases s'allument", "Retenez le motif", "Reconstruisez-le"] },
+  },
+  echo: {
+    color: "var(--c-echo)", emoji: "◉", square: "🟪", rounds: 3,
+    en: { name: "Echo", skill: "Sequence memory", tagline: "Lights and notes in a row. Play them back.",
+      rules: ["Five pads play a sequence, light and sound.", "Play it back in the same order.", "It works muted too: follow the lights."],
+      steps: ["Watch the sequence", "Hold it in mind", "Play it back"] },
+    fr: { name: "Écho", skill: "Mémoire des suites", tagline: "Des lumières et des notes. Rejouez-les.",
+      rules: ["Cinq touches jouent une suite, en lumière et en son.", "Rejouez-la dans le même ordre.", "Sans le son aussi : suivez les lumières."],
+      steps: ["Regardez la suite", "Gardez-la en tête", "Rejouez-la"] },
+  },
 };
+
+/** Familles : nom et carré de partage communs à tous leurs jeux. */
+export const FAMILY_META: Record<Family, { square: string; en: string; fr: string }> = {
+  lieux: { square: "🟩", en: "Places", fr: "Lieux" },
+  perception: { square: "🟦", en: "Perception", fr: "Perception" },
+  temps: { square: "🟨", en: "Time", fr: "Temps" },
+  grandeurs: { square: "🟥", en: "Magnitudes", fr: "Grandeurs" },
+  memoire: { square: "🟪", en: "Memory", fr: "Mémoire" },
+};
+export const familyName = (g: GameId, L: Locale) => FAMILY_META[familyOf(g)][L];
 
 export const gameMeta = (g: GameId, L: Locale) => ({ ...GAMES_META[g], ...GAMES_META[g][L] });
 export const gameName = (g: GameId, L: Locale) => GAMES_META[g][L].name;

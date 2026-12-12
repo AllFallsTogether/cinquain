@@ -66,6 +66,12 @@ Mettre un proxy HTTPS devant (Caddy ou Traefik) ; il doit transmettre `X-Forward
 
 Avec PGlite, une seule instance doit accéder au volume `/data` ; pour plusieurs instances, utiliser `DATABASE_URL`. Sauvegarde : copie du volume (PGlite) ou `pg_dump` (Postgres).
 
+## E-mails, surveillance, publicité (v3)
+
+- **E-mails** (mot de passe oublié) : créer un compte [Resend](https://resend.com) et vérifier le domaine (enregistrements DNS fournis par Resend). Renseigner ensuite `RESEND_API_KEY` et `MAIL_FROM`. Sans clé en production, aucun e-mail ne part et le lien n'est pas envoyé. En développement, le lien s'affiche dans la console du serveur.
+- **Surveillance** : surveiller `https://votre-domaine/api/health`, qui renvoie 200 si tout va bien et 503 si la base est en panne. Le champ `daysAhead` indique combien de jours sont déjà générés.
+- **Publicité** : `/ads.txt` est servi automatiquement dès que `NEXT_PUBLIC_ADSENSE_CLIENT` est défini. La CMP est obligatoire, voir [10](10-long-terme-pubs-maj.md#103-publicité).
+
 ## Checklist avant ouverture publique
 
 - [ ] `SEED_SECRET`, `ADMIN_PASSWORD`, `CRON_SECRET` forts et confidentiels.
@@ -77,3 +83,6 @@ Avec PGlite, une seule instance doit accéder au volume `/data` ; pour plusieurs
 - [ ] Stripe en clés live, webhook vérifié (un abonnement test puis résiliation), `BILLING_DEMO` absent.
 - [ ] CGV (`/cgv`) relues et complétées ; CMP active si AdSense.
 - [ ] Traductions anglaises des contenus relues par un anglophone.
+- [ ] `RESEND_API_KEY` et `MAIL_FROM` renseignés ; tester « Mot de passe oublié » sur un vrai compte.
+- [ ] `/api/health` surveillé (alerte si 503 ou si `daysAhead` < 3).
+- [ ] Les 21 jours relus couvrent les nouveaux jeux (aperçus dans `/admin`).

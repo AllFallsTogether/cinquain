@@ -1,15 +1,19 @@
 import "server-only";
-import { BONUS_ORDER, GAMES, GAME_ORDER, repeatWindow, type GameId } from "../games";
+import { GAMES, LEGACY_ORDER, bankGame, repeatWindow, type GameId } from "../games";
+import { bonusFor, lineupFor } from "../games/lineup";
 import type { Locale } from "../i18n";
 import { createRng } from "../rng";
 import { addDays, editionDate, editionNumber, isValidDate } from "../time";
 import { q } from "./db";
 
 export interface DayPayload {
-  version: 1 | 2;
-  games: Record<GameId, any>;
-  used: Record<GameId, string[]>;
-  /** Défis bonus (Premium) : jeux à contenu illimité, générés avec un autre sel. */
+  version: 1 | 2 | 3;
+  /** Les cinq jeux de l'édition (un par famille), dans l'ordre de jeu. Absent avant la v3 : LEGACY_ORDER. */
+  order?: GameId[];
+  /** Les trois défis bonus (jeux absents de l'édition). */
+  bonusOrder?: GameId[];
+  games: Partial<Record<GameId, any>>;
+  used: Partial<Record<GameId, string[]>>;
   bonus?: Partial<Record<GameId, any>>;
 }
 export interface DayRecord { date: string; number: number; payload: DayPayload; status: string; notes: string | null }
@@ -23,42 +27,53 @@ function seedSecret() {
   return s || "dev-seed";
 }
 
+export const dayOrder = (p: DayPayload): GameId[] => p.order ?? LEGACY_ORDER;
+export const dayBonusOrder = (p: DayPayload): GameId[] =>
+  p.bonusOrder ?? (p.bonus ? (Object.keys(p.bonus) as GameId[]).filter((g) => GAMES[g]) : []);
+
 async function bankFor(game: GameId): Promise<unknown[]> {
-  const rows = await q<{ data: unknown }>("select data from bank_items where game = $1 and active order by created_at", [game]);
+  const rows = await q<{ data: unknown }>("select data from bank_items where game = $1 and active order by created_at", [bankGame(game)]);
   return rows.map((r) => r.data);
 }
 
+/**
+ * Contenus déjà servis récemment, TOUS jeux confondus (les identifiants sont préfixés par le jeu) :
+ * Frise et Millésime partagent les événements, Échelle et Duel les grandeurs, Boussole et Globe les villes.
+ */
 async function recentlyUsed(date: string, game: GameId, extraCount: number): Promise<Set<string>> {
   const win = repeatWindow(game, extraCount);
   if (!win) return new Set();
-  const rows = await q<{ used: string[] | null }>(
-    "select payload->'used'->$3::text as used from days where date < $1::date and date >= $2::date",
-    [date, addDays(date, -win), game],
+  const rows = await q<{ used: Record<string, string[]> | null }>(
+    "select payload->'used' as used from days where date < $1::date and date >= $2::date",
+    [date, addDays(date, -win)],
   );
-  return new Set(rows.flatMap((r) => r.used ?? []));
+  return new Set(rows.flatMap((r) => Object.values(r.used ?? {}).flat()));
 }
 
-export async function generateGame(date: string, game: GameId, salt = "") {
+export async function generateGame(date: string, game: GameId, salt = "", sameDay: string[] = []) {
   const extra = await bankFor(game);
-  const full = GAMES[game].generate({
+  const recent = await recentlyUsed(date, game, extra.length);
+  for (const x of sameDay) recent.add(x);
+  return GAMES[game].generate({
     date, rng: createRng(`${seedSecret()}|${date}|${game}${salt ? "|" + salt : ""}`),
-    recentlyUsed: await recentlyUsed(date, game, extra.length), extraBank: extra,
+    recentlyUsed: recent, extraBank: extra,
   });
-  return full;
 }
 
 export async function buildPayload(date: string): Promise<DayPayload> {
-  const games = {} as Record<GameId, any>, used = {} as Record<GameId, string[]>;
-  for (const id of GAME_ORDER) {
+  const order = lineupFor(seedSecret(), date);
+  const games: DayPayload["games"] = {}, used: DayPayload["used"] = {};
+  for (const id of order) {
     games[id] = await generateGame(date, id);
     used[id] = GAMES[id].usedItems(games[id]);
   }
-  return { version: 2, games, used, bonus: await buildBonus(date) };
+  const bonusOrder = bonusFor(seedSecret(), date, order);
+  return { version: 3, order, bonusOrder, games, used, bonus: await buildBonus(date, bonusOrder, Object.values(used).flat() as string[]) };
 }
 
-async function buildBonus(date: string) {
-  const bonus: Partial<Record<GameId, any>> = {};
-  for (const id of BONUS_ORDER) bonus[id] = await generateGame(date, id, "bonus");
+async function buildBonus(date: string, ids: GameId[], sameDay: string[], existing: DayPayload["bonus"] = {}) {
+  const bonus: Partial<Record<GameId, any>> = { ...existing };
+  for (const id of ids) if (!bonus[id]) bonus[id] = await generateGame(date, id, "bonus", sameDay);
   return bonus;
 }
 
@@ -84,20 +99,24 @@ export async function getOrCreateDay(date: string): Promise<DayRecord> {
 }
 
 /**
- * Mise à niveau d'une journée figée par une version antérieure (jeu ajouté, défis bonus) :
- * on complète sans jamais modifier un jeu existant.
+ * Mise à niveau d'une journée figée par une version antérieure : on fixe sa composition
+ * (LEGACY_ORDER pour les éditions d'avant la rotation) et on complète les défis bonus,
+ * sans jamais modifier un jeu déjà servi.
  */
 async function upgradeDay(day: DayRecord): Promise<DayRecord> {
-  const missing = GAME_ORDER.filter((g) => !day.payload.games?.[g]);
-  const needsBonus = !day.payload.bonus || BONUS_ORDER.some((g) => !day.payload.bonus![g]);
-  if (!missing.length && !needsBonus) return day;
-  const payload = { ...day.payload, games: { ...day.payload.games }, used: { ...day.payload.used } };
+  const p = day.payload;
+  const order = dayOrder(p);
+  const missing = order.filter((g) => !p.games?.[g]);
+  const bonusOrder = p.bonusOrder ?? bonusFor(seedSecret(), day.date, order);
+  const needsBonus = bonusOrder.some((g) => !p.bonus?.[g]);
+  if (p.version === 3 && p.order && p.bonusOrder && !missing.length && !needsBonus) return day;
+  const payload: DayPayload = { ...p, order, bonusOrder, games: { ...p.games }, used: { ...p.used } };
   for (const g of missing) {
     payload.games[g] = await generateGame(day.date, g);
     payload.used[g] = GAMES[g].usedItems(payload.games[g]);
   }
-  if (needsBonus) payload.bonus = { ...(await buildBonus(day.date)), ...(day.payload.bonus ?? {}) };
-  payload.version = 2;
+  payload.bonus = await buildBonus(day.date, bonusOrder, Object.values(payload.used).flat() as string[], p.bonus ?? {});
+  payload.version = 3;
   await q("update days set payload = $2::jsonb, updated_at = now() where date = $1::date", [day.date, JSON.stringify(payload)]);
   return { ...day, payload };
 }
@@ -116,7 +135,7 @@ export async function ensureDays(from: string, count: number) {
 
 export function verifyPayload(p: DayPayload) {
   const warnings: string[] = [];
-  for (const id of GAME_ORDER) {
+  for (const id of dayOrder(p)) {
     try { warnings.push(...GAMES[id].verify(p.games[id]).map((w) => `[${id}] ${w}`)); }
     catch (e) { warnings.push(`[${id}] contenu illisible : ${(e as Error).message}`); }
   }
@@ -125,8 +144,21 @@ export function verifyPayload(p: DayPayload) {
 
 export function publicDay(day: DayRecord, L: Locale, bonus = false) {
   const games = {} as Record<GameId, unknown>;
-  const order = bonus ? BONUS_ORDER : GAME_ORDER;
+  const order = bonus ? dayBonusOrder(day.payload) : dayOrder(day.payload);
   const src = bonus ? day.payload.bonus ?? {} : day.payload.games;
   for (const id of order) games[id] = GAMES[id].toPublic(src[id], L);
-  return { date: day.date, number: day.number, games };
+  return { date: day.date, number: day.number, games, lineup: dayOrder(day.payload) };
+}
+
+/** Prochain jour (après `from`) où un jeu figure dans l'édition : la composition est déterministe. */
+export function nextAppearance(game: GameId, from: string): string | null {
+  for (let i = 1; i <= 14; i++) { const d = addDays(from, i); if (lineupFor(seedSecret(), d).includes(game)) return d; }
+  return null;
+}
+/** Composition des prochains jours (jeux seulement, jamais les contenus). */
+export const upcomingLineups = (from: string, n: number) => Array.from({ length: n }, (_, i) => ({ date: addDays(from, i + 1), order: lineupFor(seedSecret(), addDays(from, i + 1)) }));
+/** Composition d'une journée sans la générer : celle figée en base si elle existe (éditions v1/v2 comprises), sinon la rotation. */
+export async function lineupOf(date: string): Promise<GameId[]> {
+  const day = await readDay(date);
+  return day ? dayOrder(day.payload) : lineupFor(seedSecret(), date);
 }

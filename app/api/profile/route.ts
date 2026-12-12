@@ -45,7 +45,9 @@ export async function POST(req: Request) {
     }
     if ("avatar" in b) {
       const a = normalizeAvatar(b.avatar);
-      if (!avatarAllowed(a, premium)) return fail("premium", t("These options are part of Premium.", "Ces options font partie de Premium."), 402);
+      const st = await playerStats(pid, (await getT()).L);
+      const badges = (st?.badges ?? []).filter((x) => x.unlocked).map((x) => x.id);
+      if (!avatarAllowed(a, premium, badges)) return fail("premium", t("These options are part of Premium.", "Ces options font partie de Premium."), 402);
       set("avatar", JSON.stringify(a), "::jsonb");
     }
     if ("bio" in b) {

@@ -8,7 +8,7 @@ import type { Prefs } from "@/lib/prefs";
 import { setFxPrefs } from "@/lib/fx";
 import type { Avatar } from "@/lib/progression";
 
-export interface TodayProgress { date: string; done: Partial<Record<GameId, boolean>>; total: number }
+export interface TodayProgress { date: string; order: GameId[]; done: Partial<Record<GameId, boolean>>; total: number }
 export interface Me { name: string; avatar: Avatar; premium: boolean; streak: number; level: number; levelProgress: number; xpToNext: number; playedToday: boolean; hasAccount: boolean }
 
 interface Ctx {

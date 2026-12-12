@@ -7,6 +7,8 @@ import { compassName, angleDiff } from "@/lib/games/geo";
 import { Verdict, type GameUIProps } from "./shared";
 import { useT } from "../AppProvider";
 import { sfx, haptic } from "@/lib/fx";
+import { geoInterpolate } from "d3-geo";
+import { GlobeView } from "./GlobeView";
 
 const R = 150; // rayon du cadran (unités SVG)
 
@@ -152,6 +154,13 @@ export function BoussoleGame({ pub, gs, round, date, mode, submit, onNext, isLas
           </div>
         </>
       ) : (
+        <>
+        <div className="globe-reveal">
+          <GlobeView size={300} label={t(`Shortest route from ${r.from.name} to ${r.to.name} on the globe`, `Plus court chemin de ${r.from.name} à ${r.to.name} sur le globe`)}
+            route={[reveal.from, reveal.to]} markers={[{ ...reveal.from, kind: "origin" }, { ...reveal.to, kind: "truth" }]}
+            focus={(() => { const [lon, lat] = geoInterpolate([reveal.from.lon, reveal.from.lat], [reveal.to.lon, reveal.to.lat])(0.5); return { lat, lon }; })()} />
+          <p className="tiny muted center">{t("The real shortest path, on a round Earth. Drag to explore.", "Le vrai plus court chemin, sur une Terre ronde. Glissez pour explorer.")}</p>
+        </div>
         <Verdict acc={st.acc ?? 0} onNext={onNext} isLast={isLast} community={community[round]} fresh={fresh}
           nearMiss={err > 2 && err <= 6 ? t(`So close — only ${Math.round(err)}° off!`, `Si près : seulement ${Math.round(err)}° d'écart !`) : null}
           extra={<p className="small" style={{ marginTop: 10 }}>
@@ -160,6 +169,7 @@ export function BoussoleGame({ pub, gs, round, date, mode, submit, onNext, isLas
           </p>}>
           {reveal.context}
         </Verdict>
+        </>
       )}
     </div>
   );

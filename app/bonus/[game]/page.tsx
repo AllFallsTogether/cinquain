@@ -1,6 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 import { GameScreen } from "@/components/GameScreen";
-import { isGameId, BONUS_ORDER } from "@/lib/games";
+import { isGameId } from "@/lib/games";
 import { gameName } from "@/lib/games/meta";
 import { getState } from "@/lib/server/play";
 import { readPlayerId } from "@/lib/server/player";
@@ -16,9 +16,10 @@ export async function generateMetadata({ params }: { params: Promise<{ game: str
 
 export default async function Page({ params }: { params: Promise<{ game: string }> }) {
   const { game } = await params;
-  if (!isGameId(game) || !BONUS_ORDER.includes(game)) notFound();
+  if (!isGameId(game)) notFound();
   const pid = await readPlayerId();
   if (!(await isPremium(pid))) redirect("/bonus");
   const state = await getState(pid, editionDate(), "bonus", await getLocale());
+  if (!state.order.includes(game)) notFound();
   return <GameScreen initial={state} game={game} base="/bonus" />;
 }

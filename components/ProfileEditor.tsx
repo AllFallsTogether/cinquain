@@ -3,12 +3,12 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { api, ApiError } from "@/lib/client";
-import { AVATAR_COLORS, AVATAR_GLYPHS, BANNERS, FRAMES, FREE_BANNERS, FREE_COLORS, FREE_FRAMES, FREE_GLYPHS, levelName, type Avatar as A } from "@/lib/progression";
+import { AVATAR_COLORS, AVATAR_GLYPHS, BADGES, BANNERS, BANNER_UNLOCK, FACE_PARTS, FRAMES, FREE_COLORS, FREE_FACE, FREE_FRAMES, FREE_GLYPHS, HAIR_COLORS, SKINS, bannerAvailable, levelName, type Avatar as A, type Face } from "@/lib/progression";
 import { GAME_ORDER, type GameId } from "@/lib/games/types";
 import { gameMeta } from "@/lib/games/meta";
 import { COUNTRIES, countryName, flag } from "@/lib/countries";
 import { sfx, confetti } from "@/lib/fx";
-import { Avatar } from "./Avatar";
+import { Avatar, FaceSvg } from "./Avatar";
 import { useApp } from "./AppProvider";
 import { useToast } from "./Toast";
 
@@ -33,7 +33,23 @@ export function ProfileEditor({ p, code, friends }: { p: ProfileData; code: stri
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
-  const lockedOpt = (kind: "color" | "glyph" | "frame" | "banner", i: number) => !p.premium && i >= { color: FREE_COLORS, glyph: FREE_GLYPHS, frame: FREE_FRAMES, banner: FREE_BANNERS }[kind];
+  const lockedOpt = (kind: "color" | "glyph" | "frame", i: number) => !p.premium && i >= { color: FREE_COLORS, glyph: FREE_GLYPHS, frame: FREE_FRAMES }[kind];
+  const lockedFace = (k: keyof typeof FREE_FACE, i: number) => !p.premium && i >= FREE_FACE[k];
+  const badgeIds = p.badges.filter((b) => b.unlocked).map((b) => b.id);
+  const setFace = (k: keyof Face, v: number, locked: boolean) => {
+    if (locked) { sfx.flash(); toast(t("✦ This option is part of Premium.", "✦ Cette option fait partie de Premium.")); return; }
+    sfx.tap(); setAv({ ...av, kind: "face", face: { ...av.face, [k]: v } });
+  };
+  const pickBanner = (b: (typeof BANNERS)[number]) => {
+    const u = BANNER_UNLOCK[b];
+    if (!bannerAvailable(b, p.premium, badgeIds)) {
+      sfx.flash();
+      if (u.by === "badge") { const d = BADGES.find((x) => x.id === u.badge)!; toast(t(`Earn the “${d.en[0]}” badge to unlock: ${d.en[1]}.`, `Gagnez le badge « ${d.fr[0]} » pour la débloquer : ${d.fr[1]}.`)); }
+      else toast(t("✦ This banner is part of Premium.", "✦ Cette bannière fait partie de Premium."));
+      return;
+    }
+    sfx.tap(); setAv({ ...av, banner: b });
+  };
   const pick = <K extends keyof A>(k: K, v: A[K], locked: boolean) => {
     if (locked) { sfx.flash(); toast(t("✦ This option is part of Premium.", "✦ Cette option fait partie de Premium.")); return; }
     sfx.tap(); setAv({ ...av, [k]: v });
@@ -92,17 +108,43 @@ export function ProfileEditor({ p, code, friends }: { p: ProfileData; code: stri
             <label htmlFor="nick">{t("Nickname (shown on the leaderboard)", "Pseudo (affiché au classement)")}</label>
             <input id="nick" className="input" value={nick} maxLength={20} onChange={(e) => setNick(e.target.value)} placeholder={t("e.g. Lyra", "ex. Lyra")} autoComplete="nickname" />
           </div>
-          <div className="field"><label>{t("Colour", "Couleur")}</label>
+          <div className="field"><label>{t("Picture", "Photo de profil")}</label>
+            <div className="seg" role="radiogroup">
+              <button type="button" role="radio" aria-checked={av.kind === "face"} onClick={() => { sfx.tap(); setAv({ ...av, kind: "face" }); }}>{t("Character", "Personnage")}</button>
+              <button type="button" role="radio" aria-checked={av.kind === "glyph"} onClick={() => { sfx.tap(); setAv({ ...av, kind: "glyph" }); }}>{t("Symbol", "Symbole")}</button>
+            </div>
+          </div>
+          <div className="field"><label>{t("Background colour", "Couleur de fond")}</label>
             <div className="options">{AVATAR_COLORS.map((c, i) => <button key={c} type="button" className="opt" aria-label={c} aria-pressed={av.color === c} data-locked={lockedOpt("color", i)} style={{ background: c }} onClick={() => pick("color", c, lockedOpt("color", i))} />)}</div>
           </div>
-          <div className="field"><label>{t("Symbol", "Symbole")}</label>
-            <div className="options">{AVATAR_GLYPHS.map((g, i) => <button key={g} type="button" className="opt" aria-pressed={av.glyph === g} data-locked={lockedOpt("glyph", i)} onClick={() => pick("glyph", g, lockedOpt("glyph", i))}>{g}</button>)}</div>
-          </div>
+          {av.kind === "face" ? (<>
+            <div className="field"><label>{t("Skin tone", "Carnation")}</label>
+              <div className="options">{SKINS.map((c, i) => <button key={c} type="button" className="opt" aria-label={`${t("Skin", "Carnation")} ${i + 1}`} aria-pressed={av.face.skin === i} style={{ background: c }} onClick={() => setFace("skin", i, false)} />)}</div>
+            </div>
+            {([["hair", t("Hair", "Coiffure"), FACE_PARTS.hair], ["eyes", t("Eyes", "Yeux"), FACE_PARTS.eyes], ["mouth", t("Mouth", "Bouche"), FACE_PARTS.mouth], ["acc", t("Extra", "Accessoire"), FACE_PARTS.acc]] as const).map(([k, label, n]) => (
+              <div key={k} className="field"><label>{label}</label>
+                <div className="options">{Array.from({ length: n }, (_, i) => (
+                  <button key={i} type="button" className="opt face-opt" aria-label={`${label} ${i + 1}`} aria-pressed={av.face[k] === i} data-locked={lockedFace(k, i)} onClick={() => setFace(k, i, lockedFace(k, i))}>
+                    <FaceSvg f={{ ...av.face, [k]: i }} bg={av.color} />
+                  </button>))}</div>
+              </div>
+            ))}
+            <div className="field"><label>{t("Hair colour", "Couleur des cheveux")}</label>
+              <div className="options">{HAIR_COLORS.map((c, i) => <button key={c} type="button" className="opt" aria-label={c} aria-pressed={av.face.hairColor === i} data-locked={lockedFace("hairColor", i)} style={{ background: c }} onClick={() => setFace("hairColor", i, lockedFace("hairColor", i))} />)}</div>
+            </div>
+          </>) : (
+            <div className="field"><label>{t("Symbol", "Symbole")}</label>
+              <div className="options">{AVATAR_GLYPHS.map((g, i) => <button key={g} type="button" className="opt" aria-pressed={av.glyph === g} data-locked={lockedOpt("glyph", i)} onClick={() => pick("glyph", g, lockedOpt("glyph", i))}>{g}</button>)}</div>
+            </div>
+          )}
           <div className="field"><label>{t("Frame", "Cadre")}</label>
             <div className="options">{FRAMES.map((f, i) => <button key={f} type="button" className="opt" style={{ width: 56, height: 56 }} aria-label={f} aria-pressed={av.frame === f} data-locked={lockedOpt("frame", i)} onClick={() => pick("frame", f, lockedOpt("frame", i))}><Avatar a={{ ...av, frame: f }} size={38} /></button>)}</div>
           </div>
           <div className="field"><label>{t("Banner", "Bannière")}</label>
-            <div className="options">{BANNERS.map((b, i) => <button key={b} type="button" className="opt wide" aria-label={b} aria-pressed={av.banner === b} data-locked={lockedOpt("banner", i)} onClick={() => pick("banner", b, lockedOpt("banner", i))}><div className="banner" data-b={b} /></button>)}</div>
+            <div className="options">{BANNERS.map((b) => { const u = BANNER_UNLOCK[b], ok = bannerAvailable(b, p.premium, badgeIds); const d = u.by === "badge" ? BADGES.find((x) => x.id === u.badge) : null; return (
+              <button key={b} type="button" className="opt wide" aria-label={b} aria-pressed={av.banner === b} data-locked={!ok && u.by === "premium"} data-earn={!ok && d ? d.icon : undefined}
+                title={d ? t(`Badge: ${d.en[0]} — ${d.en[1]}`, `Badge : ${d.fr[0]} — ${d.fr[1]}`) : u.by === "premium" ? "Premium" : undefined} onClick={() => pickBanner(b)}><div className="banner" data-b={b} /></button>); })}</div>
+            <p className="tiny muted" style={{ marginTop: 6 }}>{t("Some banners are earned with badges — Premium or not.", "Certaines bannières se gagnent avec des badges, Premium ou non.")}</p>
           </div>
           <div className="field">
             <label htmlFor="bio">{t("Bio", "Bio")} {!p.premium && "🔒"}</label>
@@ -236,6 +278,7 @@ function Account({ email, code }: { email: string | null; code: string | null })
             <div className="field"><label htmlFor="mail">{t("Email", "E-mail")}</label><input id="mail" className="input" type="email" autoComplete="email" value={mail} onChange={(e) => setMail(e.target.value)} required /></div>
             <div className="field"><label htmlFor="pw">{t("Password (8+ characters)", "Mot de passe (8 caractères min.)")}</label><input id="pw" className="input" type="password" autoComplete={mode === "login" ? "current-password" : "new-password"} minLength={8} value={pw} onChange={(e) => setPw(e.target.value)} required /></div>
             <button className="btn" disabled={busy}>{mode === "register" ? t("Create my account", "Créer mon compte") : t("Log in", "Se connecter")}</button>
+            {mode === "login" && <p className="tiny"><Link href="/reinitialiser">{t("Forgot your password?", "Mot de passe oublié ?")}</Link></p>}
             {mode === "login" && <p className="tiny muted">{t("Logging in replaces the progress of this browser with your account's.", "Se connecter remplace la progression de ce navigateur par celle du compte.")}</p>}
           </form>
         </>
@@ -254,8 +297,9 @@ function Account({ email, code }: { email: string | null; code: string | null })
         </div>
       </details>
 
+      <p className="small" style={{ marginTop: 14 }}><a href="/api/account/export" download>{t("Download my data (JSON)", "Télécharger mes données (JSON)")}</a></p>
       <details style={{ marginTop: 14 }}>
-        <summary className="small" style={{ fontWeight: 700, cursor: "pointer", color: "var(--c-echelle)" }}>{t("Delete my profile", "Supprimer mon profil")}</summary>
+        <summary className="small" style={{ fontWeight: 700, cursor: "pointer", color: "var(--bad)" }}>{t("Delete my profile", "Supprimer mon profil")}</summary>
         <p className="small" style={{ marginTop: 8 }}>{t("Erases your scores, badges, friends and account. This cannot be undone. An active subscription must be cancelled separately.", "Efface vos scores, badges, amis et compte. Irréversible. Un abonnement actif doit être résilié séparément.")}</p>
         <button className="btn ghost small" style={{ marginTop: 8 }} disabled={busy} onClick={() => { if (confirm(t("Delete everything for good?", "Tout supprimer définitivement ?"))) run("delete"); }}>{t("Delete permanently", "Supprimer définitivement")}</button>
       </details>

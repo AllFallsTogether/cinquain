@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { GAMES_META } from "@/lib/games/meta";
-import { GAME_ORDER, type GameId } from "@/lib/games/types";
+import { LEGACY_ORDER, type GameId } from "@/lib/games/types";
 import { formatYear } from "@/lib/content/events";
 import { formatQuantity } from "@/lib/format";
 import { compassName } from "@/lib/games/geo";
@@ -17,7 +17,14 @@ function Preview({ game, full, date }: { game: GameId; full: any; date: string }
     case "frise": return <div className="small"><p className="muted">Indice : {full.mode} · ordre présenté : {full.shuffled.join(", ")}</p><ol>{[...full.events].sort((a: any, b: any) => a.year - b.year).map((e: any) => <li key={e.id}><b>{formatYear(e, "fr")}</b> — {e.label} <span className="muted">({e.id})</span></li>)}</ol></div>;
     case "echelle": return <ol className="small">{full.rounds.map((r: any) => <li key={r.id}>{r.question} → <b>{formatQuantity(r.answer, "fr")} {r.unit}</b> <span className="muted">· curseur {formatQuantity(r.min, "fr")} → {formatQuantity(r.max, "fr")} · {r.source}</span></li>)}</ol>;
     case "prisme": return <div className="row" style={{ gap: 12, flexWrap: "wrap" }}>{full.rounds.map((r: any, i: number) => (
-      <figure key={i} style={{ margin: 0, width: 150 }}><div style={{ height: 80, borderRadius: 10, background: r.hex, border: "2px solid var(--ink)" }} /><figcaption className="tiny"><b>{r.hex}</b> · {r.kind} · {r.seconds}s</figcaption></figure>))}</div>;
+      <figure key={i} style={{ margin: 0, width: 150 }}><div style={{ height: 80, borderRadius: 10, background: r.hex, border: "1px solid var(--edge)" }} /><figcaption className="tiny"><b>{r.hex}</b> · {r.kind} · {r.seconds}s</figcaption></figure>))}</div>;
+    case "globe": return <ol className="small">{full.rounds.map((c: any) => <li key={c.id}><b>{c.name}</b> ({c.country}) · {c.lat.toFixed(2)}, {c.lon.toFixed(2)}</li>)}</ol>;
+    case "diapason": return <ol className="small">{full.rounds.map((r: any, i: number) => <li key={i}><b>{r.hz} Hz</b> · {r.wave} · {r.seconds}s · <audio controls preload="none" src={`/api/visual?game=diapason&date=${date}&mode=daily&round=${i}`} style={{ height: 28, verticalAlign: "middle" }} /></li>)}</ol>;
+    case "millesime": return <ol className="small">{full.rounds.map((r: any) => <li key={r.event.id}>{r.event.label} → <b>{formatYear(r.event, "fr")}</b> <span className="muted">· curseur {r.min} → {r.max}</span></li>)}</ol>;
+    case "duel": return <ol className="small">{full.rounds.map((r: any, i: number) => <li key={i}>A : {r.a.question} (<b>{formatQuantity(r.a.answer, "fr")} {r.a.unit}</b>) · B : {r.b.question} (<b>{formatQuantity(r.b.answer, "fr")} {r.b.unit}</b>) → <b>{r.bigger ? "B" : "A"}</b> ×{r.ratio} <span className="muted">({r.dim})</span></li>)}</ol>;
+    case "mosaique": return <div className="row" style={{ gap: 14, flexWrap: "wrap", alignItems: "start" }}>{full.rounds.map((r: any, i: number) => (
+      <div key={i} style={{ display: "grid", gridTemplateColumns: `repeat(${r.size}, 14px)`, gap: 2 }}>{Array.from({ length: r.size * r.size }, (_, k) => <i key={k} style={{ width: 14, height: 14, borderRadius: 3, background: r.cells.includes(k) ? "var(--g)" : "var(--paper-2)" }} />)}</div>))}</div>;
+    case "echo": return <ol className="small">{full.rounds.map((r: any, i: number) => <li key={i}>{r.seq.map((x: number) => x + 1).join(" · ")} <span className="muted">· {r.stepMs} ms/note</span></li>)}</ol>;
   }
 }
 
@@ -61,7 +68,8 @@ export function AdminDay({ date }: { date: string }) {
             </div>
             <textarea className="input" style={{ minHeight: 60, fontFamily: "var(--sans)" }} placeholder="Notes éditoriales (sources vérifiées, remarques…)" value={notes} onChange={(e) => setNotes(e.target.value)} />
           </div>
-          {GAME_ORDER.map((g) => (
+          <p className="small muted">Composition : {(day.payload.order ?? LEGACY_ORDER).map((g: GameId) => GAMES_META[g].fr.name).join(" · ")} — bonus : {(day.payload.bonusOrder ?? []).map((g: GameId) => GAMES_META[g].fr.name).join(" · ") || "—"}</p>
+          {((day.payload.order ?? LEGACY_ORDER) as GameId[]).map((g) => (
             <section key={g} className="card pad" data-game={g}>
               <div className="row between wrap-row" style={{ marginBottom: 10 }}>
                 <h3 style={{ color: "var(--g)" }}>{GAMES_META[g].fr.name} <span className="muted small">· {day.plays[g] ?? 0} joueur(s)</span></h3>

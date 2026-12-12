@@ -9,8 +9,14 @@ export const IconNuee = (p: P) => (<svg {...base} {...p}>{[[5,6],[10,4.5],[16,6.
 export const IconFrise = (p: P) => (<svg {...base} {...p}><path d="M3 12h18" /><circle cx="6" cy="12" r="2" fill="currentColor" /><circle cx="12" cy="12" r="2" fill="currentColor" /><circle cx="18" cy="12" r="2" fill="currentColor" /><path d="M6 9.5V6M12 14.5V18M18 9.5V7" /></svg>);
 export const IconEchelle = (p: P) => (<svg {...base} {...p}><path d="M3 15h18" /><path d="M4 15v-3M8.5 15v-2M12 15v-4M15.5 15v-2M20 15v-3" /><path d="m12 6 2.2 2.8h-4.4z" fill="currentColor" /></svg>);
 export const IconPrisme = (p: P) => (<svg {...base} {...p}><path d="M12 4 20 19H4z" /><path d="M2 13h6.5" /><path d="M15 11.5l7-2M16 13.5l6 .5M16.5 15.5l5.5 2.5" /></svg>);
+export const IconGlobe = (p: P) => (<svg {...base} {...p}><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.8 2.6 4 5.6 4 9s-1.2 6.4-4 9c-2.8-2.6-4-5.6-4-9s1.2-6.4 4-9z" /></svg>);
+export const IconDiapason = (p: P) => (<svg {...base} {...p}><path d="M3 12h2l2-5 3 10 3-12 3 9 2-4h3" /></svg>);
+export const IconMillesime = (p: P) => (<svg {...base} {...p}><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 10h16M9 3v4M15 3v4" /><path d="M9 15h6" /></svg>);
+export const IconDuel = (p: P) => (<svg {...base} {...p}><path d="M12 4v16M5 20h14M6 8h12" /><path d="m6 8-3 6h6zM18 8l-3 6h6z" /></svg>);
+export const IconMosaique = (p: P) => (<svg {...base} {...p}><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16" /><rect x="4" y="4" width="5.3" height="5.3" fill="currentColor" /><rect x="14.7" y="9.3" width="5.3" height="5.4" fill="currentColor" /><rect x="9.3" y="14.7" width="5.4" height="5.3" fill="currentColor" /></svg>);
+export const IconEcho = (p: P) => (<svg {...base} {...p}><circle cx="12" cy="12" r="2.5" fill="currentColor" /><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14" /></svg>);
 export const GameIcon = ({ id, ...p }: { id: GameId } & P) => {
-  const C = { boussole: IconBoussole, nuee: IconNuee, frise: IconFrise, echelle: IconEchelle, prisme: IconPrisme }[id];
+  const C = { boussole: IconBoussole, globe: IconGlobe, nuee: IconNuee, prisme: IconPrisme, diapason: IconDiapason, frise: IconFrise, millesime: IconMillesime, echelle: IconEchelle, duel: IconDuel, mosaique: IconMosaique, echo: IconEcho }[id];
   return <C {...p} />;
 };
 

@@ -121,3 +121,35 @@ bank_items(id, game, data jsonb, active)                      — contenus ajout
 - **Comptes** : e-mail + mot de passe (scrypt), liés au joueur ; la connexion sur un autre appareil y place le même identifiant.
 - **Premium** : `players.premium_until` ; Stripe en REST (`lib/server/stripe.ts`), webhook signé et idempotent (`billing_events`).
 - **Tables ajoutées** : `accounts`, `follows`, `streak_freezes`, `billing_events` ; colonnes de profil sur `players`. Migrations automatiques (`add column if not exists`).
+
+## Mise à jour v3
+
+- **Rotation** : `lib/games/lineup.ts`.
+  - `lineupFor(secret, date)` tire un jeu par famille (`FAMILIES` dans `lib/games/types.ts`). Une famille de 2 jeux alterne strictement, avec une phase tirée au sort ; une famille de 3 jeux suit une permutation par cycle, sans répétition à la jonction.
+  - `bonusFor` prend 3 jeux absents du jour, dans des familles différentes.
+  - Le résultat dépend du secret : la composition future n'est pas devinable.
+- **Charge utile v3** : `{ version: 3, order, bonusOrder, games, used, bonus }`.
+  - Les journées figées avant la v3 gardent leur composition historique (`LEGACY_ORDER`).
+  - `upgradeDay` complète l'ordre et les bonus sans toucher aux jeux déjà joués.
+  - Toutes les routes passent par `dayOrder(day)` et `gamesFor(day, mode)`.
+  - Un jeu absent du jour est refusé par `/api/start`, `/api/answer` et `/api/visual`.
+- **Anti-répétition entre jeux** :
+  - `recentlyUsed` regroupe les contenus de tous les jeux sur la fenêtre, plus ceux déjà pris le même jour (pour les bonus).
+  - Frise et Millésime partagent la banque d'événements, Globe et Boussole celle des villes. Duel tire ses paires d'une banque d'unités distincte.
+  - `BANK_OF` relie chaque jeu à sa banque admin.
+- **Contenus à durée limitée** : `/api/visual` sert les images PNG de Nuée et Prisme, le son WAV de Diapason (`lib/server/wav.ts`), et la grille ou la suite de Mosaïque et Écho (JSON). Les mêmes règles s'appliquent : manche démarrée, fenêtre de 20 s, 2 accès au plus.
+- **Globe 3D** : `components/games/GlobeView.tsx`, en projection orthographique d3-geo avec `land-110m` de world-atlas (Natural Earth, domaine public).
+- **Nouvelles routes** :
+
+  | Route | Rôle |
+  |---|---|
+  | `/api/health` | Surveillance |
+  | `/api/account/export` | Export RGPD |
+  | `/api/account` `forgot` / `reset` | Mot de passe oublié |
+  | `/reinitialiser` | Page de réinitialisation |
+  | `/nouveautes` | Journal des nouveautés |
+  | `/ads.txt` | Déclaration du compte publicitaire |
+
+- **Nouvelle table** : `password_resets`. Le jeton est stocké sous forme de hachage SHA-256 ; il est valable 1 h et à usage unique.
+- **E-mail** : `lib/server/mail.ts` (API HTTP de Resend, sans SDK).
+- **Avatars** : `Avatar` est de type `glyph` ou `face`. `normalizeAvatar` garde les anciens avatars en `glyph`. `avatarAllowed` et `bannerAvailable` vérifient côté serveur les droits Premium et badges.

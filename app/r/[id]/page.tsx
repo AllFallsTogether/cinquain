@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { sharedRun } from "@/lib/server/share";
 import { gameMeta, titleFor } from "@/lib/games/meta";
-import { GAME_ORDER } from "@/lib/games/types";
 import { getT } from "@/lib/i18n/server";
 import { GameIcon, IconArrowRight } from "@/components/Icons";
 import { editionDate, formatDateLong } from "@/lib/time";
@@ -39,7 +38,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       <div className="title-stamp">{titleFor(r.total, L)}</div>
       <div className="card pad" style={{ textAlign: "left", marginTop: 26 }}>
         <div className="score-rows">
-          {GAME_ORDER.map((g, i) => { const m = gameMeta(g, L), s = r.scores[g] ?? 0; return (
+          {r.order.map((g, i) => { const m = gameMeta(g, L), s = r.scores[g] ?? 0; return (
             <div key={g} className="score-row" data-game={g} style={{ ["--i" as any]: i }}>
               <GameIcon id={g} width={22} height={22} style={{ color: "var(--g)" }} />
               <span><span className="gname">{m.name}</span> <span className="tiny muted">· {m.skill}</span><div className="acc-bar" style={{ marginTop: 6, height: 8 }}><i style={{ width: `${s}%` }} /></div></span>

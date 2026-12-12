@@ -7,6 +7,9 @@ import { getState } from "@/lib/server/play";
 import { readPlayerId } from "@/lib/server/player";
 import { getLocale } from "@/lib/i18n/server";
 import { editionDate } from "@/lib/time";
+import { nextAppearance } from "@/lib/server/daily";
+import { isPremium } from "@/lib/server/premium";
+import { NotToday } from "@/components/NotToday";
 
 export const dynamic = "force-dynamic";
 
@@ -20,6 +23,8 @@ export async function generateMetadata({ params }: { params: Promise<{ game: str
 export default async function Page({ params }: { params: Promise<{ game: string }> }) {
   const { game } = await params;
   if (!isGameId(game)) notFound();
-  const state = await getState(await readPlayerId(), editionDate(), "daily", await getLocale());
+  const pid = await readPlayerId(), L = await getLocale();
+  const state = await getState(pid, editionDate(), "daily", L);
+  if (!state.order.includes(game)) return <NotToday game={game} next={nextAppearance(game, state.date)} L={L} premium={await isPremium(pid)} />;
   return <GameScreen initial={state} game={game} base="" />;
 }

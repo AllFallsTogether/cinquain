@@ -52,7 +52,7 @@ export function Results({ state, base, siteUrl }: { state: PlayState; base: stri
   const scores = Object.fromEntries(state.order.map((g) => [g, state.progress[g].score]));
   const href = (g: string) => (base ? `${base}/${g}` : `/jeu/${g}`);
   const shareUrl = state.shareId ? `${siteUrl}/r/${state.shareId}` : siteUrl;
-  const text = shareText({ number: state.number, scores, total: state.total, url: shareUrl, practice: state.mode === "practice", streak: profile?.streak, L });
+  const text = shareText({ order: state.order, number: state.number, scores, total: state.total, url: shareUrl, practice: state.mode === "practice", streak: profile?.streak, L });
   const bucket = Math.min(9, Math.floor(state.total / 50));
   const maxH = stats ? Math.max(1, ...stats.histogram) : 1;
 
@@ -131,7 +131,7 @@ export function Results({ state, base, siteUrl }: { state: PlayState; base: stri
           <p className="small muted" style={{ marginTop: 10 }}>{stats.players} {plural(L, stats.players, "player", "players", "joueur", "joueurs")} · {t("average", "moyenne")} {Math.round(stats.average ?? 0)} · {t("best", "meilleur")} {stats.best}</p>
           {stats.leaderboard?.top?.length > 0 && (
             <ol className="small" style={{ margin: "12px 0 0", paddingLeft: 20 }}>
-              {stats.leaderboard.top.slice(0, 3).map((r: any) => <li key={r.id}><b>{r.name}</b> — {r.score}</li>)}
+              {stats.leaderboard.top.slice(0, 3).map((r: any, i: number) => <li key={r.handle ?? i}><b>{r.name}</b> — {r.score}</li>)}
             </ol>
           )}
         </section>

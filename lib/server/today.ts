@@ -1,5 +1,4 @@
 import "server-only";
-import { GAME_ORDER } from "../games/types";
 import type { Locale } from "../i18n";
 import { editionDate } from "../time";
 import { getState } from "./play";
@@ -13,5 +12,5 @@ export async function todayState(L: Locale) {
   catch (e) { console.error("[today]", e); return null; }
 }
 export function progressSummary(s: NonNullable<Awaited<ReturnType<typeof todayState>>>) {
-  return { date: s.date, total: s.total, done: Object.fromEntries(GAME_ORDER.map((g) => [g, s.progress[g].done])) };
+  return { date: s.date, total: s.total, order: s.order, done: Object.fromEntries(s.order.map((g) => [g, s.progress[g].done])) };
 }

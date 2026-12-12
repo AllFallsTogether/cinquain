@@ -6,6 +6,7 @@ import { getT } from "@/lib/i18n/server";
 import { addDays, editionDate, EPOCH, formatDateLong, formatDateShort, isValidDate, editionNumber } from "@/lib/time";
 import { gameMeta } from "@/lib/games/meta";
 import { GAME_ORDER, type GameId } from "@/lib/games/types";
+import { lineupOf } from "@/lib/server/daily";
 import { isGameId } from "@/lib/games";
 import { LeaderBoard } from "@/components/LeaderBoard";
 import { GameIcon } from "@/components/Icons";
@@ -25,7 +26,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ d
   const today = editionDate();
   const date = isValidDate(sp.date) && sp.date <= today && sp.date >= EPOCH ? sp.date : today;
   const tab: Tab = (TABS as readonly string[]).includes(sp.tab ?? "") ? (sp.tab as Tab) : "day";
-  const game: GameId | null = tab === "day" && isGameId(sp.game) && GAME_ORDER.includes(sp.game) ? sp.game : null;
+  const dayGames = tab === "day" ? await lineupOf(date) : [];
+  const game: GameId | null = tab === "day" && isGameId(sp.game) && dayGames.includes(sp.game) ? sp.game : null;
   const scope = sp.scope === "friends" ? "friends" : "all";
   const pid = await readPlayerId();
   const opts = { limit: 50, scope } as const;
@@ -89,7 +91,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ d
         {tab === "day" && (
           <div className="game-chips" aria-label={t("Game", "Jeu")}>
             <Link href={href({ game: null })} aria-current={!game ? "page" : undefined}><span className="chip">★ {t("Overall", "Général")}</span></Link>
-            {GAME_ORDER.map((g) => (
+            {dayGames.map((g) => (
               <Link key={g} href={href({ game: g })} aria-current={game === g ? "page" : undefined} data-game={g}>
                 <span className="chip"><GameIcon id={g} width={16} height={16} style={{ color: "var(--g)" }} /> {gameMeta(g, L).name}</span>
               </Link>

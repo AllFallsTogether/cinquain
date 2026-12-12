@@ -6,7 +6,7 @@ import { getState } from "@/lib/server/play";
 import { readPlayerId } from "@/lib/server/player";
 import { isPremium } from "@/lib/server/premium";
 import { getT } from "@/lib/i18n/server";
-import { BONUS_ORDER } from "@/lib/games";
+import { dayBonusOrder, getOrCreateDay } from "@/lib/server/daily";
 import { gameMeta } from "@/lib/games/meta";
 import { editionDate } from "@/lib/time";
 import { PREMIUM_PRICE } from "@/lib/site";
@@ -19,16 +19,17 @@ export default async function Page() {
   const pid = await readPlayerId();
   const premium = await isPremium(pid);
   if (!premium) {
+    const bonusOrder = dayBonusOrder((await getOrCreateDay(editionDate())).payload);
     return (
       <div className="wrap">
         <section className="hero" style={{ paddingBottom: 20 }}>
           <span className="eyebrow">{t("Bonus challenges", "Défis bonus")} · Premium</span>
           <h1>{t("Three more games,", "Trois jeux de plus,")} <span className="accent">{t("every day.", "chaque jour.")}</span></h1>
-          <p className="lede">{t("Premium members get a second daily set — a new Compass, Swarm and Prism, different from everyone's main edition.", "Les membres Premium reçoivent une seconde série quotidienne : une Boussole, une Nuée et un Prisme différents de l'édition principale.")}</p>
+          <p className="lede">{t("Premium members get three extra games every day — games that aren't in today's edition, so there's always something new to play.", "Les membres Premium reçoivent trois jeux de plus chaque jour : des jeux absents de l'édition du jour, pour toujours avoir du neuf à jouer.")}</p>
         </section>
         <div className="locked card" style={{ borderRadius: "var(--r)" }}>
           <div className="lock-content tiles" style={{ padding: 16 }}>
-            {BONUS_ORDER.map((g) => { const m = gameMeta(g, L); return (
+            {bonusOrder.map((g) => { const m = gameMeta(g, L); return (
               <div key={g} className="tile" data-game={g}><div className="t-top"><span className="t-skill">{m.skill}</span></div><div className="t-name">{m.name}</div><GameArt id={g} /></div>
             ); })}
           </div>
@@ -49,7 +50,7 @@ export default async function Page() {
       <section className="hero" style={{ paddingBottom: 20 }}>
         <div className="edition-line"><span className="chip ink">#{s.number}</span><span className="chip">★ Premium</span></div>
         <h1>{t("Bonus challenges", "Défis bonus")}</h1>
-        <p className="lede">{t("Three extra games, fresh every day. They earn XP but don't count towards the main leaderboard.", "Trois jeux en plus, renouvelés chaque jour. Ils rapportent de l'XP mais ne comptent pas au classement principal.")}</p>
+        <p className="lede">{t("Three games that aren't in today's edition, fresh every day. They earn XP but don't count towards the main leaderboard.", "Trois jeux absents de l'édition du jour, renouvelés chaque jour. Ils rapportent de l'XP mais ne comptent pas au classement principal.")}</p>
       </section>
       <div className="home-grid">
         <GameTiles state={s} base="/bonus" />

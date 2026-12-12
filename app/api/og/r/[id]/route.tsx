@@ -6,5 +6,5 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   const { id } = await params;
   const r = await sharedRun(id);
   if (!r) return new Response("Not found", { status: 404 });
-  return resultImage({ number: r.number, total: r.total, title: titleFor(r.total, "en"), who: r.nickname ?? "Today's result", scores: r.scores });
+  return resultImage({ number: r.number, total: r.total, title: titleFor(r.total, "en"), who: r.nickname ?? "Today's result", scores: r.scores, order: r.order });
 }

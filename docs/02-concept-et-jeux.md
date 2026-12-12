@@ -79,3 +79,22 @@ Retour du terrain : Balance (déduction de poids) demandait trop d'effort et res
 Pourquoi Prisme : instantané (moins d'une minute), très visuel, surprenant (on découvre que la mémoire des couleurs « dérive » vers les teintes typiques), et le résultat se partage bien. Les teintes des trois manches sont espacées d'au moins 60° pour varier.
 
 Premium ajoute 3 jeux bonus quotidiens (Boussole, Nuée, Prisme, contenus différents), **hors classement principal**. La gamification complète (XP, niveaux, 16 badges, gels de série, amis) est décrite dans [08](08-engagement-monetisation.md).
+
+## Mise à jour v3 : onze jeux en rotation
+
+Retour utilisateur : des jeux identiques chaque jour finiraient par lasser. Les 5 jeux sont désormais tirés chaque jour parmi **11**, à raison d'**un par famille** (détails et règles de rotation : [10](10-long-terme-pubs-maj.md#101-pourquoi-les-jeux-tournent-v3)). Le score reste sur 500.
+
+| Jeu | Famille | Fonctionnement | Notation |
+|---|---|---|---|
+| **Globe** (nouveau) | Lieux | Faire tourner un globe 3D et y poser une épingle sur une ville (3 villes éloignées) | 100 à ≤ 75 km, 0 à 2 000 km |
+| **Diapason** (nouveau) | Perception | Écouter un son (220–880 Hz, 2 écoutes max), puis le retrouver sur un curseur avec un synthétiseur | Écart en cents : 100 à ± 15, 0 à 400 |
+| **Millésime** (nouveau) | Temps | Placer un événement sur un curseur d'années | Tolérance adaptée à l'époque (± 1 an pour l'époque moderne, ± 100 ans pour l'Antiquité lointaine) |
+| **Duel** (nouveau) | Grandeurs | Deux quantités de même nature : laquelle est la plus grande, et de combien (×2, ×5, ×20, plus) | Mauvais côté = 0 ; bon côté = 50 + 50 si le facteur est exact (20 s'il est voisin) |
+| **Mosaïque** (nouveau) | Mémoire | Une grille s'allume brièvement ; recolorier les cases | (justes − fausses) / total |
+| **Écho** (nouveau) | Mémoire | Cinq touches jouent une suite (4 à 8 notes) ; la rejouer | Exacte = 100, sinon plus longue sous-suite commune moins une pénalité |
+
+Boussole révèle maintenant le vrai trajet (grand cercle) sur un globe 3D.
+
+**Google Earth n'a pas été utilisé** : son contenu ne peut pas être intégré librement dans un site tiers, et les tuiles 3D de Google Maps Platform sont payantes, avec des conditions d'affichage strictes. Le globe est donc dessiné avec d3-geo et les données Natural Earth (domaine public). Il est rotatif, zoomable et animé.
+
+Diapason et Écho utilisent le son. Le score dépend de l'oreille et ces jeux demandent du son (casque conseillé). Pour Diapason, le son est fabriqué par le serveur et envoyé sous forme de fichier WAV à écoute limitée, afin que la fréquence ne figure pas dans la page.

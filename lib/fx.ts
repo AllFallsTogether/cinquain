@@ -30,6 +30,8 @@ export const sfx = {
   fanfare: () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, i * 0.11, 0.3, "triangle", 0.12)),
   reward: () => [880, 1175, 1568].forEach((f, i) => tone(f, i * 0.07, 0.25, "sine", 0.09)),
   flash: () => tone(220, 0, 0.12, "sine", 0.08),
+  /** Note d'une touche (Écho). */
+  note: (freq: number, dur = 0.32) => tone(freq, 0, dur, "sine", 0.11),
 };
 export function haptic(pattern: number | number[] = 12) {
   if (prefs?.haptics === false || typeof navigator === "undefined") return;

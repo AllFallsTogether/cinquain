@@ -62,3 +62,15 @@ Retour utilisateur : le site manquait de vie. La DA évolue vers un **atelier de
 - **Mouvement** : entrées en cascade, compteurs qui défilent, tampon du titre, confettis, anneau de progression, pastilles qui pulsent ; sons synthétisés et vibrations. Tout respecte `prefers-reduced-motion` et l'interrupteur « Animations » des Paramètres.
 - **Thèmes** clair, sombre et auto (choix dans Paramètres, mémorisé dans un cookie, sans flash au chargement), plus un mode contraste renforcé.
 - **Mobile** : barre de navigation en bas (masquée pendant les jeux pour ne pas gêner les commandes).
+
+## Mise à jour v3 : direction « éditoriale », plus sobre
+
+Retour utilisateur : le style « atelier » faisait trop éducatif, trop « enfant ». La v3 garde la structure, mais adopte un ton de **magazine / journal du matin**, pour tous les âges :
+
+- **Traits** : 1 px dans une teinte d'encre adoucie (`--edge`) au lieu de 2 px noirs. Les ombres sont douces et diffuses (`--pop`) au lieu d'être décalées.
+- **Couleurs des familles désaturées**, en clair comme en sombre. Chaque jeu hérite de la couleur de sa famille, avec ses propres nuances.
+- **Typographie** : Fraunces sans l'axe WONK, avec des graisses plus légères. Instrument Sans est inchangé.
+- **Retraits** : la trame de points, les tampons tournés, l'icône 💡, les animations « wobble » et les rotations du verdict. Les illustrations de tuiles sont plus petites, faites de traits fins, à 45 % d'opacité.
+- **Tuiles** : fond de carte en dégradé léger, avec un filet coloré en haut.
+- **Avatars** : petits personnages au trait simple, cohérents avec le reste.
+- Les confettis et les sons restent, mais sont plus discrets. Ils respectent toujours `prefers-reduced-motion` et les réglages.

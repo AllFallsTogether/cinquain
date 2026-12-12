@@ -15,10 +15,17 @@ import { NueeGame } from "./games/Nuee";
 import { FriseGame } from "./games/Frise";
 import { EchelleGame } from "./games/Echelle";
 import { PrismeGame } from "./games/Prisme";
+import { GlobeGame } from "./games/Globe";
+import { DiapasonGame } from "./games/Diapason";
+import { MillesimeGame } from "./games/Millesime";
+import { DuelGame } from "./games/Duel";
+import { MosaiqueGame } from "./games/Mosaique";
+import { EchoGame } from "./games/Echo";
 import type { GameUIProps, Community } from "./games/shared";
 
 const UI: Record<GameId, (p: GameUIProps) => React.ReactNode> = {
-  boussole: BoussoleGame, nuee: NueeGame, frise: FriseGame, echelle: EchelleGame, prisme: PrismeGame,
+  boussole: BoussoleGame, globe: GlobeGame, nuee: NueeGame, prisme: PrismeGame, diapason: DiapasonGame,
+  frise: FriseGame, millesime: MillesimeGame, echelle: EchelleGame, duel: DuelGame, mosaique: MosaiqueGame, echo: EchoGame,
 };
 
 /** base : "" (édition du jour), "/archives/AAAA-MM-JJ" (entraînement) ou "/bonus" (défis bonus). */
@@ -47,7 +54,7 @@ export function GameScreen({ initial, game, base }: { initial: PlayState; game: 
   const publish = useCallback((s: PlayState) => {
     setState(s);
     if (s.mode === "daily" && s.date === s.today) {
-      setToday({ date: s.date, total: s.total, done: Object.fromEntries(s.order.map((g) => [g, s.progress[g].done])) });
+      setToday({ date: s.date, total: s.total, order: s.order, done: Object.fromEntries(s.order.map((g) => [g, s.progress[g].done])) });
     }
   }, [setToday]);
 

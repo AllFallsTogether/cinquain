@@ -1,18 +1,25 @@
 # Cinquain
 
-**Cinq jeux originaux, chaque jour, les mêmes pour tout le monde.** Environ dix minutes, un score sur 500, un résultat à partager.
+**Cinq jeux originaux chaque jour, les mêmes pour tout le monde, tirés parmi onze.** Une partie dure environ dix minutes. Elle donne un score sur 500 et un résultat à partager.
 
-Site en **anglais par défaut**, en **français** au choix (Paramètres ou pied de page). Thème clair/sombre/auto, sons, vibrations, profils personnalisables, badges, niveaux, séries avec gels, amis, classements complets, et une offre **Premium** optionnelle (2,99 €/mois, Stripe).
+Le site est **en anglais par défaut**, et **en français** au choix (Paramètres ou pied de page). Il propose :
+- un thème clair, sombre ou automatique ;
+- des sons et des vibrations ;
+- un profil avec personnage personnalisable, badges, niveaux, et séries avec gels ;
+- des amis et des classements complets ;
+- une offre **Premium** facultative (2,99 €/mois, via Stripe).
 
-| Jeu | Compétence | En bref |
-|---|---|---|
-| 🧭 Boussole / *Compass* | géographie, sens de la sphère | Indiquer le cap d'une ville vers une autre (grand cercle) |
-| ✳️ Nuée / *Swarm* | estimation visuelle | Combien de points ? Deux secondes pour regarder |
-| 📜 Frise / *Timeline* | chronologie | Remettre cinq événements dans l'ordre |
-| 📏 Échelle / *Scale* | ordres de grandeur | Placer une quantité sur une échelle logarithmique |
-| 🔺 Prisme / *Prism* | mémoire des couleurs | Une couleur s'affiche 1,5 à 3 s : la recréer de mémoire |
+Chaque jour, l'édition contient **un jeu par famille**. Un même jeu ne revient jamais deux jours de suite.
 
-Premium : 3 jeux bonus par jour (Boussole, Nuée, Prisme) hors classement.
+| Famille | Jeux |
+|---|---|
+| Lieux | **Boussole** (*Compass*) : donner le cap d'une ville vers une autre · **Globe** : placer une ville sur un globe 3D |
+| Perception | **Nuée** (*Swarm*) : compter des points vus 2 s · **Prisme** (*Prism*) : recréer une couleur de mémoire · **Diapason** (*Pitch*) : retrouver un son à l'oreille |
+| Temps | **Frise** (*Timeline*) : ordonner 5 événements · **Millésime** (*Vintage*) : retrouver l'année d'un événement |
+| Grandeurs | **Échelle** (*Scale*) : placer une quantité sur une échelle logarithmique · **Duel** : dire laquelle de deux quantités est la plus grande, et de combien |
+| Mémoire | **Mosaïque** (*Mosaic*) : recolorier une grille vue brièvement · **Écho** (*Echo*) : rejouer une suite de notes |
+
+Premium ajoute **3 jeux bonus par jour**, choisis parmi les jeux absents de l'édition du jour. Ils ne comptent pas dans le classement.
 
 ## Démarrage
 
@@ -23,6 +30,8 @@ npm run dev                    # http://localhost:3000
 ```
 
 **Accès admin** : `/admin`, mot de passe = `ADMIN_PASSWORD` du fichier **`.env.local`** (pas `.env.example`), à la racine du projet. Après toute modification de ce fichier, **arrêter et relancer** `npm run dev`. En développement, sans mot de passe défini, le mot de passe par défaut est `cinquain-admin` (désactivé en production).
+
+Surveillance : `GET /api/health`. Nouveautés : `/nouveautes` (`lib/changelog.ts`). E-mails (mot de passe oublié) : `RESEND_API_KEY`.
 
 Aucune base à installer : sans `DATABASE_URL`, un Postgres embarqué (PGlite) est créé dans `.data/`.
 
@@ -35,8 +44,9 @@ Aucune base à installer : sans `DATABASE_URL`, un Postgres embarqué (PGlite) e
 npm test                       # tests unitaires (vitest)
 npm run typecheck
 npm run build && npm start     # puis :
-npm run integrity -- http://localhost:3000   # 40 contrôles (anti-triche, comptes, Premium, fuites)
-BASE=http://localhost:3000 node scripts/e2e/play.js      # partie complète, mobile
+npm run integrity -- http://localhost:3000   # anti-triche, comptes, Premium, fuites, santé, mot de passe oublié
+BASE=http://localhost:3000 node scripts/e2e/play.js      # partie complète, mobile (joue les jeux du jour, quels qu'ils soient)
+# BONUS=1 (avec BILLING_DEMO=1) : joue aussi les 3 bonus · ARCHIVE=AAAA-MM-JJ : rejoue une édition passée
 BILLING_DEMO=1 npm start  # puis : BASE=http://localhost:3000 node scripts/e2e/premium.js  # Premium démo, bonus, profil, thème, langue
 ```
 
@@ -56,7 +66,7 @@ scripts/        contrôle d'intégrité et parcours Playwright
 docs/           livrables
 ```
 
-Ajouter un jeu : un module `lib/games/<jeu>.ts` qui implémente `GameModule`, une entrée dans `lib/games/index.ts` et `meta.ts`, un composant dans `components/games/`. Voir [docs/04](docs/04-architecture-technique.md).
+Ajouter un jeu : un module `lib/games/<jeu>.ts` qui implémente `GameModule`, son identifiant dans une famille (`FAMILIES`, `lib/games/types.ts`), une entrée dans `lib/games/index.ts` et `meta.ts`, et un composant dans `components/games/`. La rotation l’intègre automatiquement. Voir [docs/04](docs/04-architecture-technique.md).
 
 ## Documentation
 
@@ -69,3 +79,4 @@ Ajouter un jeu : un module `lib/games/<jeu>.ts` qui implémente `GameModule`, un
 7. [Tests réalisés et limites restantes](docs/07-tests-et-limites.md)
 8. [Engagement, rétention, Premium et publicité](docs/08-engagement-monetisation.md)
 9. [Mise en ligne (interne puis publique) et promotion TikTok](docs/09-mise-en-ligne-et-promotion-tiktok.md)
+10. [Long terme : publicité, mises à jour, exploitation](docs/10-long-terme-pubs-maj.md)

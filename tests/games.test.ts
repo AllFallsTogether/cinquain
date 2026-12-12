@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GAMES, GAME_ORDER, repeatWindow } from "@/lib/games";
+import { GAMES, GAME_ORDER } from "@/lib/games";
 import { createRng } from "@/lib/rng";
 import { addDays } from "@/lib/time";
 import { greatCircleBearing, rhumbBearing, distanceKm, angleDiff } from "@/lib/games/geo";
@@ -17,23 +17,9 @@ describe("générateurs", () => {
       expect(JSON.stringify(a)).toBe(JSON.stringify(b));
     }
   });
-  it("produisent 730 jours valides, sans avertissement éditorial", () => {
-    const history: Record<string, string[][]> = {};
+  it("produisent des contenus valides pour tous les jeux (la simulation longue est dans v3.test.ts)", () => {
     let d = "2027-01-01";
-    let repeats = 0;
-    for (let i = 0; i < 730; i++, d = addDays(d, 1)) {
-      for (const id of GAME_ORDER) {
-        const h = (history[id] ??= []);
-        const win = repeatWindow(id);
-        const used = new Set(win ? h.slice(-win).flat() : []); // fenêtre glissante, comme en production
-        const full = GAMES[id].generate(ctx(d, id, used));
-        expect(GAMES[id].verify(full), `${id} ${d}`).toEqual([]);
-        const items = GAMES[id].usedItems(full);
-        for (const u of items) if (used.has(u)) repeats++;
-        h.push(items);
-      }
-    }
-    expect(repeats).toBe(0);
+    for (let i = 0; i < 60; i++, d = addDays(d, 1)) for (const id of GAME_ORDER) expect(GAMES[id].verify(GAMES[id].generate(ctx(d, id))), `${id} ${d}`).toEqual([]);
   });
   it("n'exposent aucune réponse dans la version publique", () => {
     const d = "2027-05-02";

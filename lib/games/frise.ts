@@ -37,9 +37,10 @@ function minGap(a: HistEvent, b: HistEvent, base: number) {
 }
 
 export function pickEvents(rng: Rng, pool: HistEvent[], recentlyUsed: Set<string>) {
-  const fresh = pool.filter((e) => !recentlyUsed.has(`frise:${e.id}`));
-  const source = fresh.length >= 20 ? fresh : pool;
-  for (let tries = 0; tries < 400; tries++) {
+  const fresh = pool.filter((e) => !recentlyUsed.has(`frise:${e.id}`) && !recentlyUsed.has(`millesime:${e.id}`));
+  let source = fresh.length >= 20 ? fresh : pool;
+  for (let tries = 0; tries < 800; tries++) {
+    if (tries === 400) source = pool; // stock frais insuffisant pour composer : on puise dans toute la banque
     const m = rng.pick(MODES);
     const anchor = rng.pick(source);
     const lo = anchor.year - m.span * rng.next(), hi = lo + m.span;

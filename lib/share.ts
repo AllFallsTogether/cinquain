@@ -1,11 +1,11 @@
 import { GAMES_META, titleFor } from "./games/meta";
-import { GAME_ORDER, type GameId } from "./games/types";
+import type { GameId } from "./games/types";
 import type { Locale } from "./i18n";
 
 /** Texte de partage : lisible sans image, coloré, sans rien révéler des réponses. */
-export function shareText(o: { number: number; scores: Partial<Record<GameId, number | null>>; total: number; url: string; practice?: boolean; streak?: number; L: Locale }) {
+export function shareText(o: { order: GameId[]; number: number; scores: Partial<Record<GameId, number | null>>; total: number; url: string; practice?: boolean; streak?: number; L: Locale }) {
   const fr = o.L === "fr";
-  const lines = GAME_ORDER.map((g) => {
+  const lines = o.order.map((g) => {
     const s = o.scores[g] ?? 0;
     const filled = Math.round(s / 20);
     return `${GAMES_META[g].square.repeat(filled)}${"⬜".repeat(5 - filled)} ${GAMES_META[g][o.L].name} ${s}`;

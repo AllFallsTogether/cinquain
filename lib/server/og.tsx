@@ -3,9 +3,13 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 import { GAMES_META } from "../games/meta";
-import { GAME_ORDER, type GameId } from "../games/types";
+import { FAMILY_ORDER, FAMILIES, type GameId } from "../games/types";
 
-const COLORS: Record<GameId, string> = { boussole: "#1f9d6b", nuee: "#4461f2", frise: "#f4b316", echelle: "#ee5a3c", prisme: "#b04fd8" };
+export const OG_COLORS: Record<GameId, string> = {
+  boussole: "#2e8b67", globe: "#3a9a8c", nuee: "#4b62d6", prisme: "#8e54c8", diapason: "#3f86c9",
+  frise: "#cf9616", millesime: "#b9822f", echelle: "#dd5f3f", duel: "#d1493f", mosaique: "#c2477f", echo: "#b04a9e",
+};
+const DEFAULT_ORDER = FAMILY_ORDER.map((f) => FAMILIES[f][0]);
 const LENGTHS = [2, 4, 6, 8, 2];
 let fonts: Promise<any[]> | null = null;
 function loadFonts() {
@@ -19,16 +23,16 @@ function loadFonts() {
   return fonts;
 }
 
-function Bars({ scores, width }: { scores?: Partial<Record<GameId, number>>; width: number }) {
+function Bars({ scores, width, order = DEFAULT_ORDER }: { scores?: Partial<Record<GameId, number>>; width: number; order?: GameId[] }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-      {GAME_ORDER.map((g, i) => {
+      {order.map((g, i) => {
         const full = (LENGTHS[i] / 8) * width;
         const s = scores ? scores[g] ?? 0 : 100;
         return (
           <div key={g} style={{ display: "flex", alignItems: "center", gap: 20 }}>
             <div style={{ display: "flex", width: full, height: 30, borderRadius: 15, background: "#efe6d4", border: "3px solid #1b1712" }}>
-              <div style={{ width: Math.max(30, (full * s) / 100), height: 30, borderRadius: 15, background: COLORS[g], opacity: s || !scores ? 1 : 0 }} />
+              <div style={{ width: Math.max(30, (full * s) / 100), height: 30, borderRadius: 15, background: OG_COLORS[g], opacity: s || !scores ? 1 : 0 }} />
             </div>
             {scores && <div style={{ display: "flex", fontFamily: "Instrument", fontSize: 26, color: "#4b443a", gap: 10 }}><span style={{ fontWeight: 600, color: "#1b1712" }}>{String(s)}</span><span>{GAMES_META[g].en.name}</span></div>}
           </div>
@@ -38,7 +42,7 @@ function Bars({ scores, width }: { scores?: Partial<Record<GameId, number>>; wid
   );
 }
 
-export async function resultImage(o: { number: number; total: number; title: string; who: string; scores: Partial<Record<GameId, number>> }) {
+export async function resultImage(o: { number: number; total: number; title: string; who: string; scores: Partial<Record<GameId, number>>; order: GameId[] }) {
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", background: "#f7f1e5", padding: 70, fontFamily: "Instrument", color: "#1b1712" }}>
@@ -55,7 +59,7 @@ export async function resultImage(o: { number: number; total: number; title: str
           </div>
           <div style={{ fontSize: 24, color: "#4b443a" }}>Five daily games. Everyone plays the same.</div>
         </div>
-        <div style={{ display: "flex", alignItems: "center", marginLeft: 20 }}><Bars scores={o.scores} width={300} /></div>
+        <div style={{ display: "flex", alignItems: "center", marginLeft: 20 }}><Bars scores={o.scores} order={o.order} width={300} /></div>
       </div>
     ),
     { width: 1200, height: 630, fonts: await loadFonts(), headers: { "Cache-Control": "public, max-age=3600" } },
@@ -69,7 +73,7 @@ export async function siteImage() {
         <div style={{ display: "flex", flexDirection: "column", width: 700 }}>
           <div style={{ fontFamily: "Fraunces", fontSize: 120, letterSpacing: -4, lineHeight: 1 }}>Cinquain</div>
           <div style={{ fontFamily: "Fraunces", fontStyle: "italic", fontSize: 46, marginTop: 24, lineHeight: 1.15 }}>Five daily games. Everyone plays the same.</div>
-          <div style={{ fontFamily: "Instrument", fontSize: 28, color: "#4b443a", marginTop: 28 }}>Direction · Perception · History · Magnitudes · Colour</div>
+          <div style={{ fontFamily: "Instrument", fontSize: 28, color: "#4b443a", marginTop: 28 }}>Places · Perception · Time · Magnitudes · Memory</div>
         </div>
         <div style={{ display: "flex", marginLeft: 40 }}><Bars width={260} /></div>
       </div>
