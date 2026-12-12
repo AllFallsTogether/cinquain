@@ -1,0 +1,27 @@
+const { chromium } = require('playwright');
+const BASE = process.env.BASE || 'http://localhost:3100';
+const PW = process.env.ADMIN_PW || 'cinquain-admin';
+const OUT = process.env.OUT || '.';
+(async () => {
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
+  await p.goto(BASE + '/admin');
+  await p.fill('#pw', PW); await p.click('button:has-text("Se connecter")');
+  await p.click('button:has-text("Générer 14 jours")'); await p.waitForSelector('text=journée(s) prêtes', { timeout: 60000 });
+  console.log(await p.textContent('[role=status]'));
+  await p.screenshot({ path: OUT + '/admin-cal.png' });
+  await p.click('a:has-text("Ouvrir →") >> nth=9'); await p.waitForSelector('text=Marquer comme relue');
+  await p.click('button:has-text("Marquer comme relue")'); await p.waitForSelector('text=marquée comme relue');
+  await p.click('section[data-game=frise] button:has-text("Régénérer")', { trial: false }).catch(()=>{});
+  p.once('dialog', d => d.accept());
+  await p.click('section[data-game=frise] button:has-text("Régénérer")'); await p.waitForTimeout(1500);
+  console.log('after reroll:', await p.textContent('[role=status]'));
+  await p.screenshot({ path: OUT + '/admin-day.png', fullPage: true });
+  await p.goto(BASE + '/admin/banque');
+  await p.fill('textarea', JSON.stringify({ id: "rosetta", label: "Découverte de la pierre de Rosette", year: 1799, theme: "histoire", context: "Elle a permis à Champollion de déchiffrer les hiéroglyphes en 1822.", en: { label: "Discovery of the Rosetta Stone", context: "It let Champollion decipher hieroglyphs in 1822." } }));
+  await p.click('button:has-text("Valider et ajouter")'); await p.waitForTimeout(800);
+  console.log('bank:', await p.textContent('[role=status]'));
+  await p.fill('textarea', JSON.stringify({ id: "bad", label: "x", year: "abc" }));
+  await p.click('button:has-text("Valider et ajouter")'); await p.waitForTimeout(800);
+  console.log('bank invalid:', await p.textContent('[role=status]'));
+  await b.close();
+})().catch(e => { console.error('FAIL', e.message); process.exit(1); });

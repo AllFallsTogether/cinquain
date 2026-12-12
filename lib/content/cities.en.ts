@@ -1,0 +1,23 @@
+/** English names of the built-in cities, by id: [city, country]. Missing ids keep the French name. */
+export const CITIES_EN: Record<string, [string, string]> = {
+  paris: ["Paris", "France"], marseille: ["Marseille", "France"], londres: ["London", "United Kingdom"], madrid: ["Madrid", "Spain"],
+  lisbonne: ["Lisbon", "Portugal"], rome: ["Rome", "Italy"], berlin: ["Berlin", "Germany"], varsovie: ["Warsaw", "Poland"],
+  athenes: ["Athens", "Greece"], oslo: ["Oslo", "Norway"], stockholm: ["Stockholm", "Sweden"], helsinki: ["Helsinki", "Finland"],
+  reykjavik: ["Reykjavik", "Iceland"], kyiv: ["Kyiv", "Ukraine"], moscou: ["Moscow", "Russia"], istanbul: ["Istanbul", "Türkiye"],
+  "le-caire": ["Cairo", "Egypt"], casablanca: ["Casablanca", "Morocco"], alger: ["Algiers", "Algeria"], tunis: ["Tunis", "Tunisia"],
+  dakar: ["Dakar", "Senegal"], lagos: ["Lagos", "Nigeria"], kinshasa: ["Kinshasa", "DR Congo"], "addis-abeba": ["Addis Ababa", "Ethiopia"],
+  nairobi: ["Nairobi", "Kenya"], johannesburg: ["Johannesburg", "South Africa"], "le-cap": ["Cape Town", "South Africa"],
+  antananarivo: ["Antananarivo", "Madagascar"], "saint-denis-reunion": ["Saint-Denis", "Réunion"], dubai: ["Dubai", "United Arab Emirates"],
+  riyad: ["Riyadh", "Saudi Arabia"], teheran: ["Tehran", "Iran"], mumbai: ["Mumbai", "India"], "new-delhi": ["New Delhi", "India"],
+  katmandou: ["Kathmandu", "Nepal"], lhassa: ["Lhasa", "China (Tibet)"], "oulan-bator": ["Ulaanbaatar", "Mongolia"], bangkok: ["Bangkok", "Thailand"],
+  singapour: ["Singapore", "Singapore"], jakarta: ["Jakarta", "Indonesia"], manille: ["Manila", "Philippines"], "hong-kong": ["Hong Kong", "China"],
+  shanghai: ["Shanghai", "China"], pekin: ["Beijing", "China"], seoul: ["Seoul", "South Korea"], tokyo: ["Tokyo", "Japan"],
+  vladivostok: ["Vladivostok", "Russia"], perth: ["Perth", "Australia"], sydney: ["Sydney", "Australia"], auckland: ["Auckland", "New Zealand"],
+  noumea: ["Nouméa", "New Caledonia"], papeete: ["Papeete", "French Polynesia"], honolulu: ["Honolulu", "United States"], anchorage: ["Anchorage", "United States"],
+  vancouver: ["Vancouver", "Canada"], "san-francisco": ["San Francisco", "United States"], "los-angeles": ["Los Angeles", "United States"],
+  mexico: ["Mexico City", "Mexico"], chicago: ["Chicago", "United States"], "new-york": ["New York", "United States"], montreal: ["Montreal", "Canada"],
+  miami: ["Miami", "United States"], "la-havane": ["Havana", "Cuba"], "fort-de-france": ["Fort-de-France", "Martinique"], panama: ["Panama City", "Panama"],
+  bogota: ["Bogotá", "Colombia"], quito: ["Quito", "Ecuador"], cayenne: ["Cayenne", "French Guiana"], lima: ["Lima", "Peru"],
+  rio: ["Rio de Janeiro", "Brazil"], "sao-paulo": ["São Paulo", "Brazil"], "buenos-aires": ["Buenos Aires", "Argentina"], santiago: ["Santiago", "Chile"],
+  ushuaia: ["Ushuaia", "Argentina"], nuuk: ["Nuuk", "Greenland"],
+};

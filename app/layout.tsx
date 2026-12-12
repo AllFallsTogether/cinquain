@@ -1,0 +1,58 @@
+import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/fraunces/full.css";
+import "@fontsource-variable/instrument-sans/index.css";
+import "./globals.css";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { AppProvider } from "@/components/AppProvider";
+import { progressSummary, todayState } from "@/lib/server/today";
+import { meSummary, readPrefs } from "@/lib/server/me";
+import { readPlayerId } from "@/lib/server/player";
+import { getLocale } from "@/lib/i18n/server";
+import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const L = await getLocale();
+  const fr = L === "fr";
+  const title = fr ? `${SITE_NAME} — cinq jeux par jour` : `${SITE_NAME} — five daily games`;
+  const description = fr
+    ? "Orientation, perception, chronologie, ordres de grandeur et mémoire des couleurs : cinq petits jeux originaux, renouvelés chaque nuit, identiques pour tous. Gratuit, sans inscription."
+    : "Direction, perception, chronology, orders of magnitude and colour memory: five original mini-games, renewed every night, the same for everyone. Free, no sign-up.";
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: title, template: `%s · ${SITE_NAME}` },
+    description, applicationName: SITE_NAME,
+    openGraph: { type: "website", siteName: SITE_NAME, locale: fr ? "fr_FR" : "en_GB", title, description: SITE_TAGLINE[L], images: [{ url: "/api/og/site", width: 1200, height: 630 }] },
+    twitter: { card: "summary_large_image" },
+    alternates: { canonical: "/" },
+    manifest: "/manifest.webmanifest",
+  };
+}
+export const viewport: Viewport = {
+  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f7f1e5" }, { media: "(prefers-color-scheme: dark)", color: "#14121a" }],
+  width: "device-width", initialScale: 1, viewportFit: "cover",
+};
+
+/** Applique le thème avant le premier rendu (aucun flash), même en mode « système ». */
+const THEME_SCRIPT = `(function(){try{var d=document.documentElement,t=d.getAttribute('data-pref-theme');if(t==='system'){d.setAttribute('data-theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}}catch(e){}})()`;
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const L = await getLocale();
+  const prefs = await readPrefs();
+  const pid = await readPlayerId();
+  const [s, me] = await Promise.all([todayState(L), meSummary(pid, L)]);
+  return (
+    <html lang={L} data-pref-theme={prefs.theme} data-theme={prefs.theme === "system" ? undefined : prefs.theme}
+      data-motion={prefs.motion === "reduced" ? "reduced" : "full"} data-contrast={prefs.contrast ? "high" : "normal"} suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} /></head>
+      <body>
+        <AppProvider L={L} prefs={prefs} me={me} today={s ? progressSummary(s) : null}>
+          <a href="#content" className="sr-only">{L === "fr" ? "Aller au contenu" : "Skip to content"}</a>
+          <Header />
+          <main id="content">{children}</main>
+          <Footer />
+        </AppProvider>
+      </body>
+    </html>
+  );
+}
