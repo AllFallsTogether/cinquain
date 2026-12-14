@@ -1,3 +1,5 @@
+import { ADSENSE_CLIENT } from "@/lib/ads";
+import { playerTz } from "@/lib/server/clock";
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/fraunces/full.css";
 import "@fontsource-variable/instrument-sans/index.css";
@@ -16,8 +18,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const fr = L === "fr";
   const title = fr ? `${SITE_NAME} — cinq jeux par jour` : `${SITE_NAME} — five daily games`;
   const description = fr
-    ? "Orientation, perception, chronologie, ordres de grandeur et mémoire des couleurs : cinq petits jeux originaux, renouvelés chaque nuit, identiques pour tous. Gratuit, sans inscription."
-    : "Direction, perception, chronology, orders of magnitude and colour memory: five original mini-games, renewed every night, the same for everyone. Free, no sign-up.";
+    ? "Géographie, perception, histoire, ordres de grandeur et mémoire : cinq jeux originaux tirés chaque nuit parmi onze, identiques pour tous. Gratuit, sans inscription."
+    : "Geography, perception, history, orders of magnitude and memory: five original games drawn every night from eleven, the same for everyone. Free, no sign-up.";
   return {
     metadataBase: new URL(SITE_URL),
     title: { default: title, template: `%s · ${SITE_NAME}` },
@@ -26,6 +28,8 @@ export async function generateMetadata(): Promise<Metadata> {
     twitter: { card: "summary_large_image" },
     alternates: { canonical: "/" },
     manifest: "/manifest.webmanifest",
+    // Validation du site par AdSense (méthode « balise meta »), seulement si un compte est configuré.
+    ...(ADSENSE_CLIENT ? { other: { "google-adsense-account": ADSENSE_CLIENT } } : {}),
   };
 }
 export const viewport: Viewport = {
@@ -34,19 +38,20 @@ export const viewport: Viewport = {
 };
 
 /** Applique le thème avant le premier rendu (aucun flash), même en mode « système ». */
-const THEME_SCRIPT = `(function(){try{var d=document.documentElement,t=d.getAttribute('data-pref-theme');if(t==='system'){d.setAttribute('data-theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}}catch(e){}})()`;
+const THEME_SCRIPT = `(function(){try{var d=document.documentElement,t=d.getAttribute('data-pref-theme');if(t==='system'){d.setAttribute('data-theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}}catch(e){}try{var z=Intl.DateTimeFormat().resolvedOptions().timeZone;if(z&&document.cookie.indexOf('cq_tz='+z)<0)document.cookie='cq_tz='+z+';path=/;max-age=31536000;samesite=lax'}catch(e){}})()`;
+/* Ce script applique le thème avant le premier rendu et transmet au serveur le fuseau horaire de l'appareil (cookie cq_tz). */
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const L = await getLocale();
   const prefs = await readPrefs();
   const pid = await readPlayerId();
-  const [s, me] = await Promise.all([todayState(L), meSummary(pid, L)]);
+  const [s, me, tz] = await Promise.all([todayState(L), meSummary(pid, L), playerTz()]);
   return (
     <html lang={L} data-pref-theme={prefs.theme} data-theme={prefs.theme === "system" ? undefined : prefs.theme}
       data-motion={prefs.motion === "reduced" ? "reduced" : "full"} data-contrast={prefs.contrast ? "high" : "normal"} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} /></head>
       <body>
-        <AppProvider L={L} prefs={prefs} me={me} today={s ? progressSummary(s) : null}>
+        <AppProvider L={L} prefs={prefs} me={me} today={s ? progressSummary(s) : null} serverTz={tz}>
           <a href="#content" className="sr-only">{L === "fr" ? "Aller au contenu" : "Skip to content"}</a>
           <Header />
           <main id="content">{children}</main>

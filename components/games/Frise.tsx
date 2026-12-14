@@ -28,7 +28,7 @@ export function FriseGame({ pub, gs, round, date, mode, submit, onNext, isLast, 
 
   const move = (i: number, d: number) => {
     const j = i + d; if (j < 0 || j >= order.length) return;
-    const o = order.slice(); [o[i], o[j]] = [o[j], o[i]]; setOrder(o); sfx.tick(); haptic(6);
+    const o = order.slice(); [o[i], o[j]] = [o[j], o[i]]; setOrder(o); sfx.place(); haptic(6);
   };
 
   // Glisser-déposer au pointeur (souris et tactile), avec réordonnancement en direct

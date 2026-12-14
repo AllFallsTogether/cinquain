@@ -1,3 +1,4 @@
+import { today as todayFor } from "@/lib/server/clock";
 import { fail, handle, json } from "@/lib/server/http";
 import { dayStats, leaderboard, percentile } from "@/lib/server/stats";
 import { readPlayerId } from "@/lib/server/player";
@@ -7,8 +8,8 @@ import { editionDate, isValidDate } from "@/lib/time";
 
 export async function GET(req: Request) {
   return handle(async () => {
-    const date = new URL(req.url).searchParams.get("date") || editionDate();
-    if (!isValidDate(date) || date > editionDate()) return fail("date", "Invalid date.");
+    const date = new URL(req.url).searchParams.get("date") || (await todayFor());
+    if (!isValidDate(date) || date > (await todayFor())) return fail("date", "Invalid date.");
     const L = await getLocale();
     const pid = await readPlayerId();
     // statistiques de la communauté par manche : seulement pour les manches déjà jouées (ou les jours passés)
@@ -20,7 +21,7 @@ export async function GET(req: Request) {
       myTotal = r?.total ?? null;
     }
     const stats = await dayStats(date);
-    const isPast = date < editionDate();
+    const isPast = date < (await todayFor());
     return json({
       date, ...stats,
       perRound: isPast ? stats.perRound : stats.perRound.filter((r) => doneRounds.has(`${r.game}:${r.round}`)),

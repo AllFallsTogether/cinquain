@@ -3,7 +3,9 @@ import { randomBytes } from "node:crypto";
 import { GAMES, type GameId } from "../games";
 import { titleFor } from "../games/meta";
 import type { Locale } from "../i18n";
-import { editionDate, rankedWindowOpen } from "../time";
+import { addDays, editionDate, rankedWindowOpen } from "../time";
+import { FREE_ARCHIVE_DAYS } from "../site";
+import { playerTz } from "./clock";
 import { dayBonusOrder, dayOrder, getOrCreateDay, publicDay, type DayRecord } from "./daily";
 import { q } from "./db";
 import { isPremium } from "./premium";
@@ -11,6 +13,14 @@ import { isPremium } from "./premium";
 export type Mode = "daily" | "practice" | "bonus";
 export const isMode = (m: unknown): m is Mode => m === "daily" || m === "practice" || m === "bonus";
 export class PlayError extends Error { constructor(public code: string, msg: string, public status = 400) { super(msg); } }
+
+/** Une édition passée hors de la fenêtre gratuite (FREE_ARCHIVE_DAYS) se rejoue avec Premium. */
+export function archiveLocked(date: string, today: string, premium: boolean) {
+  return !premium && date < addDays(today, -FREE_ARCHIVE_DAYS);
+}
+const archiveError = (fr: boolean) => new PlayError("premium-archive", fr
+  ? `Les ${FREE_ARCHIVE_DAYS} dernières éditions se rejouent gratuitement ; l'archive complète est réservée aux membres Premium.`
+  : `The last ${FREE_ARCHIVE_DAYS} editions are free to replay; the full archive is for Premium members.`, 402);
 
 interface PlayRow { game: GameId; round: number; started_at: Date | null; answers: unknown[]; done: boolean; acc: number | null; image_views: number }
 interface RunRow { started_at: Date; finished_at: Date | null; total: number | null; share_id: string | null }
@@ -51,22 +61,24 @@ function buildProgress(day: DayRecord, mode: Mode, plays: PlayRow[], L: Locale) 
   return progress;
 }
 
-export function resolveMode(date: string, run: RunRow | null, now = new Date()): Mode | null {
-  const today = editionDate(now);
+export function resolveMode(date: string, run: RunRow | null, tz: string, now = new Date()): Mode | null {
+  const today = editionDate(now, tz);
   if (date > today) return null;
-  if (rankedWindowOpen(date, run?.started_at ?? null, now)) return "daily";
+  if (rankedWindowOpen(date, run?.started_at ?? null, now, tz)) return "daily";
   return "practice";
 }
 
 export async function getState(playerId: string | null, date: string, requested: Mode | undefined, L: Locale) {
-  const today = editionDate();
+  const tz = await playerTz();
+  const today = editionDate(new Date(), tz);
   if (date > today) throw new PlayError("future", L === "fr" ? "Cette édition n'est pas encore publiée." : "This edition isn't out yet.", 404);
   const day = await getOrCreateDay(date);
   const dailyRows = await loadRows(playerId, date, "daily");
-  const canDaily = resolveMode(date, dailyRows.run) === "daily";
+  const canDaily = resolveMode(date, dailyRows.run, tz) === "daily";
   let mode: Mode = requested ?? (canDaily ? "daily" : "practice");
   if (mode === "daily" && !canDaily && !dailyRows.run?.finished_at) mode = "practice";
   if (mode === "practice" && date === today) mode = "daily"; // pas d'entraînement sur l'édition du jour
+  if (mode === "practice" && archiveLocked(date, today, await isPremium(playerId))) throw archiveError(L === "fr");
   const { plays, run } = mode === "daily" ? dailyRows : await loadRows(playerId, date, mode);
   const progress = buildProgress(day, mode, plays, L);
   const order = gamesFor(day, mode);
@@ -84,11 +96,13 @@ export type PlayState = Awaited<ReturnType<typeof getState>>;
 
 async function guard(playerId: string, date: string, mode: Mode, L: Locale) {
   const fr = L === "fr";
-  const today = editionDate();
+  const tz = await playerTz();
+  const today = editionDate(new Date(), tz);
   if (date > today) throw new PlayError("future", fr ? "Édition non publiée." : "Edition not published.", 404);
   const run = (await q<RunRow>("select started_at, finished_at, total, share_id from runs where player_id=$1 and date=$2::date and mode=$3", [playerId, date, mode]))[0] ?? null;
-  if (mode === "daily" && !rankedWindowOpen(date, run?.started_at ?? null)) throw new PlayError("closed", fr ? "Cette édition est terminée : vous pouvez la rejouer en entraînement." : "This edition is over: you can replay it in practice mode.", 409);
+  if (mode === "daily" && !rankedWindowOpen(date, run?.started_at ?? null, new Date(), tz)) throw new PlayError("closed", fr ? "Cette édition est terminée : vous pouvez la rejouer en entraînement." : "This edition is over: you can replay it in practice mode.", 409);
   if (mode === "practice" && date === today) throw new PlayError("no-practice-today", fr ? "L'édition du jour se joue en mode classé." : "Today's edition is played in ranked mode.", 409);
+  if (mode === "practice" && archiveLocked(date, today, await isPremium(playerId))) throw archiveError(fr);
   if (mode === "bonus" && !(await isPremium(playerId))) throw new PlayError("premium", fr ? "Les défis bonus sont réservés aux membres Premium." : "Bonus challenges are for Premium members.", 402);
   const day = await getOrCreateDay(date);
   return { day, run };

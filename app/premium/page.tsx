@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import { getT } from "@/lib/i18n/server";
 import { readPlayerId } from "@/lib/server/player";
 import { premiumUntil } from "@/lib/server/premium";
-import { demoBilling } from "@/lib/server/stripe";
+import { demoBilling, stripeEnabled } from "@/lib/server/stripe";
+import { syncCheckoutSession } from "@/lib/server/billing";
 import { q } from "@/lib/server/db";
 import { formatDateLong } from "@/lib/time";
 import { PREMIUM_PRICE } from "@/lib/site";
@@ -15,16 +16,18 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: "Premium", description: t("Cinquain is free. Premium removes ads and adds detailed stats, full history, bonus challenges and profile customisation.", "Cinquain est gratuit. Premium retire les publicités et ajoute statistiques détaillées, historique complet, défis bonus et personnalisation du profil."), alternates: { canonical: "/premium" } };
 }
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
-  const { status } = await searchParams;
+export default async function Page({ searchParams }: { searchParams: Promise<{ status?: string; session_id?: string }> }) {
+  const { status, session_id } = await searchParams;
   const { t, L } = await getT();
   const pid = await readPlayerId();
+  // Retour de Stripe : active tout de suite, sans attendre le webhook.
+  if (status === "success" && session_id && pid && stripeEnabled()) await syncCheckoutSession(session_id, pid);
   const until = await premiumUntil(pid);
   const premium = !!until && until > new Date();
   const hasAccount = pid ? (await q("select 1 from accounts where player_id=$1", [pid])).length > 0 : false;
   const demo = demoBilling();
-  const free = [t("All daily games", "Tous les jeux quotidiens"), t("Results and scores", "Résultats et scores"), t("Overall leaderboard", "Classement général"), t("Discreet ads", "Publicités discrètes")];
-  const pro = [t("No ads", "Suppression des publicités"), t("Detailed statistics", "Statistiques détaillées"), t("Full history", "Historique complet"), t("Extra challenges — 3 bonus games a day", "Défis supplémentaires — 3 jeux bonus par jour"), t("Comparative statistics", "Statistiques comparatives"), t("Profile customisation", "Personnalisation du profil")];
+  const free = [t("All daily games", "Tous les jeux quotidiens"), t("Results and scores", "Résultats et scores"), t("Overall leaderboard", "Classement général"), t("Last 7 days of archives", "Archives des 7 derniers jours"), t("Discreet ads", "Publicités discrètes")];
+  const pro = [t("No ads", "Suppression des publicités"), t("Detailed statistics", "Statistiques détaillées"), t("Full archive and history", "Archives et historique complets"), t("Extra challenges — 3 bonus games a day", "Défis supplémentaires — 3 jeux bonus par jour"), t("Comparative statistics", "Statistiques comparatives"), t("Profile customisation", "Personnalisation du profil")];
   const faq: [string, string][] = [
     [t("Is Cinquain still free?", "Cinquain reste-t-il gratuit ?"), t("Yes. The five daily games, scores, streaks and the leaderboard are free and always will be. Premium is optional.", "Oui. Les cinq jeux du jour, les scores, les séries et le classement sont gratuits et le resteront. Premium est facultatif.")],
     [t("Does Premium give an advantage in the ranking?", "Premium donne-t-il un avantage au classement ?"), t("No. Bonus games don't count towards the main leaderboard: everyone competes on the same five games.", "Non. Les jeux bonus ne comptent pas au classement principal : tout le monde concourt sur les cinq mêmes jeux.")],
@@ -40,7 +43,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
         <p className="lede" style={{ margin: "12px auto 0" }}>{t("Support an independent, ad-light daily game — and get more out of every edition.", "Soutenez un jeu quotidien indépendant et sobre en publicité — et profitez davantage de chaque édition.")}</p>
       </section>
 
-      {status === "success" && <div className="unlock" style={{ marginBottom: 18 }}><span className="big-ico">✦</span><div><b>{t("Thank you! Your Premium is being activated.", "Merci ! Votre Premium est en cours d'activation.")}</b><div className="small">{t("It can take a few seconds. Refresh if needed.", "Cela peut prendre quelques secondes. Actualisez si besoin.")}</div></div></div>}
+      {status === "success" && premium && <div className="unlock" style={{ marginBottom: 18 }}><span className="big-ico">✦</span><div><b>{t("Thank you! Premium is active.", "Merci ! Premium est actif.")}</b><div className="small">{t("Stripe emails you a receipt for each payment.", "Stripe vous envoie un reçu par e-mail à chaque paiement.")}</div></div></div>}
+      {status === "success" && !premium && <div className="unlock" style={{ marginBottom: 18 }}><span className="big-ico">✦</span><div><b>{t("Thank you! Your Premium is being activated.", "Merci ! Votre Premium est en cours d'activation.")}</b><div className="small">{t("It can take a few seconds. Refresh if needed.", "Cela peut prendre quelques secondes. Actualisez si besoin.")}</div></div></div>}
       {status === "cancel" && <div className="warn" style={{ marginBottom: 18 }}>{t("Payment cancelled — nothing was charged.", "Paiement annulé — rien n'a été prélevé.")}</div>}
 
       <div className="plans">
@@ -52,7 +56,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
         </section>
         <section className="card plan premium">
           <span className="ribbon">{t("Optional", "Optionnel")}</span>
-          <div className="eyebrow" style={{ color: "var(--gold)" }}>Premium ✦</div>
+          <div className="eyebrow" style={{ color: "var(--gold-on-ink)" }}>Premium ✦</div>
           <div className="price">{L === "fr" ? "2,99 €" : "€2.99"} <small>/ {t("month", "mois")}</small></div>
           <ul className="feature-list">{pro.map((f) => <li key={f}>{f}</li>)}</ul>
           {premium && until && <p className="small"><b>{t("Active", "Actif")}</b> — {t("until", "jusqu'au")} {formatDateLong(until.toISOString().slice(0, 10), L)}</p>}

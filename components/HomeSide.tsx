@@ -47,12 +47,12 @@ export function HomeSide({ state, playing, finished }: { state: PlayState; playi
       <section className="card pad center">
         <div className="eyebrow">{t("Next edition in", "Prochaine édition dans")}</div>
         <Countdown />
-        <p className="tiny muted" style={{ marginTop: 4 }}>{t("Five new games at midnight, Paris time.", "Cinq nouveaux jeux à minuit, heure de Paris.")}</p>
+        <p className="tiny muted" style={{ marginTop: 4 }}>{t("Five new games at midnight, your local time.", "Cinq nouveaux jeux à minuit, heure locale.")}</p>
       </section>
 
       <section className="card pad bonus-card">
         <div className="stars" aria-hidden>{[[12, 18, "#f4b316"], [80, 22, "#b04fd8"], [64, 70, "#4461f2"], [26, 76, "#1f9d6b"], [90, 60, "#ee5a3c"]].map(([x, y, c], i) => <i key={i} style={{ left: `${x}%`, top: `${y}%`, background: c as string, animationDelay: `${i * 0.4}s` }} />)}</div>
-        <div className="eyebrow" style={{ color: "var(--gold)" }}>✦ {t("Bonus challenges", "Défis bonus")}</div>
+        <div className="eyebrow" style={{ color: "var(--gold-text)" }}>✦ {t("Bonus challenges", "Défis bonus")}</div>
         <p style={{ fontWeight: 800, fontSize: "1.1rem", margin: "6px 0 12px" }}>{t("Still hungry? Three extra games every day.", "Encore faim ? Trois jeux en plus chaque jour.")}</p>
         <Link href={me?.premium ? "/bonus" : "/premium"} className="btn gold small">{me?.premium ? t("Play the bonus", "Jouer le bonus") : t("Discover Premium", "Découvrir Premium")}</Link>
       </section>

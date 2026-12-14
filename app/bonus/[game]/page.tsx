@@ -1,3 +1,4 @@
+import { today as todayFor } from "@/lib/server/clock";
 import { notFound, redirect } from "next/navigation";
 import { GameScreen } from "@/components/GameScreen";
 import { isGameId } from "@/lib/games";
@@ -19,7 +20,7 @@ export default async function Page({ params }: { params: Promise<{ game: string 
   if (!isGameId(game)) notFound();
   const pid = await readPlayerId();
   if (!(await isPremium(pid))) redirect("/bonus");
-  const state = await getState(pid, editionDate(), "bonus", await getLocale());
+  const state = await getState(pid, (await todayFor()), "bonus", await getLocale());
   if (!state.order.includes(game)) notFound();
   return <GameScreen initial={state} game={game} base="/bonus" />;
 }

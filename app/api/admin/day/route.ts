@@ -3,7 +3,7 @@ import { isAdmin } from "@/lib/server/admin";
 import { q } from "@/lib/server/db";
 import { dayOrder, ensureDays, generateGame, getOrCreateDay, MAX_FUTURE_DAYS, readDay, verifyPayload, type DayPayload } from "@/lib/server/daily";
 import { GAMES, isGameId } from "@/lib/games";
-import { addDays, editionDate, isValidDate } from "@/lib/time";
+import { addDays, editionDate, isValidDate, worldDates } from "@/lib/time";
 
 async function playsCount(date: string) {
   const rows = await q<{ game: string; n: string }>("select game, count(distinct player_id)::text as n from plays where date=$1::date and mode='daily' group by game", [date]);
@@ -52,7 +52,7 @@ export async function POST(req: Request) {
       case "save": {
         const { date, game } = b;
         if (!isValidDate(date) || !isGameId(game)) return fail("bad", "Requête invalide.");
-        if (date < today) return fail("past", "On ne modifie pas une édition passée.", 409);
+        if (date < worldDates().earliest) return fail("past", "On ne modifie pas une édition terminée partout dans le monde.", 409);
         if (date > addDays(today, MAX_FUTURE_DAYS)) return fail("far", "Trop loin dans le futur.", 409);
         const plays = await playsCount(date);
         if (plays[game]) return fail("played", `${plays[game]} joueur(s) ont déjà commencé ce jeu : modification bloquée.`, 409);

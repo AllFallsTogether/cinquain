@@ -1,3 +1,4 @@
+import { today as todayFor } from "@/lib/server/clock";
 import "server-only";
 import type { Locale } from "../i18n";
 import { editionDate } from "../time";
@@ -8,7 +9,7 @@ import { readPlayerId } from "./player";
 export async function todayState(L: Locale) {
   // lecture du cookie hors du try : Next doit pouvoir détecter le rendu dynamique
   const pid = await readPlayerId();
-  try { return await getState(pid, editionDate(), "daily", L); }
+  try { return await getState(pid, (await todayFor()), "daily", L); }
   catch (e) { console.error("[today]", e); return null; }
 }
 export function progressSummary(s: NonNullable<Awaited<ReturnType<typeof todayState>>>) {

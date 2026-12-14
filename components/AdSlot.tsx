@@ -2,8 +2,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { useApp } from "./AppProvider";
-
-const CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
+import { ADSENSE_CLIENT as CLIENT, loadAdsense } from "@/lib/ads";
 
 /**
  * Emplacement publicitaire discret : jamais pendant une partie, jamais pour les membres Premium.
@@ -13,17 +12,16 @@ export function AdSlot({ slot }: { slot?: string }) {
   const { me, t } = useApp();
   const ref = useRef<HTMLModElement>(null);
   const useNetwork = !!CLIENT && !!slot;
+  // Jamais de requête publicitaire pour un abonné, et une seule demande d'annonce par emplacement affiché.
+  const show = !me?.premium;
   useEffect(() => {
-    if (!useNetwork || me?.premium) return;
-    if (!document.querySelector("script[data-adsense]")) {
-      const s = document.createElement("script");
-      s.async = true; s.dataset.adsense = "1"; s.crossOrigin = "anonymous";
-      s.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${CLIENT}`;
-      document.head.appendChild(s);
-    }
-    try { ((window as any).adsbygoogle = (window as any).adsbygoogle || []).push({}); } catch { /* */ }
-  }, [useNetwork, me?.premium]);
-  if (me?.premium) return null;
+    const el = ref.current;
+    if (!show || !useNetwork || !el || el.dataset.requested) return;
+    el.dataset.requested = "1";
+    loadAdsense();
+    try { ((window as any).adsbygoogle = (window as any).adsbygoogle || []).push({}); } catch { /* bloqueur de publicité */ }
+  }, [show, useNetwork]);
+  if (!show) return null;
   return (
     <aside className="ad-slot" aria-label={t("Advertisement", "Publicité")}>
       <span className="ad-label">{t("Advertisement", "Publicité")}</span>

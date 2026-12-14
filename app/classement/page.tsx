@@ -1,3 +1,4 @@
+import { today as todayFor } from "@/lib/server/clock";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { dayStats, gameLeaderboard, hallOfFame, leaderboard, participation, periodLeaderboard, streakLeaderboard } from "@/lib/server/stats";
@@ -23,7 +24,7 @@ type Tab = (typeof TABS)[number];
 export default async function Page({ searchParams }: { searchParams: Promise<{ date?: string; tab?: string; game?: string; scope?: string }> }) {
   const sp = await searchParams;
   const { t, L } = await getT();
-  const today = editionDate();
+  const today = (await todayFor());
   const date = isValidDate(sp.date) && sp.date <= today && sp.date >= EPOCH ? sp.date : today;
   const tab: Tab = (TABS as readonly string[]).includes(sp.tab ?? "") ? (sp.tab as Tab) : "day";
   const dayGames = tab === "day" ? await lineupOf(date) : [];

@@ -43,7 +43,7 @@ export function MosaiqueGame({ pub, gs, round, date, mode, start, submit, onNext
   const tap = (i: number) => {
     if (phase !== "input") return;
     setSel((s) => { const n = new Set(s); if (n.has(i)) n.delete(i); else if (n.size < r.count) n.add(i); return n; });
-    sfx.tap();
+    sfx.place();
   };
 
   if (st.done) {

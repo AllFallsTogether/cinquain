@@ -112,7 +112,7 @@ export function GameScreen({ initial, game, base }: { initial: PlayState; game: 
     if (view === "summary" && fresh !== null && !celebrated.current) {
       celebrated.current = true;
       if (state.finished) { confetti(160); sfx.fanfare(); }
-      else if ((gs.score ?? 0) >= 80) confetti(70);
+      else { sfx.gameDone(); if ((gs.score ?? 0) >= 80) confetti(70); }
     }
   }, [view, fresh, state.finished, gs.score]);
 
@@ -127,7 +127,7 @@ export function GameScreen({ initial, game, base }: { initial: PlayState; game: 
         <Link href={base || "/"} className="back"><IconArrowLeft />{backLabel}</Link>
         <div className="row" style={{ gap: 12 }}>
           {modeChip && <span className="chip">{modeChip}</span>}
-          {n > 1 && <div className="round-dots" aria-label={t(`Round ${Math.min(viewRound + 1, n)} of ${n}`, `Manche ${Math.min(viewRound + 1, n)} sur ${n}`)}>{roundDots.map((s, i) => <span key={i} data-state={s} />)}</div>}
+          {n > 1 && <div className="round-dots" role="img" aria-label={t(`Round ${Math.min(viewRound + 1, n)} of ${n}`, `Manche ${Math.min(viewRound + 1, n)} sur ${n}`)}>{roundDots.map((s, i) => <span key={i} data-state={s} />)}</div>}
         </div>
       </div>
 

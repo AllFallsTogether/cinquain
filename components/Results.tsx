@@ -139,13 +139,13 @@ export function Results({ state, base, siteUrl }: { state: PlayState; base: stri
 
       {!me?.premium ? (
         <section className="card pad bonus-card" style={{ marginTop: 26 }}>
-          <div className="eyebrow" style={{ color: "var(--gold)" }}>✦ Premium</div>
+          <div className="eyebrow" style={{ color: "var(--gold-text)" }}>✦ Premium</div>
           <p style={{ fontWeight: 800, fontSize: "1.15rem", margin: "6px 0 12px" }}>{t("Done already? Three bonus games are waiting — plus detailed stats and no ads.", "Déjà fini ? Trois jeux bonus vous attendent — avec stats détaillées et sans pub.")}</p>
           <Link href="/premium" className="btn gold small">{t("See Premium", "Voir Premium")}</Link>
         </section>
       ) : state.mode === "daily" && (
         <section className="card pad bonus-card" style={{ marginTop: 26 }}>
-          <div className="eyebrow" style={{ color: "var(--gold)" }}>✦ {t("Bonus", "Bonus")}</div>
+          <div className="eyebrow" style={{ color: "var(--gold-text)" }}>✦ {t("Bonus", "Bonus")}</div>
           <p style={{ fontWeight: 800, fontSize: "1.15rem", margin: "6px 0 12px" }}>{t("Your three bonus games are ready.", "Vos trois jeux bonus sont prêts.")}</p>
           <Link href="/bonus" className="btn gold small">{t("Play the bonus", "Jouer le bonus")}</Link>
         </section>

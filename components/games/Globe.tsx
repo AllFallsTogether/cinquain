@@ -47,7 +47,7 @@ export function GlobeGame({ pub, gs, round, date, mode, submit, onNext, isLast, 
     <div>
       <p className="prompt">{t("Where is", "Où se trouve")} <strong>{r.name}</strong>{L === "fr" ? " ?" : "?"}<span className="sub">{r.country} · {t("Drag to spin, tap to drop your pin.", "Glissez pour tourner, touchez pour planter l'épingle.")}</span></p>
       <GlobeView label={t("Interactive globe: drag to rotate, tap to place a pin", "Globe interactif : glissez pour tourner, touchez pour placer l'épingle")}
-        markers={pin ? [{ ...pin, kind: "pin" }] : []} onPick={(p) => { setPin(p); sfx.tap(); haptic(6); }} />
+        markers={pin ? [{ ...pin, kind: "pin" }] : []} onPick={(p) => { setPin(p); sfx.place(); haptic(6); }} />
       <div className="dial-readout">{pin ? <span className="num">{fmtLL(pin, L)}</span> : <span className="muted">{t("No pin yet", "Pas encore d'épingle")}</span>}</div>
       <div className="actions"><button className="btn game big" disabled={!pin || busy} onClick={onSubmit}>{busy ? "…" : t("Drop it here", "C'est ici")}</button></div>
     </div>

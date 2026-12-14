@@ -1,6 +1,21 @@
 /** Journal des nouveautés, affiché sur /nouveautes (le plus récent d'abord). */
 export const CHANGELOG: { date: string; en: { title: string; items: string[] }; fr: { title: string; items: string[] } }[] = [
   {
+    date: "2026-12-14",
+    en: { title: "Your midnight, wherever you are", items: [
+      "Each new edition now arrives at midnight in your own time zone — players further east simply get it first.",
+      "The last 7 editions are free to replay; Premium opens the full archive.",
+      "Softer, richer sounds, and an optional ambient soundtrack (off by default, silent during games).",
+      "Fixes: an end-of-game button that could be unreadable, better contrast and accessibility.",
+    ] },
+    fr: { title: "Votre minuit, où que vous soyez", items: [
+      "Chaque nouvelle édition arrive désormais à minuit dans votre propre fuseau horaire : les joueurs plus à l'est la découvrent simplement plus tôt.",
+      "Les 7 dernières éditions se rejouent gratuitement ; Premium ouvre l'archive complète.",
+      "Des sons plus doux et plus riches, et une musique d'ambiance facultative (désactivée par défaut, muette pendant les jeux).",
+      "Corrections : un bouton de fin de jeu parfois illisible, meilleurs contrastes et accessibilité.",
+    ] },
+  },
+  {
     date: "2026-12-12",
     en: { title: "Eleven games that rotate", items: [
       "Five families — Places, Perception, Time, Magnitudes, Memory — with one game from each every day. The same game never comes back two days in a row.",

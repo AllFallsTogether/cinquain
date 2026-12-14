@@ -2,7 +2,7 @@
 
 ## 2.1 Le concept
 
-- **Chaque nuit à minuit (heure de Paris)**, une édition numérotée paraît : *Cinquain N°12*.
+- **Chaque nuit à minuit, heure locale du joueur** (depuis la v3.1 ; auparavant heure de Paris), une édition numérotée paraît : *Cinquain N°12*. Le contenu du jour J est le même pour tous ; les joueurs plus à l'est le reçoivent simplement plus tôt.
 - **Cinq jeux**, chacun d'une compétence différente, joués dans l'ordre conseillé ou librement.
 - **Identiques pour tous** : même contenu, mêmes réponses, même notation.
 - **Chaque jeu est noté sur 100** → score du jour **sur 500**, assorti d'un titre poétique : *Brouillon, Vers libre, Rime, Strophe, Ode, Sonnet, Chef-d'œuvre*.
@@ -98,3 +98,9 @@ Boussole révèle maintenant le vrai trajet (grand cercle) sur un globe 3D.
 **Google Earth n'a pas été utilisé** : son contenu ne peut pas être intégré librement dans un site tiers, et les tuiles 3D de Google Maps Platform sont payantes, avec des conditions d'affichage strictes. Le globe est donc dessiné avec d3-geo et les données Natural Earth (domaine public). Il est rotatif, zoomable et animé.
 
 Diapason et Écho utilisent le son. Le score dépend de l'oreille et ces jeux demandent du son (casque conseillé). Pour Diapason, le son est fabriqué par le serveur et envoyé sous forme de fichier WAV à écoute limitée, afin que la fréquence ne figure pas dans la page.
+
+## Mise à jour v3.1 : audience mondiale, archives, sons
+
+- **Heure locale** : chaque joueur reçoit l'édition à minuit chez lui, détectée automatiquement sur son appareil. Le fuseau s'affiche dans Paramètres. Les séries, le compte à rebours et les statistiques horaires suivent ce fuseau.
+- **Archives** : les 7 dernières éditions se rejouent gratuitement ; l'archive complète est réservée à Premium. Un joueur garde toujours l'accès à ses propres résultats des jours joués.
+- **Sons** : timbres plus doux (marimba, cloche). Nouveaux sons pour poser une épingle ou déplacer une carte, et pour la fin de chaque jeu. Une **musique d'ambiance générée** est proposée, désactivée par défaut, et coupée pendant les jeux (indispensable pour Diapason et Écho). Les grands jeux quotidiens restent très sobres en son : nous suivons cette retenue, sans musique imposée.

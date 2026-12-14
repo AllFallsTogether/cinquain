@@ -22,11 +22,15 @@ Sans `DATABASE_URL`, la base est un Postgres embarqué (PGlite) stocké dans `.d
 npm test                     # tests unitaires (génération sur 2 ans, notation, horloge)
 npm run typecheck
 npm run build && npm start   # puis, dans un autre terminal :
-node scripts/integrity-check.mjs http://localhost:3000   # 40 contrôles
+node scripts/integrity-check.mjs http://localhost:3000   # 54 contrôles
+node scripts/e2e/audit.js     # toutes les pages × 3 configurations (BASE=…, AXE=chemin/axe.min.js pour l'accessibilité)
 node scripts/e2e/play.js     # partie complète dans Chromium (BASE=…, DESKTOP=1, DARK=1, OUT=dossier)
 ```
 
-## Option A — Vercel + Neon (0 € au démarrage, recommandé)
+## Option A — Vercel Pro + Neon (recommandé, environ 20 $/mois)
+
+> **Important** : l'offre gratuite *Hobby* de Vercel est réservée à un usage **personnel et non commercial** (conditions d'utilisation de Vercel, section 4). Un site avec publicités et abonnement payant est commercial : il faut l'offre **Pro** (environ 20 $ par mois et par membre). Pour démarrer à moindre coût, voir l'option B. Les tests internes, avant ouverture au public, peuvent se faire sur Hobby.
+> La base Neon gratuite (1 Go, 100 heures de calcul par mois) suffit au lancement ; passer à l'offre payante si la base est suspendue faute de quota (le tableau de bord Neon l'indique).
 
 1. Créer une base sur Neon (ou Supabase) et copier l'URL de connexion *poolée*.
 2. Importer le dépôt dans Vercel. Variables d'environnement :

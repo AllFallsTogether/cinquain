@@ -115,8 +115,8 @@ const PLAY = {
   const b = await chromium.launch();
   const ctx = await b.newContext({ ...(process.env.DESKTOP ? { viewport: { width: 1280, height: 860 } } : devices['iPhone 13']), colorScheme: process.env.DARK ? 'dark' : 'light' });
   const p = await ctx.newPage();
-  p.on('pageerror', e => errors.push('pageerror: ' + e.message));
-  p.on('console', m => { if (m.type() === 'error' && !/403|Already seen/.test(m.text())) errors.push('console: ' + m.text()); });
+  p.on('pageerror', e => errors.push('pageerror: ' + e.message + ' @ ' + (e.stack || '').split('\n').slice(0, 3).join(' | ') + ' [' + p.url() + ']'));
+  p.on('console', m => { if (m.type() === 'error' && !/403|Already seen/.test(m.text())) errors.push('console: ' + m.text() + ' [' + (m.location()?.url || '').slice(0, 90) + ' @ ' + p.url().replace(BASE, '') + ']'); });
   let step = 0;
   const shot = (n) => p.screenshot({ path: `${OUT}/${String(++step).padStart(2, '0')}-${n}.png`, fullPage: true });
   const ARCHIVE = process.env.ARCHIVE; // ex. ARCHIVE=2026-12-11 : rejoue une édition passée en entraînement
@@ -130,6 +130,10 @@ const PLAY = {
     await p.click('button:has-text("Let\'s play")');
     await PLAY[g](p, (n) => shot(`${g}-${n}`));
     await p.waitForSelector('.game-summary');
+    // les boutons de l'écran de fin de jeu doivent être lisibles (texte ≠ fond) et de taille normale
+    const bad = await p.$$eval('.game-summary .actions .btn', (xs) => xs.filter((x) => { const c = getComputedStyle(x); return c.color === c.backgroundColor || x.getBoundingClientRect().height > 70; }).map((x) => x.textContent));
+    if (bad.length) errors.push(`bouton illisible en fin de jeu (${g}) : ${bad.join(', ')}`);
+    if (i === 0) await shot(`${g}-summary`);
     if (i < order.length - 1) await p.click('a:has-text("Next :")');
   }
   await p.waitForTimeout(1200);
@@ -145,7 +149,7 @@ const PLAY = {
   await p.goto(`${BASE}/jeu/${absent}`); await shot(`not-today-${absent}`);
   if (process.env.BONUS) {
     // Premium (démo) puis les trois défis bonus : des jeux absents de l'édition du jour
-    await p.goto(BASE + '/premium'); await p.click('button:has-text("Try Premium (demo)")'); await p.waitForSelector('text=Active');
+    await p.goto(BASE + '/premium'); await p.check('.consent input'); await p.click('button:has-text("Try Premium (demo)")'); await p.waitForSelector('text=Active');
     await p.goto(BASE + '/bonus'); await p.waitForSelector('.tile'); await shot('bonus-premium');
     const bonus = await p.$$eval('.tiles .tile', (xs) => xs.map((x) => x.getAttribute('data-game')));
     console.log('BONUS:', bonus.join(', '));

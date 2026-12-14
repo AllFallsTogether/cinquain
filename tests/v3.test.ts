@@ -145,3 +145,12 @@ describe("avatars", () => {
     expect(avatarAllowed(skin, false)).toBe(true); // toutes les carnations sont gratuites
   });
 });
+
+describe("Postgres (production)", () => {
+  it("les paramètres JSON sont analysés par Postgres, pas stockés comme chaînes", async () => {
+    const { pgJson } = await import("@/lib/sql");
+    expect(pgJson("insert into days (date, number, payload) values ($1::date, $2, $3::jsonb)")).toBe("insert into days (date, number, payload) values ($1::date, $2, $3::text::jsonb)");
+    expect(pgJson("set answers = plays.answers || $9::jsonb, x = $10::jsonb")).toBe("set answers = plays.answers || $9::text::jsonb, x = $10::text::jsonb");
+    expect(pgJson("select '{}'::jsonb, $1::date")).toBe("select '{}'::jsonb, $1::date");
+  });
+});

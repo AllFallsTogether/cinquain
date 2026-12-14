@@ -1,3 +1,4 @@
+import { today as todayFor } from "@/lib/server/clock";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { GameScreen } from "@/components/GameScreen";
@@ -24,7 +25,7 @@ export default async function Page({ params }: { params: Promise<{ game: string 
   const { game } = await params;
   if (!isGameId(game)) notFound();
   const pid = await readPlayerId(), L = await getLocale();
-  const state = await getState(pid, editionDate(), "daily", L);
+  const state = await getState(pid, (await todayFor()), "daily", L);
   if (!state.order.includes(game)) return <NotToday game={game} next={nextAppearance(game, state.date)} L={L} premium={await isPremium(pid)} />;
   return <GameScreen initial={state} game={game} base="" />;
 }

@@ -1,3 +1,4 @@
+import { today as todayFor } from "@/lib/server/clock";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { GameTiles, ProgressRing, PlayCta } from "@/components/DayOverview";
@@ -19,7 +20,7 @@ export default async function Page() {
   const pid = await readPlayerId();
   const premium = await isPremium(pid);
   if (!premium) {
-    const bonusOrder = dayBonusOrder((await getOrCreateDay(editionDate())).payload);
+    const bonusOrder = dayBonusOrder((await getOrCreateDay((await todayFor()))).payload);
     return (
       <div className="wrap">
         <section className="hero" style={{ paddingBottom: 20 }}>
@@ -44,7 +45,7 @@ export default async function Page() {
       </div>
     );
   }
-  const s = await getState(pid, editionDate(), "bonus", L);
+  const s = await getState(pid, (await todayFor()), "bonus", L);
   return (
     <div className="wrap">
       <section className="hero" style={{ paddingBottom: 20 }}>

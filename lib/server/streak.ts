@@ -1,5 +1,6 @@
 import "server-only";
 import { addDays, diffDays, editionDate } from "../time";
+import { today as todayFor } from "./clock";
 import { q } from "./db";
 
 /** Dates jouées (édition classée terminée) et dates couvertes par un gel de série. */
@@ -14,7 +15,7 @@ export async function streakDates(playerId: string) {
  * afin qu'une série ne soit pas perdue pour un oubli ponctuel.
  */
 export async function applyFreezes(playerId: string): Promise<string[]> {
-  const today = editionDate();
+  const today = await todayFor();
   const { played, frozen } = await streakDates(playerId);
   const covered = new Set([...played, ...frozen]);
   const last = [...covered].sort().pop();
@@ -46,5 +47,5 @@ export function computeStreak(played: string[], frozen: string[], today = editio
 
 export async function currentStreak(playerId: string) {
   const { played, frozen } = await streakDates(playerId);
-  return computeStreak(played, frozen).current;
+  return computeStreak(played, frozen, await todayFor()).current;
 }

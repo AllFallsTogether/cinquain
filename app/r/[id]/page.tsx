@@ -1,3 +1,4 @@
+import { today as todayFor } from "@/lib/server/clock";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -29,7 +30,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const { t, L } = await getT();
   const r = await sharedRun(id);
   if (!r) notFound();
-  const isToday = r.date === editionDate();
+  const isToday = r.date === (await todayFor());
   return (
     <div className="col result-hero">
       <div className="eyebrow">Cinquain #{r.number} · {formatDateLong(r.date, L)}</div>

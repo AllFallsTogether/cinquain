@@ -39,7 +39,11 @@ docs/                   documentation
 
 ## 4.3 Le système quotidien
 
-1. **Horloge commune** (`lib/time.ts`) : l'édition change à minuit **Europe/Paris** pour tout le monde (configurable). Un joueur à Montréal et un joueur à Tokyo jouent la même édition au même instant. Changements d'heure gérés (journées de 23 h et 25 h testées).
+1. **Horloge par joueur** (`lib/time.ts`, `lib/server/clock.ts`, v3.1) : l'édition change à minuit **dans le fuseau du joueur**.
+   - Le navigateur envoie son fuseau IANA dans le cookie `cq_tz`, posé avant l'affichage par le script du `<head>`. À défaut, le serveur utilise l'en-tête `x-vercel-ip-timezone`, puis `EDITION_TZ`.
+   - Garde-fou : aucune édition postérieure à la date du jour à **UTC+14** n'est jamais servie (`worldDates().latest`), quel que soit le fuseau déclaré. Tricher sur son fuseau donne au plus quelques heures d'avance, comme pour un joueur qui habite vraiment en Océanie.
+   - La pré-génération part de la date à UTC−12. `/api/health` vérifie l'édition UTC+14. L'admin ne peut plus modifier une édition commencée quelque part.
+   - Changements d'heure gérés (journées de 23 h et 25 h testées).
 2. **Génération déterministe** : chaque jeu est produit par `generate()` à partir d'une graine `SEED_SECRET | date | jeu`. Le secret rend les journées futures imprévisibles même si le code est public.
 3. **Gel en base** : la première demande d'une journée (ou le planificateur, ou l'admin) génère les cinq jeux et les enregistre dans `days` (`insert … on conflict do nothing`, puis relecture). Ensuite, **tout le monde lit la même version figée**, même si la banque de contenus change ou si le code évolue.
 4. **Anti-répétition** : chaque journée enregistre les contenus utilisés ; la génération exclut ceux des N derniers jours, N étant proportionnel à la taille de chaque banque.
@@ -153,3 +157,13 @@ bank_items(id, game, data jsonb, active)                      — contenus ajout
 - **Nouvelle table** : `password_resets`. Le jeton est stocké sous forme de hachage SHA-256 ; il est valable 1 h et à usage unique.
 - **E-mail** : `lib/server/mail.ts` (API HTTP de Resend, sans SDK).
 - **Avatars** : `Avatar` est de type `glyph` ou `face`. `normalizeAvatar` garde les anciens avatars en `glyph`. `avatarAllowed` et `bannerAvailable` vérifient côté serveur les droits Premium et badges.
+
+## Mise à jour v3.1
+
+- **Postgres en production** : avec le pilote `postgres`, une chaîne JSON passée à `$n::jsonb` était stockée comme une *chaîne* JSON, ce qui faisait planter l'état du jour. `lib/sql.ts` réécrit les paramètres en `$n::text::jsonb`. Ce défaut n'existait pas avec PGlite ; il a été trouvé en testant sur un vrai PostgreSQL 16.
+- **Paiement** : `lib/server/billing.ts`.
+  - `applySubscription` aligne Premium sur l'abonnement, que l'appel vienne du webhook ou du retour de paiement.
+  - `syncCheckoutSession` active Premium au retour de Checkout, après vérification auprès de Stripe que la session appartient au joueur et qu'elle est payée.
+  - Le webhook relit l'abonnement chez Stripe à chaque événement : l'ordre d'arrivée des événements n'a plus d'importance. Il traite aussi `invoice.paid` et `invoice.payment_failed`.
+- **Archives** : `archiveLocked()` dans `lib/server/play.ts`. Le contenu n'est même pas servi hors de la fenêtre gratuite (402 `premium-archive`).
+- **Publicité** : `lib/ads.ts` (identifiant normalisé, chargement unique du script, rappel du choix de consentement).

@@ -19,7 +19,9 @@ Chaque jour, l'édition contient **un jeu par famille**. Un même jeu ne revient
 | Grandeurs | **Échelle** (*Scale*) : placer une quantité sur une échelle logarithmique · **Duel** : dire laquelle de deux quantités est la plus grande, et de combien |
 | Mémoire | **Mosaïque** (*Mosaic*) : recolorier une grille vue brièvement · **Écho** (*Echo*) : rejouer une suite de notes |
 
-Premium ajoute **3 jeux bonus par jour**, choisis parmi les jeux absents de l'édition du jour. Ils ne comptent pas dans le classement.
+L'édition arrive **à minuit, heure locale du joueur**, partout dans le monde. Premium ajoute **3 jeux bonus par jour**, choisis parmi les jeux absents de l'édition du jour et hors classement, ainsi que l'**archive complète** (la version gratuite donne accès aux 7 derniers jours).
+
+**Mettre le site en ligne, brancher Stripe et AdSense** : suivre [docs/11](docs/11-lancement-public-stripe-adsense.md) pas à pas.
 
 ## Démarrage
 
@@ -44,7 +46,9 @@ Aucune base à installer : sans `DATABASE_URL`, un Postgres embarqué (PGlite) e
 npm test                       # tests unitaires (vitest)
 npm run typecheck
 npm run build && npm start     # puis :
-npm run integrity -- http://localhost:3000   # anti-triche, comptes, Premium, fuites, santé, mot de passe oublié
+npm run integrity -- http://localhost:3000   # 54 contrôles : anti-triche, comptes, Premium, archives, fuseaux, fuites
+npm run audit                  # toutes les pages × 3 configurations : erreurs, liens, mobile, accessibilité (AXE=…)
+npm run stripe:sim -- serve    # faux Stripe, puis : npm run stripe:sim -- test http://localhost:3000 (voir l'en-tête du script)
 BASE=http://localhost:3000 node scripts/e2e/play.js      # partie complète, mobile (joue les jeux du jour, quels qu'ils soient)
 # BONUS=1 (avec BILLING_DEMO=1) : joue aussi les 3 bonus · ARCHIVE=AAAA-MM-JJ : rejoue une édition passée
 BILLING_DEMO=1 npm start  # puis : BASE=http://localhost:3000 node scripts/e2e/premium.js  # Premium démo, bonus, profil, thème, langue
@@ -60,7 +64,7 @@ lib/content/    banques de contenus intégrées (villes, événements, quantité
 lib/server/     base de données, système quotidien, parties, statistiques, comptes, Premium/Stripe, sécurité, images
 lib/i18n/       langues (anglais par défaut, français) ; *.en.ts dans lib/content = traductions des contenus
 lib/progression.ts  niveaux, XP, badges, options d'avatar ; lib/fx.ts : sons, vibrations, confettis
-lib/time.ts     horloge des éditions (Europe/Paris)
+lib/time.ts     horloge des éditions (minuit heure locale du joueur ; lib/server/clock.ts côté serveur)
 tests/          tests unitaires
 scripts/        contrôle d'intégrité et parcours Playwright
 docs/           livrables
@@ -80,3 +84,4 @@ Ajouter un jeu : un module `lib/games/<jeu>.ts` qui implémente `GameModule`, so
 8. [Engagement, rétention, Premium et publicité](docs/08-engagement-monetisation.md)
 9. [Mise en ligne (interne puis publique) et promotion TikTok](docs/09-mise-en-ligne-et-promotion-tiktok.md)
 10. [Long terme : publicité, mises à jour, exploitation](docs/10-long-terme-pubs-maj.md)
+11. [**Lancement public : Stripe, Google AdSense, mise en ligne (pas à pas)**](docs/11-lancement-public-stripe-adsense.md)

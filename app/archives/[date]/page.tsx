@@ -1,10 +1,12 @@
+import { today as todayFor } from "@/lib/server/clock";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { GameTiles, ProgressRing, PlayCta } from "@/components/DayOverview";
 import { Results } from "@/components/Results";
 import { PracticeReset } from "@/components/PracticeReset";
-import { getState } from "@/lib/server/play";
+import { getState, PlayError } from "@/lib/server/play";
+import { FREE_ARCHIVE_DAYS } from "@/lib/site";
 import { readPlayerId } from "@/lib/server/player";
 import { getT } from "@/lib/i18n/server";
 import { editionDate, EPOCH, formatDateLong, isValidDate, editionNumber } from "@/lib/time";
@@ -21,10 +23,28 @@ export async function generateMetadata({ params }: { params: Promise<{ date: str
 
 export default async function Page({ params }: { params: Promise<{ date: string }> }) {
   const { date } = await params;
-  if (!isValidDate(date) || date < EPOCH || date > editionDate()) notFound();
-  if (date === editionDate()) redirect("/");
+  if (!isValidDate(date) || date < EPOCH || date > (await todayFor())) notFound();
+  if (date === (await todayFor())) redirect("/");
   const { t, L } = await getT();
-  const s = await getState(await readPlayerId(), date, undefined, L);
+  let s;
+  try { s = await getState(await readPlayerId(), date, undefined, L); }
+  catch (e) {
+    if (!(e instanceof PlayError && e.code === "premium-archive")) throw e;
+    return (
+      <div className="wrap">
+        <section className="hero center" style={{ paddingBottom: 20 }}>
+          <span className="eyebrow">{formatDateLong(date, L)}</span>
+          <h1>{t("Edition", "Édition")} #{editionNumber(date)}</h1>
+        </section>
+        <section className="card pad center locked-archive">
+          <div className="eyebrow" style={{ color: "var(--gold-text)" }}>✦ Premium</div>
+          <p style={{ fontWeight: 800, fontSize: "1.15rem", margin: "8px 0" }}>{t(`The last ${FREE_ARCHIVE_DAYS} editions are free to replay.`, `Les ${FREE_ARCHIVE_DAYS} dernières éditions se rejouent gratuitement.`)}</p>
+          <p className="muted">{t("Premium opens the whole archive — every edition since #1 — along with bonus games and detailed stats.", "Premium ouvre toute l'archive — chaque édition depuis le n°1 — avec les jeux bonus et les statistiques détaillées.")}</p>
+          <div className="actions"><Link href="/premium" className="btn gold big">{t("See Premium", "Voir Premium")}</Link><Link href="/archives" className="btn ghost">{t("Recent editions", "Éditions récentes")}</Link></div>
+        </section>
+      </div>
+    );
+  }
   const base = `/archives/${date}`;
   return (
     <div className="wrap">

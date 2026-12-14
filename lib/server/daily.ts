@@ -3,7 +3,7 @@ import { GAMES, LEGACY_ORDER, bankGame, repeatWindow, type GameId } from "../gam
 import { bonusFor, lineupFor } from "../games/lineup";
 import type { Locale } from "../i18n";
 import { createRng } from "../rng";
-import { addDays, editionDate, editionNumber, isValidDate } from "../time";
+import { addDays, editionDate, editionNumber, isValidDate, worldDates } from "../time";
 import { q } from "./db";
 
 export interface DayPayload {
@@ -126,7 +126,7 @@ export async function ensureDays(from: string, count: number) {
   const out: string[] = [];
   for (let i = 0; i < count; i++) {
     const d = addDays(from, i);
-    if (addDays(editionDate(), MAX_FUTURE_DAYS) < d) break;
+    if (addDays(worldDates().latest, MAX_FUTURE_DAYS) < d) break;
     await getOrCreateDay(d);
     out.push(d);
   }

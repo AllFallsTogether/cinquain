@@ -32,3 +32,39 @@ describe("horloge d'édition (Europe/Paris)", () => {
     expect(editionNumber("2026-12-01")).toBe(1);
   });
 });
+
+describe("heure locale du joueur (audience mondiale)", () => {
+  it("l'édition change à minuit dans le fuseau du joueur", async () => {
+    const { editionDate, editionStart, msUntilNextEdition } = await import("@/lib/time");
+    const t = new Date("2027-01-10T23:30:00Z");
+    expect(editionDate(t, "Europe/Paris")).toBe("2027-01-11");
+    expect(editionDate(t, "America/New_York")).toBe("2027-01-10");
+    expect(editionDate(t, "Asia/Tokyo")).toBe("2027-01-11");
+    expect(editionStart("2027-01-11", "America/New_York").toISOString()).toBe("2027-01-11T05:00:00.000Z");
+    expect(msUntilNextEdition(t, "America/New_York")).toBe(5.5 * 3600e3);
+  });
+  it("aucune date au-delà de UTC+14, quel que soit le fuseau annoncé", async () => {
+    const { worldDates, rankedWindowOpen } = await import("@/lib/time");
+    const t = new Date("2027-01-10T09:00:00Z");
+    expect(worldDates(t)).toEqual({ earliest: "2027-01-09", latest: "2027-01-10" });
+    expect(rankedWindowOpen("2027-01-10", null, new Date("2027-01-10T10:30:00Z"), "Pacific/Kiritimati")).toBe(false); // UTC+14 : déjà le 11
+    expect(rankedWindowOpen("2027-01-11", null, new Date("2027-01-10T10:30:00Z"), "Pacific/Kiritimati")).toBe(true);
+    expect(rankedWindowOpen("2027-01-12", null, new Date("2027-01-10T10:30:00Z"), "Pacific/Kiritimati")).toBe(false);
+    expect(rankedWindowOpen("2027-01-10", null, new Date("2027-01-10T10:30:00Z"), "America/New_York")).toBe(true);
+    expect(rankedWindowOpen("2027-01-11", null, new Date("2027-01-10T10:30:00Z"), "America/New_York")).toBe(false);
+  });
+  it("délai de grâce de 3 h après minuit local", async () => {
+    const { rankedWindowOpen } = await import("@/lib/time");
+    const started = new Date("2027-01-11T04:50:00Z"); // 23:50 à New York le 10
+    expect(rankedWindowOpen("2027-01-10", started, new Date("2027-01-11T07:30:00Z"), "America/New_York")).toBe(true);
+    expect(rankedWindowOpen("2027-01-10", started, new Date("2027-01-11T08:30:00Z"), "America/New_York")).toBe(false);
+  });
+  it("fuseaux valides seulement", async () => {
+    const { validTz } = await import("@/lib/time");
+    expect(validTz("Europe/Paris")).toBe(true);
+    expect(validTz("America/Argentina/Buenos_Aires")).toBe(true);
+    expect(validTz("Mars/Olympus")).toBe(false);
+    expect(validTz("Europe/Paris; path=/")).toBe(false);
+    expect(validTz(42)).toBe(false);
+  });
+});

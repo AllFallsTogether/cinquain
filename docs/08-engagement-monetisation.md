@@ -85,3 +85,9 @@ Suivre aussi un indicateur **de santé** : la part de joueurs qui terminent en m
 - **Bannières** : 16 au total, dont 4 gratuites, 8 Premium et 4 à gagner avec un badge.
 - **Nouveauté visible** : l'accueil annonce les 3 prochaines éditions, et une page `/nouveautes` liste les mises à jour.
 - **Stratégie long terme** (pubs, calendrier des mises à jour, nouveaux jeux, exploitation) : voir [10](10-long-terme-pubs-maj.md).
+
+## Mise à jour v3.1
+
+- **Archives** : 7 jours gratuits, archive complète en Premium. C'est un levier de conversion naturel : on découvre le jeu, puis on a envie de rattraper les éditions manquées.
+- **Paiement** : l'accord exprès aux CGV et à l'exécution immédiate est demandé avant le paiement, et horodaté dans les métadonnées Stripe.
+- **Pas à pas Stripe, AdSense et mise en ligne** : voir [11](11-lancement-public-stripe-adsense.md).

@@ -2,6 +2,25 @@
 
 Dernière vérification complète : **version 3** (11 jeux en rotation, DA éditoriale, personnages, mot de passe oublié), le 12/12/2026.
 
+## 7.00 Tests ajoutés en v3.1 (14/12/2026)
+
+| Domaine | Méthode | Résultat |
+|---|---|---|
+| **Vrai PostgreSQL 16** (comme Neon) | Build de production branché sur Postgres : `integrity-check`, parcours complets, audit | ✅ après correction d'un défaut bloquant (JSON stocké comme chaîne, voir 04) |
+| Contrôles HTTP | `integrity-check` : **54 contrôles**, dont archives (J−2 gratuit, J−10 refusé sans Premium, contenu non servi) et fuseau (édition d'après-demain refusée même depuis UTC+14) | ✅ 54/54 |
+| **Paiement Stripe** | `scripts/stripe-sim.mjs` : faux serveur Stripe et **29 contrôles**. Ils couvrent le compte exigé, l'accord CGV, les paramètres envoyés à Checkout, l'activation au retour de paiement (et son refus pour une session non payée, inconnue ou appartenant à un autre joueur), la signature du webhook (invalide, trop ancienne, mauvais secret), le rejeu, les événements dans le désordre, le renouvellement, l'échec de paiement, le portail et la résiliation à la suppression du profil | ✅ 29/29 |
+| **Audit de toutes les pages** | `scripts/e2e/audit.js` : 31 pages × 3 configurations (mobile anglais clair, mobile français sombre, bureau sombre). Il vérifie les erreurs console et JS, les requêtes en échec, 52 liens internes, le débordement horizontal, les images sans texte alternatif, la langue, les titres, et l'accessibilité **axe-core** (violations graves) | ✅ aucun problème après corrections : contrastes (boutons de jeu, or, carte Premium, badges verrouillés), attribut ARIA |
+| Bouton invisible en fin de jeu | Le style du gros score (`.big`) s'appliquait aussi au bouton « Suivant » (texte de la couleur du fond). Un contrôle a été ajouté à `play.js` pour chaque jeu | ✅ corrigé |
+| Heure locale | Tests unitaires (fuseaux, UTC+14, délai de grâce) et navigateurs simulés à Kiribati, Los Angeles, Paris et Pago Pago : la date servie correspond toujours à la date locale, et le compte à rebours suit l'heure locale | ✅ |
+| AdSense (identifiant fictif) | Balise meta, `/ads.txt`, emplacement sur l'accueil, absence pendant les jeux et pour Premium | ✅ |
+| Musique et sons | Navigateur : la musique tourne sur l'accueil, n'est jamais jouée pendant un jeu, et le réglage est mémorisé ; aucune erreur | ✅ (pas écoutée par un humain) |
+
+**Non testé en v3.1** :
+- un vrai paiement Stripe (aucune clé disponible) ;
+- de vraies annonces AdSense et le bandeau de consentement de Google (ils nécessitent un compte approuvé).
+
+Avec l'identifiant AdSense fictif, le script de Google produit des erreurs dans la console (`no_div`, requêtes 400) : elles viennent de Google, pas du site, et disparaissent sans configuration publicitaire.
+
 ## 7.0 Tests ajoutés en v3
 
 | Domaine | Méthode | Résultat |
@@ -71,6 +90,7 @@ Dernière vérification complète : **version 3** (11 jeux en rotation, DA édit
 **Anti-triche**
 - Analyse automatique d'images ou du son WAV (fréquence de Diapason), calcul de caps ou recherche de dates : impossible à empêcher totalement. Atténuations : vues limitées, masquage des scores parfaits trop rapides, outil admin.
 - Identité liée à un cookie sans compte ; limitation de débit en mémoire par instance.
+- Le fuseau horaire est déclaré par le navigateur : un joueur peut se déclarer en Océanie pour obtenir l'édition jusqu'à environ 14 h plus tôt, jamais davantage (même limite que les joueurs qui y vivent vraiment).
 
 **Produit**
 - Pas de notifications (choix assumé, voir 08), pas de mode hors ligne.

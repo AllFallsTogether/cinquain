@@ -1,5 +1,6 @@
 "use client";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { deviceTz } from "@/lib/time";
 import { sfx, haptic, confetti } from "@/lib/fx";
 import type { Prefs } from "@/lib/prefs";
 import { useApp } from "./AppProvider";
@@ -10,6 +11,21 @@ function Setting({ title, desc, children }: { title: string; desc?: string; chil
 }
 function Switch({ on, onChange, label }: { on: boolean; onChange: (v: boolean) => void; label: string }) {
   return <label className="switch"><input type="checkbox" role="switch" aria-label={label} checked={on} onChange={(e) => onChange(e.target.checked)} /><span /></label>;
+}
+
+/** Fuseau détecté : l'édition change à minuit dans ce fuseau. */
+function TimeZoneInfo() {
+  const { t } = useApp();
+  const [tz, setTz] = useState<string | null>(null);
+  useEffect(() => setTz(deviceTz()), []);
+  return (
+    <section className="card pad">
+      <h2>{t("Time zone", "Fuseau horaire")}</h2>
+      <Setting title={tz ?? "…"} desc={t("A new edition arrives at midnight in your time zone, detected from this device.", "Une nouvelle édition arrive à minuit dans votre fuseau horaire, détecté sur cet appareil.")}>
+        <span className="chip">{t("Automatic", "Automatique")}</span>
+      </Setting>
+    </section>
+  );
 }
 
 export function SettingsPanel() {
@@ -27,6 +43,8 @@ export function SettingsPanel() {
           </div>
         </Setting>
       </section>
+
+      <TimeZoneInfo />
 
       <section className="card pad">
         <h2>{t("Appearance", "Apparence")}</h2>
@@ -49,6 +67,9 @@ export function SettingsPanel() {
         <h2>{t("Feedback", "Retours")}</h2>
         <Setting title={t("Sound effects", "Effets sonores")} desc={t("Soft clicks and chimes, generated in your browser.", "Petits clics et carillons, générés dans votre navigateur.")}>
           <Switch label={t("Sound effects", "Effets sonores")} on={prefs.sound} onChange={(v) => { set({ sound: v }); if (v) setTimeout(() => sfx.reward(), 50); }} />
+        </Setting>
+        <Setting title={t("Ambient music", "Musique d'ambiance")} desc={t("A calm, generated soundtrack on menus and results. It fades out during games.", "Une ambiance calme, générée en direct, sur les menus et les résultats. Elle s'efface pendant les jeux.")}>
+          <Switch label={t("Ambient music", "Musique d'ambiance")} on={prefs.music && prefs.sound} onChange={(v) => set(v ? { music: true, sound: true } : { music: false })} />
         </Setting>
         <Setting title={t("Vibrations", "Vibrations")} desc={t("On supported phones.", "Sur les téléphones compatibles.")}>
           <Switch label={t("Vibrations", "Vibrations")} on={prefs.haptics} onChange={(v) => { set({ haptics: v }); if (v) setTimeout(() => haptic(30), 50); }} />

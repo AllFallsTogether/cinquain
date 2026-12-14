@@ -16,7 +16,9 @@ function form(obj: Record<string, unknown>, prefix = ""): string[] {
 }
 
 export async function stripe<T = any>(path: string, params?: Record<string, unknown>, method = "POST"): Promise<T> {
-  const res = await fetch(`https://api.stripe.com/v1/${path}`, {
+  // STRIPE_API_BASE : uniquement pour les tests (faux serveur Stripe local). Ne pas définir en production.
+  const base = process.env.STRIPE_API_BASE || "https://api.stripe.com";
+  const res = await fetch(`${base}/v1/${path}`, {
     method,
     headers: { Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}`, "Content-Type": "application/x-www-form-urlencoded" },
     body: method === "GET" ? undefined : form(params ?? {}).join("&"),

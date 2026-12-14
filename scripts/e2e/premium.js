@@ -27,7 +27,7 @@ const check = (c, l) => { console.log(`${c ? '✓' : '✗'} ${l}`); if (!c) erro
   // Premium démo
   await p.goto(BASE + '/bonus'); check(await p.isVisible('text=Débloquez avec Premium'), 'bonus verrouillé sans Premium');
   await p.goto(BASE + '/premium');
-  await p.click('button:has-text("Essayer Premium (démo)")'); await p.waitForSelector('text=Actif');
+  check(await p.isDisabled('button:has-text("Essayer Premium (démo)")'), 'abonnement impossible sans accord CGV'); await p.check('.consent input'); await p.click('button:has-text("Essayer Premium (démo)")'); await p.waitForSelector('text=Actif');
   await shot('p03-premium-actif');
   // Bonus : jouer une manche de la Boussole bonus
   await p.goto(BASE + '/bonus'); await p.waitForSelector('.tile'); await shot('p04-bonus');

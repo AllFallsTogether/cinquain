@@ -1,3 +1,4 @@
+import { today as todayFor } from "@/lib/server/clock";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { comparison, playerStats } from "@/lib/server/stats";
@@ -44,7 +45,7 @@ export default async function Page() {
   }
   const locked = !s.premium;
   const cmp = s.premium && pid ? await comparison(pid, L) : null;
-  const today = editionDate();
+  const today = (await todayFor());
   const last14 = Array.from({ length: 14 }, (_, i) => addDays(today, i - 13)).map((d) => ({ d, total: s.history.find((h) => h.date === d)?.total ?? null }));
   const trend = s.history.slice(-30).map((h) => h.total);
   const dowNames = L === "fr" ? ["D", "L", "M", "M", "J", "V", "S"] : ["S", "M", "T", "W", "T", "F", "S"];

@@ -1,3 +1,4 @@
+import { pgJson } from "@/lib/sql";
 import "server-only";
 import path from "node:path";
 import { mkdirSync } from "node:fs";
@@ -109,7 +110,9 @@ async function createDriver(): Promise<Driver> {
   if (url) {
     const postgres = (await import("postgres")).default;
     const sql = postgres(url, { max: Number(process.env.DB_POOL_MAX || 5), idle_timeout: 20, prepare: false });
-    driver = { query: async (q, p = []) => (await sql.unsafe(q, p as any[])) as any };
+    // Avec le pilote `postgres`, une chaîne JSON passée à « $n::jsonb » serait stockée comme une chaîne JSON
+    // (double encodage) : on force « $n::text::jsonb », qui analyse le texte comme le fait PGlite.
+    driver = { query: async (q, p = []) => (await sql.unsafe(pgJson(q), p as any[])) as any };
   } else {
     const { PGlite } = await import("@electric-sql/pglite");
     const dir = process.env.PGLITE_DIR === "memory" ? undefined : path.resolve(/*turbopackIgnore: true*/ process.cwd(), process.env.PGLITE_DIR || ".data/pglite");

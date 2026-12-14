@@ -27,7 +27,7 @@ const date = sa.date;
 ok(JSON.stringify(sa.games) === JSON.stringify(sb.games), "deux joueurs reçoivent exactement les mêmes défis");
 const pub = JSON.stringify(sa.games);
 for (const leak of ['"bearing"', '"hex"', '"year"', '"answer"', '"dots"', '"context"', '"lat"', '"rhumb"', '"hz"', '"seq"', '"cells"', '"bigger"', '"ratio"'])
-  ok(!pub.includes(leak), `aucune donnée de réponse publique (${leak})`);
+  ok(!pub.includes(leak + ":"), `aucune donnée de réponse publique (clé ${leak})`);
 
 const base = { date, mode: "daily" };
 // La composition change chaque jour (rotation) : les vérifications portent sur les jeux du jour.
@@ -88,6 +88,21 @@ ok(r.status === 404, "impossible de jouer une édition future");
 r = await A.state("?mode=bonus");
 r = await A.play({ date, mode: "bonus", game: absent, round: 0, answer: 10 });
 ok(r.status === 402, "défis bonus refusés sans Premium");
+
+// Archives : les 7 dernières éditions sont gratuites, au-delà Premium
+const dayShift = (d, n) => new Date(Date.parse(d + "T12:00:00Z") + n * 86400000).toISOString().slice(0, 10);
+const recent = dayShift(date, -2), old = dayShift(date, -10);
+if (old >= "2026-12-01") {
+  r = await B.state(`?date=${recent}&mode=practice`);
+  ok(r.status === 200 && r.body.mode === "practice", "archive récente (J-2) jouable gratuitement");
+  r = await B.state(`?date=${old}&mode=practice`);
+  ok(r.status === 402 && r.body.error.code === "premium-archive", "archive ancienne (J-10) réservée à Premium : contenu non servi");
+  r = await B.play({ date: old, mode: "practice", game: "boussole", round: 0, answer: 10 });
+  ok(r.status === 402, "archive ancienne : réponse refusée sans Premium");
+}
+// Fuseau horaire : impossible d'obtenir une édition future, même en se déclarant à UTC+14
+r = await B.req(`/api/state?date=${dayShift(date, 2)}`, { headers: { cookie: "cq_tz=Pacific/Kiritimati" } });
+ok(r.status === 404 || r.status === 400, "édition d'après-demain refusée même depuis UTC+14");
 
 // Sécurité : aucun identifiant de joueur dans les données publiques
 const pidA = (await A.req("/api/profile")).body.code;

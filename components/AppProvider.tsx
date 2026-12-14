@@ -1,4 +1,6 @@
 "use client";
+import { deviceTz } from "@/lib/time";
+import { MusicDirector } from "./MusicDirector";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Toaster } from "./Toast";
 import { useRouter } from "next/navigation";
@@ -26,8 +28,17 @@ export function applyTheme(p: Prefs) {
   el.dataset.contrast = p.contrast ? "high" : "normal";
 }
 
-export function AppProvider({ L, prefs: initialPrefs, me, today: initialToday, children }: { L: Locale; prefs: Prefs; me: Me | null; today: TodayProgress | null; children: ReactNode }) {
+export function AppProvider({ L, prefs: initialPrefs, me, today: initialToday, serverTz, children }: { L: Locale; prefs: Prefs; me: Me | null; today: TodayProgress | null; serverTz?: string; children: ReactNode }) {
   const router = useRouter();
+  // Première visite (ou voyage) : la page a été rendue avec un autre fuseau que celui de l'appareil.
+  // Le cookie cq_tz vient d'être posé par le script de <head> : on recharge les données du serveur.
+  // Une seule fois par session, et seulement si le cookie a bien été accepté (sinon : boucle de rechargement).
+  useEffect(() => {
+    const z = deviceTz();
+    if (!serverTz || serverTz === z || !document.cookie.includes(`cq_tz=${z}`)) return;
+    try { if (sessionStorage.getItem("cq_tz_sync") === z) return; sessionStorage.setItem("cq_tz_sync", z); } catch { return; }
+    router.refresh();
+  }, [serverTz, router]);
   const [today, setToday] = useState(initialToday);
   const [prefs, setP] = useState(initialPrefs);
   useEffect(() => setToday(initialToday), [initialToday]);
@@ -46,7 +57,7 @@ export function AppProvider({ L, prefs: initialPrefs, me, today: initialToday, c
   const setLang = useCallback(async (next: Locale) => { await save({ lang: next }); router.refresh(); }, [save, router]);
   const setPrefs = useCallback(async (p: Partial<Prefs>) => { const n = { ...prefs, ...p }; setP(n); await save({ prefs: n }); }, [prefs, save]);
   const value = useMemo<Ctx>(() => ({ L, t: makeT(L), prefs, me, today, setToday, setLang, setPrefs, refreshMe: () => router.refresh() }), [L, prefs, me, today, setLang, setPrefs, router]);
-  return <C.Provider value={value}>{children}<Toaster /></C.Provider>;
+  return <C.Provider value={value}>{children}<Toaster /><MusicDirector enabled={prefs.music && prefs.sound} /></C.Provider>;
 }
 export function useApp() {
   const v = useContext(C);

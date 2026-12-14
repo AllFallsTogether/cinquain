@@ -1,5 +1,6 @@
 import "server-only";
-import { addDays, EDITION_TZ, editionDate } from "../time";
+import { addDays, editionDate, worldDates } from "../time";
+import { playerTz, today as todayFor } from "./clock";
 import { GAMES_META, titleFor } from "../games/meta";
 import { GAME_ORDER, type GameId } from "../games/types";
 import type { Locale } from "../i18n";
@@ -115,7 +116,7 @@ export async function periodLeaderboard(from: string, to: string, pid: string | 
 
 /** Séries en cours les plus longues. */
 export async function streakLeaderboard(pid: string | null, L: Locale, opts: { limit?: number; scope?: Scope } = {}) {
-  const today = editionDate();
+  const today = worldDates().earliest; // une série est vivante si elle a été jouée « hier » quelque part sur Terre
   const rows = await q<PRow & { n: string }>(
     `with d as (
         select player_id, date, true as played from runs where mode='daily' and finished_at is not null and not hidden
@@ -131,7 +132,7 @@ export async function streakLeaderboard(pid: string | null, L: Locale, opts: { l
 /** Meilleurs scores des N derniers jours. */
 export function hallOfFame(days: number, L: Locale) {
   return cached(`hof:${days}:${L}`, 120_000, async () => {
-    const from = addDays(editionDate(), -days + 1);
+    const from = addDays(worldDates().latest, -days + 1);
     const rows = await q<PRow & { date: string; total: number }>(
       `select ${P_COLS}, r.date::text as date, r.total from runs r join players p on p.id=r.player_id
         where r.date >= $1::date and ${VISIBLE} and p.nickname is not null order by r.total desc, r.finished_at asc limit 10`, [from]);
@@ -141,7 +142,7 @@ export function hallOfFame(days: number, L: Locale) {
 
 export function participation(days = 14) {
   return cached(`part:${days}`, 120_000, async () => {
-    const from = addDays(editionDate(), -days + 1);
+    const from = addDays(worldDates().latest, -days + 1);
     const rows = await q<{ date: string; n: string; avg: number }>(
       `select r.date::text as date, count(*)::text as n, avg(total)::float as avg from runs r where r.date >= $1::date and ${VISIBLE} group by r.date order by r.date`, [from]);
     return Array.from({ length: days }, (_, i) => {
@@ -151,13 +152,14 @@ export function participation(days = 14) {
   });
 }
 
-const hourIn = (d: Date) => Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: EDITION_TZ }).format(d));
+const hourIn = (d: Date, tz: string) => Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: tz }).format(d));
 const dowOf = (date: string) => new Date(date + "T12:00:00Z").getUTCDay();
 
 /** Tout ce qu'il faut pour la page profil et statistiques d'un joueur. */
 export async function playerStats(pid: string | null, L: Locale) {
   if (!pid) return null;
   await applyFreezes(pid);
+  const tz = await playerTz(), today = editionDate(new Date(), tz);
   const [p] = await q<PRow & { bio: string | null; country: string | null; fav_game: string | null; showcase: string[]; freezes: number; created_at: Date; premium_until: Date | null; email: string | null }>(
     `select ${P_COLS}, p.bio, p.country, p.fav_game, p.showcase, p.freezes, p.created_at, p.premium_until, a.email
        from players p left join accounts a on a.player_id=p.id where p.id=$1`, [pid]);
@@ -168,7 +170,7 @@ export async function playerStats(pid: string | null, L: Locale) {
     "select date::text as date, mode, game, round, acc from plays where player_id=$1 and done", [pid]);
   const daily = runs.filter((r) => r.mode === "daily");
   const { played, frozen } = await streakDates(pid);
-  const streak = computeStreak(played, frozen);
+  const streak = computeStreak(played, frozen, today);
   const totals = daily.map((r) => r.total);
 
   // scores par jeu et par édition (parties classées)
@@ -190,7 +192,7 @@ export async function playerStats(pid: string | null, L: Locale) {
 
   const xp = Math.round(plays.reduce((s, x) => s + x.acc * 100 * (x.mode === "practice" ? 0.5 : 1), 0) + 50 * daily.length + 25 * runs.filter((r) => r.mode === "bonus").length);
   const level = levelFromXp(xp);
-  const hours = daily.map((r) => hourIn(new Date(r.finished_at)));
+  const hours = daily.map((r) => hourIn(new Date(r.finished_at), tz));
   const dows = Array.from({ length: 7 }, (_, d) => { const xs = daily.filter((r) => dowOf(r.date) === d).map((r) => r.total); return xs.length ? Math.round(xs.reduce((a, b) => a + b, 0) / xs.length) : null; });
   const durations = daily.map((r) => (new Date(r.finished_at).getTime() - new Date(r.started_at).getTime()) / 1000).filter((s) => s > 0 && s < 4 * 3600);
   const [friends] = await q<{ n: string }>("select count(*)::text as n from follows where player_id=$1", [pid]);
@@ -211,7 +213,7 @@ export async function playerStats(pid: string | null, L: Locale) {
     id: pid, nickname: p.nickname, name: displayName(p.nickname, pid, L), avatar: normalizeAvatar(p.avatar), bio: p.bio, country: p.country, favGame: p.fav_game,
     showcase: Array.isArray(p.showcase) ? p.showcase : [], premium: !!p.premium, premiumUntil: p.premium_until, email: p.email, memberSince: p.created_at,
     freezes: p.freezes, frozenDays: frozen.length, frozenDates: frozen.slice(-120),
-    played: daily.length, streak: streak.current, maxStreak: streak.max, playedToday: played.includes(editionDate()),
+    played: daily.length, streak: streak.current, maxStreak: streak.max, playedToday: played.includes(today),
     best: totals.length ? Math.max(...totals) : null, average: totals.length ? Math.round(totals.reduce((a, b) => a + b, 0) / totals.length) : null,
     roundsPlayed: plays.length, xp, level, badges, titles, games,
     history: daily.map((r) => ({ date: r.date, total: r.total })),
@@ -236,7 +238,7 @@ export async function comparison(pid: string, L: Locale) {
   const myAvg = mine?.a ?? null;
   const n = community.playerAverages.length;
   const rank = myAvg == null || n < 2 ? null : Math.round((100 * community.playerAverages.filter((a) => a < myAvg).length) / (n - 1));
-  const from = addDays(editionDate(), -29);
+  const from = addDays(await todayFor(), -29);
   const friends = await q<PRow & { avg: number | null; n: string }>(
     `select ${P_COLS}, avg(r.total)::float as avg, count(r.total)::text as n from follows f join players p on p.id=f.friend_id
        left join runs r on r.player_id=p.id and r.mode='daily' and r.finished_at is not null and r.date >= $2::date
@@ -253,7 +255,7 @@ export async function friendList(pid: string | null, L: Locale) {
   const rows = await q<PRow & { today: number | null }>(
     `select ${P_COLS}, r.total as today from follows f join players p on p.id=f.friend_id
        left join runs r on r.player_id=p.id and r.date=$2::date and r.mode='daily' and r.finished_at is not null
-      where f.player_id=$1 order by lower(p.nickname)`, [pid, editionDate()]);
+      where f.player_id=$1 order by lower(p.nickname)`, [pid, await todayFor()]);
   return rows.map((r) => ({ ...strip(base(r, L)), today: r.today }));
 }
 

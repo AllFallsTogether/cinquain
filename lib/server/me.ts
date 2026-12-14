@@ -2,7 +2,7 @@ import "server-only";
 import { cookies } from "next/headers";
 import type { Locale } from "../i18n";
 import { levelFromXp, normalizeAvatar } from "../progression";
-import { editionDate } from "../time";
+import { today as todayFor } from "./clock";
 import { parsePrefs, PREFS_COOKIE } from "../prefs";
 import { q } from "./db";
 import { displayName } from "./stats";
@@ -17,6 +17,7 @@ export async function meSummary(pid: string | null, L: Locale) {
     if (!p) return null;
     await applyFreezes(pid);
     const { played, frozen } = await streakDates(pid);
+    const today = await todayFor();
     const [x] = await q<{ xp: number | null; runs: string; bonus: string }>(
       `select (select sum(acc * 100 * case when mode='practice' then 0.5 else 1 end) from plays where player_id=$1 and done)::float as xp,
               (select count(*) from runs where player_id=$1 and mode='daily' and finished_at is not null)::text as runs,
@@ -24,7 +25,7 @@ export async function meSummary(pid: string | null, L: Locale) {
     const xp = Math.round((x?.xp ?? 0) + 50 * Number(x?.runs ?? 0) + 25 * Number(x?.bonus ?? 0));
     return {
       name: displayName(p.nickname, pid, L), avatar: normalizeAvatar(p.avatar), premium: !!p.premium,
-      streak: computeStreak(played, frozen).current, ...(() => { const lv = levelFromXp(xp); return { level: lv.level, levelProgress: lv.progress, xpToNext: lv.next - xp }; })(), playedToday: played.includes(editionDate()), hasAccount: p.has_account,
+      streak: computeStreak(played, frozen, today).current, ...(() => { const lv = levelFromXp(xp); return { level: lv.level, levelProgress: lv.progress, xpToNext: lv.next - xp }; })(), playedToday: played.includes(today), hasAccount: p.has_account,
     };
   } catch (e) { console.error("[me]", e); return null; }
 }
