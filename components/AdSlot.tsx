@@ -3,17 +3,20 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { useApp } from "./AppProvider";
 import { ADSENSE_CLIENT as CLIENT, loadAdsense } from "@/lib/ads";
+import { ADS_IN_APP } from "@/lib/app-mode";
 
 /**
  * Emplacement publicitaire discret : jamais pendant une partie, jamais pour les membres Premium.
  * Sans régie configurée (NEXT_PUBLIC_ADSENSE_CLIENT), on affiche une annonce maison.
  */
 export function AdSlot({ slot }: { slot?: string }) {
-  const { me, t } = useApp();
+  const { me, t, platform } = useApp();
   const ref = useRef<HTMLModElement>(null);
   const useNetwork = !!CLIENT && !!slot;
   // Jamais de requête publicitaire pour un abonné, et une seule demande d'annonce par emplacement affiché.
-  const show = !me?.premium;
+  // Dans l'appli Android : ni publicité (sauf NEXT_PUBLIC_ADS_IN_APP=1), ni annonce maison pour Premium (règles Google Play).
+  const inApp = platform === "android";
+  const show = !me?.premium && (!inApp || (ADS_IN_APP && useNetwork));
   useEffect(() => {
     const el = ref.current;
     if (!show || !useNetwork || !el || el.dataset.requested) return;

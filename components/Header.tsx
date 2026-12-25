@@ -11,7 +11,7 @@ export function Header() {
   const path = usePathname();
   /** Mode concentration : pas de barre du bas pendant un jeu (elle masquerait les commandes). */
   const inGame = /^\/(jeu|bonus)\/[^/]+$|^\/archives\/[^/]+\/[^/]+$/.test(path ?? "");
-  const { t, today, me } = useApp();
+  const { t, today, me, platform } = useApp();
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 4);
@@ -47,7 +47,7 @@ export function Header() {
                 <span className="flame" aria-hidden>🔥</span>{me.streak}
               </Link>
             )}
-            {!me?.premium && <Link href="/premium" className="chip gold hide-sm" style={{ textDecoration: "none" }}>✦ Premium</Link>}
+            {!me?.premium && platform !== "android" && <Link href="/premium" className="chip gold hide-sm" style={{ textDecoration: "none" }}>✦ Premium</Link>}
             <Link href="/parametres" className="icon-btn hide-sm" aria-label={t("Settings", "Paramètres")} title={t("Settings", "Paramètres")}><IconGear width={20} height={20} /></Link>
             <Link href="/profil" aria-label={t("My profile", "Mon profil")} style={{ textDecoration: "none" }}>
               {me ? <Avatar a={me.avatar} size={38} premium={me.premium} /> : <span className="icon-btn"><IconUser width={20} height={20} /></span>}

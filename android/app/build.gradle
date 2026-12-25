@@ -1,0 +1,73 @@
+/*
+ * Cinquain pour Android : une Trusted Web Activity (TWA).
+ * L'appli ouvre le site dans Chrome en plein écran, sans barre d'adresse, une fois la liaison
+ * Digital Asset Links vérifiée (https://<domaine>/.well-known/assetlinks.json).
+ *
+ * Signature de la version publiée : créer android/keystore.properties (jamais versionné) :
+ *   storeFile=/chemin/vers/cinquain-upload.jks
+ *   storePassword=…
+ *   keyAlias=upload
+ *   keyPassword=…
+ * puis : ./gradlew bundleRelease  →  app/build/outputs/bundle/release/app-release.aab
+ */
+plugins { id "com.android.application" }
+
+def host = project.findProperty("cinquainHost") ?: "cinquain.app"
+def ksFile = rootProject.file("keystore.properties")
+def ks = new Properties()
+if (ksFile.exists()) ksFile.withInputStream { ks.load(it) }
+
+android {
+    namespace "app.cinquain.twa"
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "app.cinquain.twa"
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName "1.0.0"
+
+        manifestPlaceholders = [
+            hostName       : host,
+            defaultUrl     : "https://" + host + "/?source=android",
+            launcherName   : "Cinquain",
+            themeColor     : "#F5F4F0",
+            themeColorDark : "#111216",
+            navColor       : "#F5F4F0",
+            navColorDark   : "#111216",
+            backgroundColor: "#F5F4F0",
+        ]
+        resValue "string", "asset_statements",
+            '[{ "relation": ["delegate_permission/common.handle_all_urls"], "target": { "namespace": "web", "site": "https://' + host + '" } }]'
+    }
+
+    signingConfigs {
+        if (ks.getProperty("storeFile")) {
+            release {
+                storeFile file(ks.getProperty("storeFile"))
+                storePassword ks.getProperty("storePassword")
+                keyAlias ks.getProperty("keyAlias")
+                keyPassword ks.getProperty("keyPassword")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt")
+            if (ks.getProperty("storeFile")) signingConfig signingConfigs.release
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildFeatures { resValues true }
+}
+
+dependencies {
+    implementation "com.google.androidbrowserhelper:androidbrowserhelper:2.8.0"
+}

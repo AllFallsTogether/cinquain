@@ -16,7 +16,12 @@
     "brand": "node scripts/brand/render.js",
     "dossier": "node scripts/brand/dossier.js",
     "videos:record": "node scripts/marketing/record.js",
-    "videos:compose": "node scripts/marketing/compose.js"
+    "videos:compose": "node scripts/marketing/compose.js",
+    "e2e:app": "node scripts/e2e/app-mode.js",
+    "store:icons": "node scripts/brand/app-icons.js",
+    "store:visuals": "node scripts/brand/play-store.js",
+    "store:check": "node scripts/brand/listing-check.js",
+    "android:build": "cd android && ./gradlew bundleRelease"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.3",

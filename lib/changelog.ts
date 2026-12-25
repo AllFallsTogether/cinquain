@@ -8,6 +8,7 @@ export const CHANGELOG: { date: string; en: { title: string; items: string[] }; 
       "Report a profile that breaks the rules; moderation tools for the team.",
       "Complete legal pages: terms of use, terms of sale, privacy policy, legal notice, security policy.",
       "Fixes: Globe pins now appear exactly where you drop them; wording fixes in Compass and Globe.",
+      "Install Cinquain on your phone's home screen; a clear offline page when the connection drops; a public page explaining how to delete your account.",
     ] },
     fr: { title: "Ouvert à tous", items: [
       "Accessibilité : tous les jeux se jouent désormais au clavier seul (globe compris), tailles de texte plus grandes et mode « lecture facilitée » dans les réglages, focus visible partout, et une déclaration d'accessibilité publique.",
@@ -15,6 +16,7 @@ export const CHANGELOG: { date: string; en: { title: string; items: string[] }; 
       "Signaler un profil qui enfreint les règles ; outils de modération pour l'équipe.",
       "Pages juridiques complètes : CGU, CGV, politique de confidentialité, mentions légales, politique de sécurité.",
       "Corrections : les épingles du Globe apparaissent exactement là où vous les plantez ; corrections de formulation dans Boussole et Globe.",
+      "Installez Cinquain sur l'écran d'accueil de votre téléphone ; une page claire en cas de coupure réseau ; une page publique qui explique comment supprimer son compte.",
     ] },
   },
   {

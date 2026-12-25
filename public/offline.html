@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f4f0">
+<title>Cinquain — hors ligne</title>
+<style>
+  :root { color-scheme: light dark; --paper: #f5f4f0; --ink: #17181c; --muted: #5d5f68; --card: #fff; }
+  @media (prefers-color-scheme: dark) { :root { --paper: #111216; --ink: #eeeef0; --muted: #a9abb3; --card: #1d1f25; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--paper); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 24px; }
+  main { max-width: 420px; text-align: center; background: var(--card); border-radius: 20px; padding: 32px 26px; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 12px 32px rgba(0,0,0,.08); }
+  h1 { font-family: Georgia, serif; font-size: 1.7rem; margin: 18px 0 8px; letter-spacing: -.01em; }
+  p { color: var(--muted); margin: 0 0 8px; }
+  button { margin-top: 18px; font: 700 1rem system-ui, sans-serif; color: #fff; background: #17181c; border: 0; border-radius: 999px; padding: 13px 26px; cursor: pointer; min-height: 48px; }
+  @media (prefers-color-scheme: dark) { button { background: #eeeef0; color: #111216; } }
+  button:focus-visible { outline: 3px solid #4b62d6; outline-offset: 3px; }
+  .en { margin-top: 18px; font-size: .9rem; }
+</style>
+</head>
+<body>
+<main>
+  <img src="/icon.svg" width="64" height="64" alt="">
+  <h1>Vous êtes hors ligne</h1>
+  <p>L'édition du jour arrive dès que la connexion revient. Vos scores et votre série sont en sécurité.</p>
+  <p class="en" lang="en">You're offline. Today's edition will load as soon as you're back online.</p>
+  <button type="button" onclick="location.reload()">Réessayer · Retry</button>
+</main>
+<script>addEventListener("online", function () { location.reload(); });</script>
+</body>
+</html>

@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/a-propos`, priority: 0.4 },
     { url: `${SITE_URL}/nouveautes`, priority: 0.3 },
     { url: `${SITE_URL}/premium`, priority: 0.5 },
-    ...["/cgu", "/cgv", "/confidentialite", "/mentions-legales", "/accessibilite", "/securite"].map((p) => ({ url: `${SITE_URL}${p}`, priority: 0.1 })),
+    ...["/cgu", "/cgv", "/confidentialite", "/mentions-legales", "/accessibilite", "/securite", "/supprimer-mon-compte"].map((p) => ({ url: `${SITE_URL}${p}`, priority: 0.1 })),
     // seules les archives gratuites sont indexées (les plus anciennes demandent Premium)
     ...Array.from({ length: Math.min(n, FREE_ARCHIVE_DAYS) }, (_, i) => ({ url: `${SITE_URL}/archives/${addDays(today, -1 - i)}`, priority: 0.3 })),
   ];

@@ -1,3 +1,4 @@
+import { appPlatform } from "@/lib/server/appmode";
 import { body, fail, handle, json } from "@/lib/server/http";
 import { ensurePlayerId } from "@/lib/server/player";
 import { demoBilling, stripe, stripeEnabled } from "@/lib/server/stripe";
@@ -14,6 +15,7 @@ import { SITE_URL } from "@/lib/site";
 export async function POST(req: Request) {
   return handle(async () => {
     const { t, L } = await getT();
+    if ((await appPlatform()) === "android") return fail("app", t("Not available in the Android app.", "Indisponible dans l'application Android."), 403);
     const b = await body(req);
     if (b.consent !== true) return fail("consent", t("Please accept the terms of sale and the immediate start of Premium.", "Merci d'accepter les CGV et le démarrage immédiat de Premium."), 400);
     const pid = await ensurePlayerId();

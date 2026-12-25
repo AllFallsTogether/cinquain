@@ -28,7 +28,7 @@ const note = (where, what) => { problems.push(`${where} — ${what}`); };
   const yOrder = (await (await fetch(BASE + '/api/state?date=' + yesterday + '&mode=practice')).json()).order || order;
   const routes = ['/', ...all.map((g) => `/jeu/${g}`), '/archives', `/archives/${yesterday}`, `/archives/${yesterday}/${yOrder[0]}`,
     '/classement', '/classement?tab=games', '/stats', '/profil', '/parametres', '/premium', '/bonus', '/resultats', '/a-propos', '/nouveautes',
-    '/confidentialite', '/cgv', '/cgu', '/mentions-legales', '/accessibilite', '/securite', '/presse', '/jeux', ...all.map((g) => `/jeux/${g}`),
+    '/confidentialite', '/cgv', '/cgu', '/mentions-legales', '/accessibilite', '/securite', '/supprimer-mon-compte', '/presse', '/jeux', ...all.map((g) => `/jeux/${g}`),
     '/reinitialiser', '/admin', '/page-qui-n-existe-pas'];
   for (const path of ['/sitemap.xml', '/robots.txt', '/ads.txt', '/manifest.webmanifest', '/api/og/site', '/.well-known/security.txt', '/press/cinquain-logo.png']) {
     const r = await fetch(BASE + path); if (r.status !== 200) note(path, `HTTP ${r.status}`);

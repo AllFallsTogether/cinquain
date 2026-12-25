@@ -3,18 +3,22 @@ import { deviceTz } from "@/lib/time";
 import { MusicDirector } from "./MusicDirector";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Toaster } from "./Toast";
+import { ServiceWorker } from "./ServiceWorker";
 import { useRouter } from "next/navigation";
 import type { GameId } from "@/lib/games/types";
 import { makeT, type Locale, type T } from "@/lib/i18n";
 import type { Prefs } from "@/lib/prefs";
 import { setFxPrefs } from "@/lib/fx";
 import type { Avatar } from "@/lib/progression";
+import type { AppPlatform } from "@/lib/app-mode";
 
 export interface TodayProgress { date: string; order: GameId[]; done: Partial<Record<GameId, boolean>>; total: number }
 export interface Me { name: string; avatar: Avatar; premium: boolean; streak: number; level: number; levelProgress: number; xpToNext: number; playedToday: boolean; hasAccount: boolean }
 
 interface Ctx {
   L: Locale; t: T; prefs: Prefs; me: Me | null;
+  /** « android » dans l'appli Google Play (voir lib/app-mode.ts) */
+  platform: AppPlatform;
   today: TodayProgress | null; setToday: (t: TodayProgress) => void;
   setLang: (L: Locale) => Promise<void>; setPrefs: (p: Partial<Prefs>) => Promise<void>; refreshMe: () => void;
 }
@@ -30,7 +34,7 @@ export function applyTheme(p: Prefs) {
   el.dataset.readable = p.readable ? "on" : "off";
 }
 
-export function AppProvider({ L, prefs: initialPrefs, me, today: initialToday, serverTz, children }: { L: Locale; prefs: Prefs; me: Me | null; today: TodayProgress | null; serverTz?: string; children: ReactNode }) {
+export function AppProvider({ L, prefs: initialPrefs, me, today: initialToday, serverTz, platform = "web", children }: { L: Locale; prefs: Prefs; me: Me | null; today: TodayProgress | null; serverTz?: string; platform?: AppPlatform; children: ReactNode }) {
   const router = useRouter();
   // Première visite (ou voyage) : la page a été rendue avec un autre fuseau que celui de l'appareil.
   // Le cookie cq_tz vient d'être posé par le script de <head> : on recharge les données du serveur.
@@ -58,8 +62,8 @@ export function AppProvider({ L, prefs: initialPrefs, me, today: initialToday, s
   }, []);
   const setLang = useCallback(async (next: Locale) => { await save({ lang: next }); router.refresh(); }, [save, router]);
   const setPrefs = useCallback(async (p: Partial<Prefs>) => { const n = { ...prefs, ...p }; setP(n); await save({ prefs: n }); }, [prefs, save]);
-  const value = useMemo<Ctx>(() => ({ L, t: makeT(L), prefs, me, today, setToday, setLang, setPrefs, refreshMe: () => router.refresh() }), [L, prefs, me, today, setLang, setPrefs, router]);
-  return <C.Provider value={value}>{children}<Toaster /><MusicDirector enabled={prefs.music && prefs.sound} /></C.Provider>;
+  const value = useMemo<Ctx>(() => ({ L, t: makeT(L), prefs, me, platform, today, setToday, setLang, setPrefs, refreshMe: () => router.refresh() }), [L, prefs, me, platform, today, setLang, setPrefs, router]);
+  return <C.Provider value={value}>{children}<Toaster /><ServiceWorker /><MusicDirector enabled={prefs.music && prefs.sound} /></C.Provider>;
 }
 export function useApp() {
   const v = useContext(C);

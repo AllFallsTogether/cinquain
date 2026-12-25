@@ -12,6 +12,7 @@ import { meSummary, readPrefs } from "@/lib/server/me";
 import { readPlayerId } from "@/lib/server/player";
 import { getLocale } from "@/lib/i18n/server";
 import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
+import { appPlatform } from "@/lib/server/appmode";
 
 export async function generateMetadata(): Promise<Metadata> {
   const L = await getLocale();
@@ -27,12 +28,14 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: { type: "website", siteName: SITE_NAME, locale: fr ? "fr_FR" : "en_GB", title, description: SITE_TAGLINE[L], images: [{ url: "/api/og/site", width: 1200, height: 630 }] },
     twitter: { card: "summary_large_image" },
     manifest: "/manifest.webmanifest",
+    appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: "default" },
+    icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }, { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }], apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }] },
     // Validation du site par AdSense (méthode « balise meta »), seulement si un compte est configuré.
     ...(ADSENSE_CLIENT ? { other: { "google-adsense-account": ADSENSE_CLIENT } } : {}),
   };
 }
 export const viewport: Viewport = {
-  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f7f1e5" }, { media: "(prefers-color-scheme: dark)", color: "#14121a" }],
+  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f5f4f0" }, { media: "(prefers-color-scheme: dark)", color: "#111216" }],
   width: "device-width", initialScale: 1, viewportFit: "cover",
 };
 
@@ -44,13 +47,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const L = await getLocale();
   const prefs = await readPrefs();
   const pid = await readPlayerId();
-  const [s, me, tz] = await Promise.all([todayState(L), meSummary(pid, L), playerTz()]);
+  const [s, me, tz, platform] = await Promise.all([todayState(L), meSummary(pid, L), playerTz(), appPlatform()]);
   return (
     <html lang={L} data-pref-theme={prefs.theme} data-theme={prefs.theme === "system" ? undefined : prefs.theme}
       data-motion={prefs.motion === "reduced" ? "reduced" : "full"} data-contrast={prefs.contrast ? "high" : "normal"} data-text={prefs.text} data-readable={prefs.readable ? "on" : "off"} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} /></head>
       <body>
-        <AppProvider L={L} prefs={prefs} me={me} today={s ? progressSummary(s) : null} serverTz={tz}>
+        <AppProvider L={L} prefs={prefs} me={me} today={s ? progressSummary(s) : null} serverTz={tz} platform={platform}>
           <a href="#content" className="sr-only">{L === "fr" ? "Aller au contenu" : "Skip to content"}</a>
           <Header />
           <main id="content">{children}</main>

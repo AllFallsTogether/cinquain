@@ -89,5 +89,6 @@ Ajouter un jeu : un module `lib/games/<jeu>.ts` qui implémente `GameModule`, so
 13. [Identité de marque](docs/13-identite-de-marque.md) — kit presse dans `public/press/` (`npm run brand`)
 14. [**Campagne de lancement gratuite sur 8 semaines**](docs/14-campagne-promotion-gratuite.md) — 7 vidéos prêtes dans `marketing/videos/`
 15. [**Banque de 68 prompts pour les futures mises à jour**](docs/15-prompts-futures-maj.md)
+16. [**Publier sur Google Play**](docs/16-google-play.md) — appli Android (`android/`), fiche du store (`store/google-play/`)
 
 **Dossier officiel de lancement (PDF, 10 pages)** : [docs/dossier/cinquain-dossier-officiel.pdf](docs/dossier/cinquain-dossier-officiel.pdf) (`npm run dossier`).

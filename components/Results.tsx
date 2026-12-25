@@ -17,7 +17,7 @@ import { useApp } from "./AppProvider";
 const seenKey = (date: string, mode: string) => `cq:celebrated:${date}:${mode}`;
 
 export function Results({ state, base, siteUrl }: { state: PlayState; base: string; siteUrl: string }) {
-  const { t, L, me } = useApp();
+  const { t, L, me, platform } = useApp();
   const [stats, setStats] = useState<any>(null);
   const [profile, setProfile] = useState<any>(null);
   const [first, setFirst] = useState(false);
@@ -137,7 +137,7 @@ export function Results({ state, base, siteUrl }: { state: PlayState; base: stri
         </section>
       )}
 
-      {!me?.premium ? (
+      {!me?.premium ? platform !== "android" && (
         <section className="card pad bonus-card" style={{ marginTop: 26 }}>
           <div className="eyebrow" style={{ color: "var(--gold-text)" }}>✦ Premium</div>
           <p style={{ fontWeight: 800, fontSize: "1.15rem", margin: "6px 0 12px" }}>{t("Done already? Three bonus games are waiting — plus detailed stats and no ads.", "Déjà fini ? Trois jeux bonus vous attendent — avec stats détaillées et sans pub.")}</p>

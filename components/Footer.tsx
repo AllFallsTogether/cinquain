@@ -20,6 +20,7 @@ export function Footer() {
           <Link href="/cgu">{t("Terms of use", "CGU")}</Link>
           <Link href="/cgv">{t("Terms of sale", "CGV")}</Link>
           <Link href="/accessibilite">{t("Accessibility", "Accessibilité")}</Link>
+          <Link href="/supprimer-mon-compte">{t("Delete my account", "Supprimer mon compte")}</Link>
           <Link href="/presse">{t("Press", "Presse")}</Link>
           <Link href="/mentions-legales">{t("Legal notice", "Mentions légales")}</Link>
           <button className="link-btn" onClick={() => setLang(L === "fr" ? "en" : "fr")}>{L === "fr" ? "English" : "Français"}</button>

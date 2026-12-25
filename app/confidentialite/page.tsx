@@ -29,8 +29,10 @@ const COOKIES: [string, Row, Row][] = [
   ["cq_lang", ["Interface language", "Langue de l'interface"], ["13 months", "13 mois"]],
   ["cq_prefs", ["Theme, sound, music, accessibility settings", "Thème, son, musique, réglages d'accessibilité"], ["13 months", "13 mois"]],
   ["cq_tz", ["Your time zone, so the edition changes at your midnight", "Votre fuseau horaire, pour changer d'édition à votre minuit"], ["12 months", "12 mois"]],
+  ["cq_app", ["Remembers that you use the Android app (store rules for purchases)", "Mémoriser que vous utilisez l'application Android (règles d'achat du store)"], ["13 months", "13 mois"]],
   ["cq_admin", ["Administrator session (site owner only)", "Session d'administration (éditeur uniquement)"], ["12 hours", "12 heures"]],
   ["localStorage cq:*", ["Answer drafts, badges and results already shown", "Brouillons de réponse, badges et résultats déjà affichés"], ["Until you clear your browser", "Jusqu'à l'effacement du navigateur"]],
+  ["Cache Storage cq-v1", ["Offline page and the site's static files (never your data)", "Page hors ligne et fichiers statiques du site (jamais vos données)"], ["Until the next version of the site", "Jusqu'à la version suivante du site"]],
 ];
 const PROCESSORS: [string, Row, Row][] = [
   ["Vercel Inc.", ["Website hosting", "Hébergement du site"], ["USA — EU-US Data Privacy Framework and standard contractual clauses", "États-Unis — Data Privacy Framework UE-États-Unis et clauses contractuelles types"]],
@@ -81,7 +83,7 @@ export default async function Page() {
       <ul>
         <li>{fr ? <>Accès et portabilité : bouton <b>« Télécharger mes données »</b> sur la page <Link href="/profil">Profil</Link> (fichier JSON).</> : <>Access and portability: <b>“Download my data”</b> on the <Link href="/profil">Profile</Link> page (JSON file).</>}</li>
         <li>{fr ? <>Rectification : modifiez votre profil à tout moment.</> : <>Rectification: edit your profile at any time.</>}</li>
-        <li>{fr ? <>Effacement : <b>« Supprimer mon profil »</b> efface immédiatement toutes vos données de jeu et votre compte, et résilie Premium.</> : <>Erasure: <b>“Delete my profile”</b> immediately erases all your game data and account, and cancels Premium.</>}</li>
+        <li>{fr ? <>Effacement : <b>« Supprimer mon profil »</b> efface immédiatement toutes vos données de jeu et votre compte, et résilie Premium (site et application Android). Mode d'emploi, y compris sans accès à l'appli : <Link href="/supprimer-mon-compte">supprimer son compte</Link>.</> : <>Erasure: <b>“Delete my profile”</b> immediately erases all your game data and account, and cancels Premium (website and Android app). Step by step, including without access to the app: <Link href="/supprimer-mon-compte">delete your account</Link>.</>}</li>
         <li>{fr ? "Opposition, limitation, retrait du consentement publicitaire, directives post-mortem : écrivez-nous." : "Objection, restriction, withdrawing advertising consent, post-mortem instructions: write to us."}</li>
       </ul>
       <p>{fr ? "Nous répondons sous un mois. Vous pouvez introduire une réclamation auprès de la CNIL (cnil.fr) ou de l'autorité de votre pays." : "We answer within one month. You can lodge a complaint with the CNIL (cnil.fr) or your local authority."}</p>
