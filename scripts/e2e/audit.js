@@ -15,6 +15,9 @@ const note = (where, what) => { problems.push(`${where} — ${what}`); };
     { name: 'mobile-en-light', opts: { ...devices['iPhone 13'], colorScheme: 'light' }, lang: 'en' },
     { name: 'mobile-fr-dark', opts: { ...devices['iPhone 13'], colorScheme: 'dark' }, lang: 'fr' },
     { name: 'desktop-en-dark', opts: { viewport: { width: 1366, height: 900 }, colorScheme: 'dark' }, lang: 'en' },
+    // 320 px de large = un écran de 1280 px zoomé à 400 % (WCAG 1.4.10, redistribution)
+    // avec le texte le plus grand et la lecture facilitée : rien ne doit déborder
+    { name: 'narrow-320-fr-xl', opts: { viewport: { width: 320, height: 640 }, colorScheme: 'light' }, lang: 'fr', prefs: { text: 'xl', readable: true } },
   ];
   // Pages dynamiques : une date d'archive, un pseudo et un résultat partagé réels
   const health = await (await fetch(BASE + '/api/health')).json();
@@ -25,15 +28,16 @@ const note = (where, what) => { problems.push(`${where} — ${what}`); };
   const yOrder = (await (await fetch(BASE + '/api/state?date=' + yesterday + '&mode=practice')).json()).order || order;
   const routes = ['/', ...all.map((g) => `/jeu/${g}`), '/archives', `/archives/${yesterday}`, `/archives/${yesterday}/${yOrder[0]}`,
     '/classement', '/classement?tab=games', '/stats', '/profil', '/parametres', '/premium', '/bonus', '/resultats', '/a-propos', '/nouveautes',
-    '/confidentialite', '/cgv', '/mentions-legales', '/reinitialiser', '/admin', '/page-qui-n-existe-pas'];
-  for (const path of ['/sitemap.xml', '/robots.txt', '/ads.txt', '/manifest.webmanifest', '/api/og/site']) {
+    '/confidentialite', '/cgv', '/cgu', '/mentions-legales', '/accessibilite', '/securite', '/presse', '/jeux', ...all.map((g) => `/jeux/${g}`),
+    '/reinitialiser', '/admin', '/page-qui-n-existe-pas'];
+  for (const path of ['/sitemap.xml', '/robots.txt', '/ads.txt', '/manifest.webmanifest', '/api/og/site', '/.well-known/security.txt', '/press/cinquain-logo.png']) {
     const r = await fetch(BASE + path); if (r.status !== 200) note(path, `HTTP ${r.status}`);
   }
   const linkSeen = new Map();
   let axeCount = 0;
   for (const c of ctxs) {
     const ctx = await b.newContext(c.opts);
-    await ctx.addCookies([{ name: 'cq_lang', value: c.lang, url: BASE }]);
+    await ctx.addCookies([{ name: 'cq_lang', value: c.lang, url: BASE }, ...(c.prefs ? [{ name: 'cq_prefs', value: encodeURIComponent(JSON.stringify(c.prefs)), url: BASE }] : [])]);
     const p = await ctx.newPage();
     let cur = '';
     const expected = () => cur === '/page-qui-n-existe-pas' || cur === '/admin';

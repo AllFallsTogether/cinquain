@@ -246,13 +246,14 @@ function Account({ email, code }: { email: string | null; code: string | null })
   const [mail, setMail] = useState("");
   const [pw, setPw] = useState("");
   const [restore, setRestore] = useState("");
+  const [terms, setTerms] = useState(false);
   const [showCode, setShowCode] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  async function run(action: string, extra: Record<string, string> = {}) {
+  async function run(action: string, extra: Record<string, string | boolean> = {}) {
     setBusy(true); setErr(null);
     try {
-      if (action === "restore") await api.restore(extra.code);
+      if (action === "restore") await api.restore(String(extra.code));
       else await api.account({ action, ...extra });
       toast(action === "register" ? t("Account created ✓", "Compte créé ✓") : action === "login" || action === "restore" ? t("Welcome back!", "Bon retour !") : action === "logout" ? t("Logged out.", "Déconnecté.") : t("Profile deleted.", "Profil supprimé."));
       setPw(""); refreshMe(); router.refresh();
@@ -274,10 +275,11 @@ function Account({ email, code }: { email: string | null; code: string | null })
             <button aria-pressed={mode === "register"} onClick={() => setMode("register")}>{t("Create an account", "Créer un compte")}</button>
             <button aria-pressed={mode === "login"} onClick={() => setMode("login")}>{t("Log in", "Se connecter")}</button>
           </div>
-          <form style={{ display: "grid", gap: 12, marginTop: 14, maxWidth: 420 }} onSubmit={(e) => { e.preventDefault(); run(mode, { email: mail, password: pw }); }}>
+          <form style={{ display: "grid", gap: 12, marginTop: 14, maxWidth: 420 }} onSubmit={(e) => { e.preventDefault(); run(mode, mode === "register" ? { email: mail, password: pw, terms } : { email: mail, password: pw }); }}>
             <div className="field"><label htmlFor="mail">{t("Email", "E-mail")}</label><input id="mail" className="input" type="email" autoComplete="email" value={mail} onChange={(e) => setMail(e.target.value)} required /></div>
             <div className="field"><label htmlFor="pw">{t("Password (8+ characters)", "Mot de passe (8 caractères min.)")}</label><input id="pw" className="input" type="password" autoComplete={mode === "login" ? "current-password" : "new-password"} minLength={8} value={pw} onChange={(e) => setPw(e.target.value)} required /></div>
-            <button className="btn" disabled={busy}>{mode === "register" ? t("Create my account", "Créer mon compte") : t("Log in", "Se connecter")}</button>
+            {mode === "register" && <label className="consent"><input type="checkbox" checked={terms} onChange={(e) => setTerms(e.target.checked)} required /><span>{t("I accept the ", "J'accepte les ")}<Link href="/cgu" target="_blank">{t("terms of use", "conditions d'utilisation")}</Link>{t(" and confirm I am 15 or older, or have a parent's consent. ", " et confirme avoir 15 ans ou plus, ou l'accord d'un parent. ")}<Link href="/confidentialite" target="_blank">{t("How we use your data", "Comment nous utilisons vos données")}</Link>.</span></label>}
+            <button className="btn" disabled={busy || (mode === "register" && !terms)}>{mode === "register" ? t("Create my account", "Créer mon compte") : t("Log in", "Se connecter")}</button>
             {mode === "login" && <p className="tiny"><Link href="/reinitialiser">{t("Forgot your password?", "Mot de passe oublié ?")}</Link></p>}
             {mode === "login" && <p className="tiny muted">{t("Logging in replaces the progress of this browser with your account's.", "Se connecter remplace la progression de ce navigateur par celle du compte.")}</p>}
           </form>
@@ -300,7 +302,7 @@ function Account({ email, code }: { email: string | null; code: string | null })
       <p className="small" style={{ marginTop: 14 }}><a href="/api/account/export" download>{t("Download my data (JSON)", "Télécharger mes données (JSON)")}</a></p>
       <details style={{ marginTop: 14 }}>
         <summary className="small" style={{ fontWeight: 700, cursor: "pointer", color: "var(--bad)" }}>{t("Delete my profile", "Supprimer mon profil")}</summary>
-        <p className="small" style={{ marginTop: 8 }}>{t("Erases your scores, badges, friends and account. This cannot be undone. An active subscription must be cancelled separately.", "Efface vos scores, badges, amis et compte. Irréversible. Un abonnement actif doit être résilié séparément.")}</p>
+        <p className="small" style={{ marginTop: 8 }}>{t("Erases your scores, badges, friends and account. This cannot be undone. An active Premium subscription is cancelled immediately.", "Efface vos scores, badges, amis et compte. Irréversible. Un abonnement Premium en cours est résilié immédiatement.")}</p>
         <button className="btn ghost small" style={{ marginTop: 8 }} disabled={busy} onClick={() => { if (confirm(t("Delete everything for good?", "Tout supprimer définitivement ?"))) run("delete"); }}>{t("Delete permanently", "Supprimer définitivement")}</button>
       </details>
     </section>

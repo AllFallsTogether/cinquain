@@ -1,14 +1,14 @@
 import { cookies } from "next/headers";
 import { body, fail, handle, json } from "@/lib/server/http";
 import { clientIp, ensurePlayerId, PLAYER_COOKIE, readPlayerId, setPlayerCookie } from "@/lib/server/player";
-import { rateLimit } from "@/lib/server/ratelimit";
+import { rateLimitShared } from "@/lib/server/ratelimit";
 import { EMAIL_RE, hashPassword, verifyPassword } from "@/lib/server/auth";
 import { getT } from "@/lib/i18n/server";
 import { q } from "@/lib/server/db";
 import { createHash, randomBytes } from "node:crypto";
 import { sendMail } from "@/lib/server/mail";
 import { stripe, stripeEnabled } from "@/lib/server/stripe";
-import { SITE_URL } from "@/lib/site";
+import { LEGAL, SITE_URL } from "@/lib/site";
 
 const sha = (x: string) => createHash("sha256").update(x).digest("hex");
 
@@ -16,8 +16,8 @@ const sha = (x: string) => createHash("sha256").update(x).digest("hex");
 export async function POST(req: Request) {
   return handle(async () => {
     const { t } = await getT();
-    if (!rateLimit(`account:${await clientIp()}`, 10, 10 * 60_000)) return fail("rate", t("Too many attempts, try again later.", "Trop de tentatives, réessayez plus tard."), 429);
-    const { action, email, password, token } = await body(req);
+    if (!(await rateLimitShared(`account:${await clientIp()}`, 10, 10 * 60_000))) return fail("rate", t("Too many attempts, try again later.", "Trop de tentatives, réessayez plus tard."), 429);
+    const { action, email, password, token, terms } = await body(req);
     const mail = typeof email === "string" ? email.trim().toLowerCase() : "";
     const pw = typeof password === "string" ? password : "";
 
@@ -37,6 +37,7 @@ export async function POST(req: Request) {
             else { console.error("[account] résiliation Stripe", e); return fail("billing", t("Your subscription couldn't be cancelled automatically: cancel it from “Manage subscription”, then try again.", "La résiliation automatique de l'abonnement a échoué : résiliez-le depuis « Gérer l'abonnement », puis réessayez."), 502); }
           }
         }
+        await q("delete from plays where player_id=$1", [pid]);
         await q("delete from players where id=$1", [pid]);
       }
       (await cookies()).delete(PLAYER_COOKIE);
@@ -70,12 +71,13 @@ export async function POST(req: Request) {
     if (pw.length < 8 || pw.length > 200) return fail("password", t("Password: 8 characters minimum.", "Mot de passe : 8 caractères minimum."));
 
     if (action === "register") {
+      if (terms !== true) return fail("terms", t(`Please accept the terms of use and confirm you are ${LEGAL.minAge} or older (or have a parent's consent).`, `Acceptez les conditions d'utilisation et confirmez avoir ${LEGAL.minAge} ans ou plus (ou l'accord d'un parent).`));
       const pid = await ensurePlayerId();
       const [existing] = await q<{ player_id: string }>("select player_id from accounts where lower(email)=$1", [mail]);
       if (existing) return fail("taken", t("An account already exists with this email: log in instead.", "Un compte existe déjà avec cet e-mail : connectez-vous."), 409);
       const [mine] = await q("select 1 from accounts where player_id=$1", [pid]);
       if (mine) return fail("has-account", t("This profile already has an account.", "Ce profil a déjà un compte."), 409);
-      await q("insert into accounts (player_id, email, pass_hash) values ($1, $2, $3)", [pid, mail, await hashPassword(pw)]);
+      await q("insert into accounts (player_id, email, pass_hash, terms_version, terms_accepted_at) values ($1, $2, $3, $4, now())", [pid, mail, await hashPassword(pw), LEGAL.termsVersion]);
       return json({ ok: true });
     }
     if (action === "login") {

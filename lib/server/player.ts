@@ -19,14 +19,14 @@ export async function ensurePlayerId(): Promise<string> {
   let id = await readPlayerId();
   if (!id) {
     id = randomBytes(24).toString("base64url");
-    jar.set(PLAYER_COOKIE, id, await cookieOptions(60 * 60 * 24 * 400));
+    jar.set(PLAYER_COOKIE, id, await cookieOptions(60 * 60 * 24 * 395));
   }
   await q("insert into players (id) values ($1) on conflict (id) do nothing", [id]);
   return id;
 }
 
 export async function setPlayerCookie(id: string) {
-  (await cookies()).set(PLAYER_COOKIE, id, await cookieOptions(60 * 60 * 24 * 400));
+  (await cookies()).set(PLAYER_COOKIE, id, await cookieOptions(60 * 60 * 24 * 395));
 }
 export const isPlayerId = (s: unknown): s is string => typeof s === "string" && ID_RE.test(s);
 

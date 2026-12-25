@@ -1,25 +1,47 @@
 import type { Metadata } from "next";
-import { CONTACT_EMAIL } from "@/lib/site";
+import { alts } from "@/lib/i18n/seo";
+import Link from "next/link";
+import { CONTACT_EMAIL, LEGAL } from "@/lib/site";
 import { getT } from "@/lib/i18n/server";
+import { formatDateLong } from "@/lib/time";
+import { Fill, LegalPage } from "@/components/Legal";
+
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getT();
-  return { title: t("Legal notice", "Mentions légales"), alternates: { canonical: "/mentions-legales" } };
+  return { title: t("Legal notice", "Mentions légales"), alternates: await alts("/mentions-legales") };
 }
+
+/** Mentions obligatoires (art. 6-III de la loi pour la confiance dans l'économie numérique). */
 export default async function Page() {
-  const { t } = await getT();
-  const todo = t("[to be completed]", "[à compléter]");
+  const { L } = await getT();
+  const fr = L === "fr";
+  const f = (v: string, en: string, frl: string) => <Fill fr={fr} v={v} label={fr ? frl : en} />;
   return (
-    <div className="col">
-      <section className="hero" style={{ paddingBottom: 12 }}><h1>{t("Legal notice", "Mentions légales")}</h1></section>
-      <div className="prose">
-        <h2>{t("Publisher", "Éditeur")}</h2>
-        <p>{process.env.NEXT_PUBLIC_PUBLISHER || `${t("[Publisher name or company", "[Nom ou raison sociale de l'éditeur")} — ${todo}]`}<br />{process.env.NEXT_PUBLIC_PUBLISHER_ADDRESS || `${t("[Address", "[Adresse")} — ${todo}]`}<br />Contact : <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
-        <p>{t("Publication director", "Directeur de la publication")} : {process.env.NEXT_PUBLIC_PUBLISHER_DIRECTOR || todo}</p>
-        <h2>{t("Hosting", "Hébergement")}</h2>
-        <p>{process.env.NEXT_PUBLIC_HOST_INFO || `${t("[Host name, address and phone", "[Nom, adresse et téléphone de l'hébergeur")} — ${todo}]`}</p>
-        <h2>{t("Intellectual property", "Propriété intellectuelle")}</h2>
-        <p>{t("Cinquain's games, texts, illustrations and logo are original works. Map data: Natural Earth, public domain. Fonts: Fraunces and Instrument Sans, SIL Open Font License.", "Les jeux, textes, illustrations et le logo de Cinquain sont des créations originales. Fond de carte : Natural Earth, domaine public. Polices : Fraunces et Instrument Sans, licence SIL Open Font License.")}</p>
-      </div>
-    </div>
+    <LegalPage fr={fr} updated={formatDateLong(LEGAL.termsVersion, L)} title={fr ? "Mentions légales" : "Legal notice"}>
+      <h2>{fr ? "Éditeur du site" : "Publisher"}</h2>
+      <p>
+        {f(LEGAL.publisher, "Name or company name", "Nom ou dénomination sociale")}<br />
+        {LEGAL.status && <>{LEGAL.status}<br /></>}
+        {f(LEGAL.address, "Address", "Adresse")}<br />
+        {LEGAL.rcs ? <>{LEGAL.rcs}<br /></> : <>SIRET : {f(LEGAL.siret, "SIRET", "SIRET")}<br /></>}
+        {fr ? "TVA : " : "VAT: "}{LEGAL.vat || (fr ? "non applicable, art. 293 B du CGI" : "not applicable, art. 293 B of the French tax code")}<br />
+        {fr ? "Contact : " : "Contact: "}<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>{LEGAL.phone && <> · {LEGAL.phone}</>}
+      </p>
+      <p>{fr ? "Directeur ou directrice de la publication : " : "Publication director: "}{f(LEGAL.director, "Name", "Nom")}</p>
+      <h2>{fr ? "Hébergement" : "Hosting"}</h2>
+      <p>{LEGAL.host}</p>
+      <h2>{fr ? "Propriété intellectuelle" : "Intellectual property"}</h2>
+      <p>{fr ? "Les jeux, leurs mécaniques, textes, illustrations, personnages, sons, le logo et la marque Cinquain sont des créations originales protégées par le droit d'auteur et le droit des marques. Fond de carte : Natural Earth (domaine public). Polices : Fraunces et Instrument Sans (SIL Open Font License). Les données factuelles des jeux proviennent de sources publiques et sont vérifiées par l'éditeur." : "The games and their mechanics, texts, illustrations, characters, sounds, logo and the Cinquain brand are original works protected by copyright and trademark law. Map data: Natural Earth (public domain). Fonts: Fraunces and Instrument Sans (SIL Open Font License). Factual game data comes from public sources checked by the publisher."}</p>
+      <h2>{fr ? "Documents" : "Documents"}</h2>
+      <ul>
+        <li><Link href="/cgu">{fr ? "Conditions générales d'utilisation" : "Terms of use"}</Link></li>
+        <li><Link href="/cgv">{fr ? "Conditions générales de vente (Premium)" : "Terms of sale (Premium)"}</Link></li>
+        <li><Link href="/confidentialite">{fr ? "Politique de confidentialité et cookies" : "Privacy and cookie policy"}</Link></li>
+        <li><Link href="/accessibilite">{fr ? "Accessibilité" : "Accessibility"}</Link></li>
+        <li><Link href="/securite">{fr ? "Sécurité et divulgation responsable" : "Security and responsible disclosure"}</Link></li>
+      </ul>
+      <h2>{fr ? "Signaler un contenu illicite" : "Report illegal content"}</h2>
+      <p>{fr ? "Bouton « Signaler » sur chaque profil public, ou par e-mail à " : "“Report” button on every public profile, or by email to "}<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>{fr ? ". Point de contact unique pour les autorités et les utilisateurs (règlement (UE) 2022/2065, art. 11 et 12) : même adresse, en français ou en anglais." : ". Single point of contact for authorities and users (Regulation (EU) 2022/2065, art. 11-12): same address, in French or English."}</p>
+    </LegalPage>
   );
 }

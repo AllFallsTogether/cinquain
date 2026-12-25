@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alts } from "@/lib/i18n/seo";
 import type { Metadata } from "next";
 import { getT } from "@/lib/i18n/server";
 import { readPlayerId } from "@/lib/server/player";
@@ -13,7 +14,7 @@ import { PremiumCta } from "@/components/PremiumCta";
 export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getT();
-  return { title: "Premium", description: t("Cinquain is free. Premium removes ads and adds detailed stats, full history, bonus challenges and profile customisation.", "Cinquain est gratuit. Premium retire les publicités et ajoute statistiques détaillées, historique complet, défis bonus et personnalisation du profil."), alternates: { canonical: "/premium" } };
+  return { title: "Premium", description: t("Cinquain is free. Premium removes ads and adds detailed stats, full history, bonus challenges and profile customisation.", "Cinquain est gratuit. Premium retire les publicités et ajoute statistiques détaillées, historique complet, défis bonus et personnalisation du profil."), alternates: await alts("/premium") };
 }
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ status?: string; session_id?: string }> }) {
@@ -31,7 +32,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
   const faq: [string, string][] = [
     [t("Is Cinquain still free?", "Cinquain reste-t-il gratuit ?"), t("Yes. The five daily games, scores, streaks and the leaderboard are free and always will be. Premium is optional.", "Oui. Les cinq jeux du jour, les scores, les séries et le classement sont gratuits et le resteront. Premium est facultatif.")],
     [t("Does Premium give an advantage in the ranking?", "Premium donne-t-il un avantage au classement ?"), t("No. Bonus games don't count towards the main leaderboard: everyone competes on the same five games.", "Non. Les jeux bonus ne comptent pas au classement principal : tout le monde concourt sur les cinq mêmes jeux.")],
-    [t("How do I cancel?", "Comment résilier ?"), t("In one click from this page (“Manage my subscription”). You keep Premium until the end of the paid period. No questions asked.", "En un clic depuis cette page (« Gérer mon abonnement »). Vous gardez Premium jusqu'à la fin de la période payée. Sans justification.")],
+    [t("How do I cancel?", "Comment résilier ?"), t("In one click from this page (“Cancel or manage my subscription”). You keep Premium until the end of the paid period. No questions asked.", "En un clic depuis cette page (« Résilier ou gérer mon abonnement »). Vous gardez Premium jusqu'à la fin de la période payée. Sans justification.")],
     [t("Why do I need an account?", "Pourquoi un compte ?"), t("So your subscription follows you on every device, and so we can send your receipts. Only an email and password are required.", "Pour que l'abonnement vous suive sur tous vos appareils et pour vos reçus. Seuls un e-mail et un mot de passe sont demandés.")],
     [t("Is payment secure?", "Le paiement est-il sécurisé ?"), t("Payments are handled by Stripe. Cinquain never sees or stores your card number.", "Les paiements sont traités par Stripe. Cinquain ne voit ni ne stocke jamais votre numéro de carte.")],
   ];

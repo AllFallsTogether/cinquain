@@ -1,4 +1,5 @@
 import { today as todayFor } from "@/lib/server/clock";
+import { alts } from "@/lib/i18n/seo";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { dayStats, gameLeaderboard, hallOfFame, leaderboard, participation, periodLeaderboard, streakLeaderboard } from "@/lib/server/stats";
@@ -15,7 +16,7 @@ import { GameIcon } from "@/components/Icons";
 export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getT();
-  return { title: t("Leaderboard", "Classement"), description: t("Daily, weekly, monthly and all-time rankings, streaks and hall of fame.", "Classements du jour, de la semaine, du mois et de tous les temps, séries et palmarès."), alternates: { canonical: "/classement" } };
+  return { title: t("Leaderboard", "Classement"), description: t("Daily, weekly, monthly and all-time rankings, streaks and hall of fame.", "Classements du jour, de la semaine, du mois et de tous les temps, séries et palmarès."), alternates: await alts("/classement") };
 }
 
 const TABS = ["day", "week", "month", "all", "streak"] as const;

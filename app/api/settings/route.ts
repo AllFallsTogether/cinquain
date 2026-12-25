@@ -9,7 +9,7 @@ export async function POST(req: Request) {
   return handle(async () => {
     const b = await body(req);
     const jar = await cookies();
-    const opts = { sameSite: "lax" as const, secure: await isHttps(), path: "/", maxAge: 60 * 60 * 24 * 400 };
+    const opts = { sameSite: "lax" as const, secure: await isHttps(), path: "/", maxAge: 60 * 60 * 24 * 395 };
     if (isLocale(b.lang)) jar.set(LOCALE_COOKIE, b.lang, opts);
     if (b.prefs && typeof b.prefs === "object") jar.set(PREFS_COOKIE, JSON.stringify(normalizePrefs(b.prefs)), opts);
     return json({ ok: true });

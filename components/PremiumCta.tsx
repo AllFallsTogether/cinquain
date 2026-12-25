@@ -28,7 +28,7 @@ export function PremiumCta({ premium, demo, hasAccount }: { premium: boolean; de
   return (
     <div style={{ display: "grid", gap: 8 }}>
       {premium
-        ? <button className="btn big block" disabled={busy} onClick={() => go("portal")}>{demo ? t("Cancel (demo)", "Résilier (démo)") : t("Manage my subscription", "Gérer mon abonnement")}</button>
+        ? <button className="btn big block" disabled={busy} onClick={() => go("portal")}>{demo ? t("Cancel (demo)", "Résilier (démo)") : t("Cancel or manage my subscription", "Résilier ou gérer mon abonnement")}</button>
         : <>
           <label className="consent small">
             <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />

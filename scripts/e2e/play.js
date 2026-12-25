@@ -111,7 +111,7 @@ const PLAY = {
   },
 };
 
-(async () => {
+async function main() {
   const b = await chromium.launch();
   const ctx = await b.newContext({ ...(process.env.DESKTOP ? { viewport: { width: 1280, height: 860 } } : devices['iPhone 13']), colorScheme: process.env.DARK ? 'dark' : 'light' });
   const p = await ctx.newPage();
@@ -166,6 +166,7 @@ const PLAY = {
   await p.goto(shareUrl.replace(/^https?:\/\/[^/]+/, BASE)); await shot('shared');
   console.log('ERRORS:', errors.length ? errors.join('\n') : 'none');
   await b.close();
-})().catch(e => { console.error('FAIL', e.message); console.log('ERRORS:', errors.join('\n')); process.exit(1); });
+}
+if (require.main === module) main().catch(e => { console.error('FAIL', e.message); console.log('ERRORS:', errors.join('\n')); process.exit(1); });
 
 module.exports = { PLAY };

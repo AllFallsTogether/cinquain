@@ -71,6 +71,10 @@ create table if not exists accounts (
   created_at timestamptz not null default now()
 );
 create unique index if not exists accounts_email_idx on accounts (lower(email));
+alter table accounts add column if not exists terms_version text;
+alter table accounts add column if not exists terms_accepted_at timestamptz;
+alter table players add column if not exists banned boolean not null default false;
+create index if not exists plays_player_idx on plays (player_id);
 create table if not exists follows (
   player_id text not null references players(id) on delete cascade,
   friend_id text not null references players(id) on delete cascade,
@@ -92,6 +96,22 @@ create table if not exists password_resets (
   expires_at timestamptz not null,
   used boolean not null default false
 );
+create table if not exists rate_limits (
+  k text not null,
+  win bigint not null,
+  n int not null default 1,
+  primary key (k, win)
+);
+create table if not exists reports (
+  id text primary key,
+  target_id text not null references players(id) on delete cascade,
+  reporter_hash text not null,
+  reason text not null,
+  details text,
+  status text not null default 'open',
+  created_at timestamptz not null default now()
+);
+create index if not exists reports_status_idx on reports (status, created_at desc);
 create table if not exists bank_items (
   id text primary key,
   game text not null,

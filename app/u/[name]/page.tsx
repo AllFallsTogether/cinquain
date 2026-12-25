@@ -11,6 +11,7 @@ import { countryName, flag } from "@/lib/countries";
 import { formatDateShort, formatMonth } from "@/lib/time";
 import { Avatar } from "@/components/Avatar";
 import { FollowButton } from "@/components/FollowButton";
+import { ReportButton } from "@/components/ReportButton";
 import { GameIcon } from "@/components/Icons";
 
 export const dynamic = "force-dynamic";
@@ -45,7 +46,7 @@ export default async function Page({ params }: { params: Promise<{ name: string 
             {p.bio && p.premium && <p className="small" style={{ marginTop: 8 }}>{p.bio}</p>}
             <p className="tiny muted" style={{ marginTop: 6, fontWeight: 700 }}>{t("Playing since", "Joue depuis")} {formatMonth(new Date(p.memberSince).toISOString().slice(0, 10), L)}</p>
           </div>
-          {p.isMe ? <Link href="/profil" className="btn ghost small">{t("Edit", "Modifier")}</Link> : p.nickname && <FollowButton name={p.nickname} following={p.following} />}
+          {p.isMe ? <Link href="/profil" className="btn ghost small">{t("Edit", "Modifier")}</Link> : p.nickname && <><FollowButton name={p.nickname} following={p.following} /><ReportButton name={p.nickname} /></>}
         </div>
         {shown.length > 0 && <div className="showcase" style={{ padding: "0 22px 20px" }}>{shown.map((b) => <span key={b!.id} className="chip" title={b!.desc}>{b!.icon} {b!.name}</span>)}</div>}
       </section>

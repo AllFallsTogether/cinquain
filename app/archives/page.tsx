@@ -1,4 +1,5 @@
 import { today as todayFor } from "@/lib/server/clock";
+import { alts } from "@/lib/i18n/seo";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { q } from "@/lib/server/db";
@@ -12,7 +13,7 @@ import { addDays, diffDays, editionDate, EPOCH, formatDateShort, formatMonth, ed
 export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getT();
-  return { title: t("Archive", "Archives"), description: t("Every past Cinquain edition, replayable in practice mode.", "Toutes les éditions passées de Cinquain, à rejouer en entraînement."), alternates: { canonical: "/archives" } };
+  return { title: t("Archive", "Archives"), description: t("Every past Cinquain edition, replayable in practice mode.", "Toutes les éditions passées de Cinquain, à rejouer en entraînement."), alternates: await alts("/archives") };
 }
 
 export default async function Page() {

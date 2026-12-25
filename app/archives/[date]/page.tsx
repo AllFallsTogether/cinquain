@@ -1,4 +1,5 @@
 import { today as todayFor } from "@/lib/server/clock";
+import { alts } from "@/lib/i18n/seo";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ date: str
   const { date } = await params;
   if (!isValidDate(date)) return {};
   const { L } = await getT();
-  return { title: `#${editionNumber(date)} — ${formatDateLong(date, L)}`, alternates: { canonical: `/archives/${date}` } };
+  return { title: `#${editionNumber(date)} — ${formatDateLong(date, L)}`, alternates: await alts(`/archives/${date}`) };
 }
 
 export default async function Page({ params }: { params: Promise<{ date: string }> }) {

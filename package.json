@@ -11,7 +11,12 @@
     "typecheck": "tsc --noEmit",
     "integrity": "node scripts/integrity-check.mjs",
     "stripe:sim": "node scripts/stripe-sim.mjs",
-    "audit": "node scripts/e2e/audit.js"
+    "audit": "node scripts/e2e/audit.js",
+    "e2e:keyboard": "node scripts/e2e/keyboard.js",
+    "brand": "node scripts/brand/render.js",
+    "dossier": "node scripts/brand/dossier.js",
+    "videos:record": "node scripts/marketing/record.js",
+    "videos:compose": "node scripts/marketing/compose.js"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.3",

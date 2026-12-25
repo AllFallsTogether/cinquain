@@ -112,9 +112,11 @@ ok(pidA && !JSON.stringify(st.body).includes(pidA), "le classement ne divulgue p
 
 // Comptes
 const mail = `t${Date.now()}@example.com`;
-r = await A.req("/api/account", { method: "POST", body: JSON.stringify({ action: "register", email: mail, password: "short" }) });
+r = await A.req("/api/account", { method: "POST", body: JSON.stringify({ action: "register", email: mail, password: "short", terms: true }) });
 ok(r.status === 400, "mot de passe trop court refusé");
 r = await A.req("/api/account", { method: "POST", body: JSON.stringify({ action: "register", email: mail, password: "correct-horse" }) });
+ok(r.status === 400, "création de compte refusée sans acceptation des CGU");
+r = await A.req("/api/account", { method: "POST", body: JSON.stringify({ action: "register", email: mail, password: "correct-horse", terms: true }) });
 ok(r.status === 200, "création de compte");
 const C = player();
 r = await C.req("/api/account", { method: "POST", body: JSON.stringify({ action: "login", email: mail, password: "wrong-password" }) });

@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { geoDistance, geoGraticule10, geoInterpolate, geoOrthographic, geoPath } from "d3-geo";
 import { feature } from "topojson-client";
+import { useT } from "../AppProvider";
 
 let landCache: any = null;
 export async function loadLand() {
@@ -23,6 +24,7 @@ export function GlobeView({ markers = [], route, onPick, focus, size = 340, labe
   markers?: GlobeMarker[]; route?: [LatLon, LatLon]; onPick?: (p: LatLon) => void; focus?: LatLon;
   size?: number; label: string; spin?: boolean;
 }) {
+  const { t } = useT();
   const [land, setLand] = useState<any>(landCache);
   const [rot, setRot] = useState<[number, number]>(() => (focus ? [-focus.lon, -focus.lat] : [-10, -25]));
   const [zoom, setZoom] = useState(1);
@@ -91,11 +93,36 @@ export function GlobeView({ markers = [], route, onPick, focus, size = 340, labe
     const ll = proj.invert?.([x, y]);
     if (ll) onPick({ lon: Math.round(ll[0] * 100) / 100, lat: Math.round(ll[1] * 100) / 100 });
   };
+  // Clavier : flèches = tourner (Maj = finement), + / − = zoom, Entrée ou Espace = épingle au centre (réticule).
+  const [center, setCenter] = useState<string>("");
+  const key = (e: React.KeyboardEvent) => {
+    const step = (e.shiftKey ? 1 : 6) / zoom;
+    let [l, p] = rot, handled = true;
+    if (e.key === "ArrowLeft") l += step;
+    else if (e.key === "ArrowRight") l -= step;
+    else if (e.key === "ArrowUp") p = Math.max(-85, p - step);
+    else if (e.key === "ArrowDown") p = Math.min(85, p + step);
+    else if (e.key === "+" || e.key === "=") setZoom((z) => Math.min(4, z * 1.5));
+    else if (e.key === "-" || e.key === "_") setZoom((z) => Math.max(1, z / 1.5));
+    else if ((e.key === "Enter" || e.key === " ") && onPick) {
+      const lon = ((((-rot[0] + 180) % 360) + 360) % 360) - 180;
+      onPick({ lon: Math.round(lon * 100) / 100, lat: Math.round(-rot[1] * 100) / 100 });
+    } else handled = false;
+    if (!handled) return;
+    e.preventDefault();
+    if (l !== rot[0] || p !== rot[1]) {
+      setRot([l, p]);
+      const lon = ((((-l + 180) % 360) + 360) % 360) - 180, lat = -p;
+      setCenter(`${Math.abs(lat).toFixed(0)}°${lat >= 0 ? "N" : "S"} ${Math.abs(lon).toFixed(0)}°${lon >= 0 ? "E" : "W"}`);
+    }
+  };
   const visible = (p: LatLon) => geoDistance([p.lon, p.lat], [-rot[0], -rot[1]]) < Math.PI / 2 - 0.01;
 
   return (
     <div className="globe-wrap">
-      <svg ref={ref} viewBox={`0 0 ${size} ${size}`} className="globe" role="img" aria-label={label}
+      <svg ref={ref} viewBox={`0 0 ${size} ${size}`} className="globe" role={onPick ? "application" : "img"} aria-label={label}
+        tabIndex={onPick ? 0 : undefined} onKeyDown={onPick ? key : undefined}
+        aria-describedby={onPick ? "globe-help" : undefined}
         onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={() => (drag.current = null)}
         style={{ cursor: onPick ? "crosshair" : "grab", touchAction: "none" }}>
         <defs>
@@ -114,17 +141,26 @@ export function GlobeView({ markers = [], route, onPick, focus, size = 340, labe
           if (m.kind === "origin") return <circle key={i} cx={p[0]} cy={p[1]} r={4.5} fill="var(--ink)" stroke="var(--card)" strokeWidth={1.5} />;
           const color = m.kind === "truth" ? "var(--g)" : "var(--ink)";
           return (
-            <g key={i} transform={`translate(${p[0]},${p[1]})`} className="globe-pin">
-              <path d="M0 0c-1.8-4.5-7-7.4-7-12.2a7 7 0 0 1 14 0c0 4.8-5.2 7.7-7 12.2z" fill={color} stroke="var(--card)" strokeWidth={1.5} />
-              <circle cy={-12.3} r={2.6} fill="var(--card)" />
+            // la position est portée par le <g> extérieur : l'animation CSS (transform) du <g> intérieur ne l'écrase pas
+            <g key={i} transform={`translate(${p[0]},${p[1]})`}>
+              <g className="globe-pin">
+                <path d="M0 0c-1.8-4.5-7-7.4-7-12.2a7 7 0 0 1 14 0c0 4.8-5.2 7.7-7 12.2z" fill={color} stroke="var(--card)" strokeWidth={1.5} />
+                <circle cy={-12.3} r={2.6} fill="var(--card)" />
+              </g>
             </g>
           );
         })}
         <path d={path({ type: "Sphere" } as any) ?? ""} fill="url(#globe-shade)" stroke="var(--line)" strokeWidth={1} pointerEvents="none" />
+        {onPick && <circle className="globe-focus" aria-hidden cx={size / 2} cy={size / 2} r={size / 2 - 2} fill="none" stroke="var(--ink)" strokeWidth={3} pointerEvents="none" />}
+        {onPick && <g className="globe-cross" aria-hidden pointerEvents="none" transform={`translate(${size / 2},${size / 2})`}>
+          <circle r={9} fill="none" stroke="var(--ink)" strokeWidth={1.5} /><path d="M-15 0h9M6 0h9M0 -15v9M0 6v9" stroke="var(--ink)" strokeWidth={1.5} />
+        </g>}
       </svg>
+      {onPick && <p id="globe-help" className="sr-only">{t("Keyboard: arrows rotate the globe (Shift for fine steps), + and − zoom, Enter drops the pin under the crosshair.", "Clavier : les flèches font tourner le globe (Maj pour des pas fins), + et − zooment, Entrée plante l'épingle sous le réticule.")}</p>}
+      {onPick && <span className="sr-only" aria-live="polite">{center}</span>}
       <div className="globe-zoom" role="group" aria-label="Zoom">
-        <button type="button" className="icon-btn" onClick={() => setZoom((z) => Math.min(4, z * 1.5))} aria-label="Zoom in">+</button>
-        <button type="button" className="icon-btn" onClick={() => setZoom((z) => Math.max(1, z / 1.5))} aria-label="Zoom out">−</button>
+        <button type="button" className="icon-btn" onClick={() => setZoom((z) => Math.min(4, z * 1.5))} aria-label={t("Zoom in", "Zoomer")}>+</button>
+        <button type="button" className="icon-btn" onClick={() => setZoom((z) => Math.max(1, z / 1.5))} aria-label={t("Zoom out", "Dézoomer")}>−</button>
       </div>
     </div>
   );

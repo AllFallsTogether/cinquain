@@ -48,7 +48,7 @@ export function contextFor(r: BoussoleRound, L: Locale = "fr"): string {
   }
   const km = r.distance.toLocaleString("fr-FR").replace(/\u202f/g, "\u00a0");
   const card = compassName(r.bearing, "fr");
-  const base = `${r.to.name} est à ${km} km de ${r.from.name} à vol d'oiseau. Le plus court chemin part vers le ${card} (${Math.round(r.bearing)}°).`;
+  const base = `${r.to.name} est à ${km} km de ${r.from.name} à vol d'oiseau. Le plus court chemin part vers ${/^[eo]/.test(card) ? "l'" : "le "}${card} (${Math.round(r.bearing)}°).`;
   if (gap >= 20) {
     const towardPole = r.from.lat >= 0 ? "du pôle Nord" : "du pôle Sud";
     return `${base} Sur une carte classique, la ligne droite viserait ${Math.round(r.rhumb)}° (${compassName(r.rhumb, "fr")}) : un écart de ${Math.round(gap)}°. Sur une sphère, le chemin le plus court s'incurve et passe bien plus près ${towardPole} que ce que suggère la carte.`;

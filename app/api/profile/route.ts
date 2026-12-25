@@ -29,6 +29,8 @@ export async function POST(req: Request) {
     const b = await body(req);
     const pid = await ensurePlayerId();
     const premium = await isPremium(pid);
+    const [me] = await q<{ banned: boolean }>("select banned from players where id=$1", [pid]);
+    if (me?.banned && ("nickname" in b || "bio" in b || "avatar" in b)) return fail("banned", t("Your public profile has been suspended after a report. Write to us to contest this decision.", "Votre profil public a été suspendu à la suite d'un signalement. Écrivez-nous pour contester cette décision."), 403);
     const sets: string[] = [], vals: unknown[] = [pid];
     const set = (col: string, v: unknown, cast = "") => { vals.push(v); sets.push(`${col} = $${vals.length}${cast}`); };
 

@@ -1,4 +1,7 @@
 import Link from "next/link";
+import type { Metadata } from "next";
+import { alts } from "@/lib/i18n/seo";
+import { CONTACT_EMAIL, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 import { GameTiles } from "@/components/DayOverview";
 import { HomeSide } from "@/components/HomeSide";
 import { AdSlot } from "@/components/AdSlot";
@@ -11,6 +14,7 @@ import { GameIcon } from "@/components/Icons";
 import { gameName } from "@/lib/games/meta";
 
 export const dynamic = "force-dynamic";
+export async function generateMetadata(): Promise<Metadata> { return { alternates: await alts("/") }; }
 
 export default async function Home() {
   const { t, L } = await getT();
@@ -18,8 +22,13 @@ export default async function Home() {
   if (!s) return <div className="wrap hero"><h1>{t("One moment…", "Un instant…")}</h1><p className="lede">{t("The service is briefly unavailable. Try again in a few seconds.", "Le service est momentanément indisponible. Réessayez dans quelques secondes.")}</p></div>;
   const stats = await dayStats(s.date).catch(() => null);
   const yesterday = addDays(s.date, -1);
+  const ld = [
+    { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: SITE_URL, inLanguage: ["en", "fr"], description: SITE_TAGLINE[L] },
+    { "@context": "https://schema.org", "@type": "Organization", name: SITE_NAME, url: SITE_URL, logo: `${SITE_URL}/press/cinquain-mark.png`, email: CONTACT_EMAIL },
+  ];
   return (
     <div className="wrap">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
       <section className="hero">
         <div className="edition-line">
           <span className="chip ink">#{s.number}</span>

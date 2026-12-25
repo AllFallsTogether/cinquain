@@ -1,4 +1,5 @@
 import { today as todayFor } from "@/lib/server/clock";
+import { alts } from "@/lib/i18n/seo";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { GameScreen } from "@/components/GameScreen";
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ game: str
   const { game } = await params;
   if (!isGameId(game)) return {};
   const m = gameMeta(game, await getLocale());
-  return { title: `${m.name} — ${m.skill}`, description: m.tagline, alternates: { canonical: `/jeu/${game}` } };
+  return { title: `${m.name} — ${m.skill}`, description: m.tagline, alternates: await alts(`/jeu/${game}`) };
 }
 
 export default async function Page({ params }: { params: Promise<{ game: string }> }) {

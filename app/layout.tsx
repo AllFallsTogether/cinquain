@@ -26,7 +26,6 @@ export async function generateMetadata(): Promise<Metadata> {
     description, applicationName: SITE_NAME,
     openGraph: { type: "website", siteName: SITE_NAME, locale: fr ? "fr_FR" : "en_GB", title, description: SITE_TAGLINE[L], images: [{ url: "/api/og/site", width: 1200, height: 630 }] },
     twitter: { card: "summary_large_image" },
-    alternates: { canonical: "/" },
     manifest: "/manifest.webmanifest",
     // Validation du site par AdSense (méthode « balise meta »), seulement si un compte est configuré.
     ...(ADSENSE_CLIENT ? { other: { "google-adsense-account": ADSENSE_CLIENT } } : {}),
@@ -48,7 +47,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const [s, me, tz] = await Promise.all([todayState(L), meSummary(pid, L), playerTz()]);
   return (
     <html lang={L} data-pref-theme={prefs.theme} data-theme={prefs.theme === "system" ? undefined : prefs.theme}
-      data-motion={prefs.motion === "reduced" ? "reduced" : "full"} data-contrast={prefs.contrast ? "high" : "normal"} suppressHydrationWarning>
+      data-motion={prefs.motion === "reduced" ? "reduced" : "full"} data-contrast={prefs.contrast ? "high" : "normal"} data-text={prefs.text} data-readable={prefs.readable ? "on" : "off"} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} /></head>
       <body>
         <AppProvider L={L} prefs={prefs} me={me} today={s ? progressSummary(s) : null} serverTz={tz}>

@@ -1,6 +1,23 @@
 /** Journal des nouveautés, affiché sur /nouveautes (le plus récent d'abord). */
 export const CHANGELOG: { date: string; en: { title: string; items: string[] }; fr: { title: string; items: string[] } }[] = [
   {
+    date: "2026-12-25",
+    en: { title: "Open to everyone", items: [
+      "Accessibility: every game can now be played with the keyboard alone (including the globe), larger text sizes and an easy-reading mode in Settings, visible focus everywhere, and a public accessibility statement.",
+      "A page for each game (/jeux) with rules, scoring and tips, and a press kit.",
+      "Report a profile that breaks the rules; moderation tools for the team.",
+      "Complete legal pages: terms of use, terms of sale, privacy policy, legal notice, security policy.",
+      "Fixes: Globe pins now appear exactly where you drop them; wording fixes in Compass and Globe.",
+    ] },
+    fr: { title: "Ouvert à tous", items: [
+      "Accessibilité : tous les jeux se jouent désormais au clavier seul (globe compris), tailles de texte plus grandes et mode « lecture facilitée » dans les réglages, focus visible partout, et une déclaration d'accessibilité publique.",
+      "Une page par jeu (/jeux) avec règles, calcul du score et conseils, et un espace presse.",
+      "Signaler un profil qui enfreint les règles ; outils de modération pour l'équipe.",
+      "Pages juridiques complètes : CGU, CGV, politique de confidentialité, mentions légales, politique de sécurité.",
+      "Corrections : les épingles du Globe apparaissent exactement là où vous les plantez ; corrections de formulation dans Boussole et Globe.",
+    ] },
+  },
+  {
     date: "2026-12-14",
     en: { title: "Your midnight, wherever you are", items: [
       "Each new edition now arrives at midnight in your own time zone — players further east simply get it first.",

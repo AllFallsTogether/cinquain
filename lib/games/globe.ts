@@ -46,9 +46,10 @@ export const globe: GameModule<GlobeFull, GlobePublic, GlobeAnswer, GlobeReveal>
     const n = cityName(c, L);
     const lat = `${Math.abs(c.lat).toFixed(1)}° ${c.lat >= 0 ? "N" : "S"}`;
     const lon = `${Math.abs(c.lon).toFixed(1)}° ${c.lon >= 0 ? "E" : (L === "fr" ? "O" : "W")}`;
+    const where = n.country && n.country !== n.name ? `${n.name} (${n.country})` : n.name;
     const context = L === "fr"
-      ? `${n.name} (${n.country}) se trouve à ${lat}, ${lon}. Un degré de latitude vaut environ 111 km.`
-      : `${n.name} (${n.country}) lies at ${lat}, ${lon}. One degree of latitude is about 111 km.`;
+      ? `${where} se trouve à ${lat}, ${lon}. Un degré de latitude vaut environ 111 km.`
+      : `${where} lies at ${lat}, ${lon}. One degree of latitude is about 111 km.`;
     return { lat: c.lat, lon: c.lon, context };
   },
   verify(f) {

@@ -85,3 +85,9 @@ Ajouter un jeu : un module `lib/games/<jeu>.ts` qui implémente `GameModule`, so
 9. [Mise en ligne (interne puis publique) et promotion TikTok](docs/09-mise-en-ligne-et-promotion-tiktok.md)
 10. [Long terme : publicité, mises à jour, exploitation](docs/10-long-terme-pubs-maj.md)
 11. [**Lancement public : Stripe, Google AdSense, mise en ligne (pas à pas)**](docs/11-lancement-public-stripe-adsense.md)
+12. [**Juridique, sécurité, accessibilité : ce qui est fait, ce qu'il vous reste à faire**](docs/12-juridique-securite-accessibilite.md) · [registre RGPD](docs/registre-rgpd.md)
+13. [Identité de marque](docs/13-identite-de-marque.md) — kit presse dans `public/press/` (`npm run brand`)
+14. [**Campagne de lancement gratuite sur 8 semaines**](docs/14-campagne-promotion-gratuite.md) — 7 vidéos prêtes dans `marketing/videos/`
+15. [**Banque de 68 prompts pour les futures mises à jour**](docs/15-prompts-futures-maj.md)
+
+**Dossier officiel de lancement (PDF, 10 pages)** : [docs/dossier/cinquain-dossier-officiel.pdf](docs/dossier/cinquain-dossier-officiel.pdf) (`npm run dossier`).

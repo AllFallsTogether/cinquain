@@ -26,6 +26,8 @@ export function applyTheme(p: Prefs) {
   el.dataset.theme = dark ? "dark" : "light";
   el.dataset.motion = p.motion === "reduced" ? "reduced" : "full";
   el.dataset.contrast = p.contrast ? "high" : "normal";
+  el.dataset.text = p.text;
+  el.dataset.readable = p.readable ? "on" : "off";
 }
 
 export function AppProvider({ L, prefs: initialPrefs, me, today: initialToday, serverTz, children }: { L: Locale; prefs: Prefs; me: Me | null; today: TodayProgress | null; serverTz?: string; children: ReactNode }) {

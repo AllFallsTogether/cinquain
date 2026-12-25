@@ -1,30 +1,85 @@
 import type { Metadata } from "next";
+import { alts } from "@/lib/i18n/seo";
 import Link from "next/link";
-import { CONTACT_EMAIL, PREMIUM_PRICE } from "@/lib/site";
+import { CONTACT_EMAIL, FREE_ARCHIVE_DAYS, LEGAL, PREMIUM_PRICE } from "@/lib/site";
 import { getT } from "@/lib/i18n/server";
+import { formatDateLong } from "@/lib/time";
+import { Fill, LegalPage } from "@/components/Legal";
+
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getT();
-  return { title: t("Terms of sale", "Conditions générales de vente"), alternates: { canonical: "/cgv" } };
+  return { title: t("Terms of sale", "Conditions générales de vente"), alternates: await alts("/cgv") };
 }
+
 export default async function Page() {
-  const { t } = await getT();
+  const { L } = await getT();
+  const fr = L === "fr";
+  const mail = <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>;
+  const seller = <><Fill fr={fr} v={LEGAL.publisher} label={fr ? "Nom ou raison sociale" : "Name or company"} />, <Fill fr={fr} v={LEGAL.address} label={fr ? "Adresse" : "Address"} />, {LEGAL.rcs || <>SIRET <Fill fr={fr} v={LEGAL.siret} label="SIRET" /></>}</>;
+  const vat = LEGAL.vat ? (fr ? `TVA incluse (n° ${LEGAL.vat})` : `VAT included (no. ${LEGAL.vat})`) : (fr ? "TVA non applicable, art. 293 B du CGI" : "VAT not applicable, art. 293 B of the French tax code");
+  const mediator = LEGAL.mediator ? <>{LEGAL.mediator}{LEGAL.mediatorUrl && <> — <a href={LEGAL.mediatorUrl} rel="noopener">{LEGAL.mediatorUrl.replace(/^https?:\/\//, "")}</a></>}</> : <Fill fr={fr} v="" label={fr ? "Médiateur de la consommation" : "Consumer mediator"} />;
   return (
-    <div className="col">
-      <section className="hero" style={{ paddingBottom: 12 }}><h1>{t("Terms of sale", "Conditions générales de vente")}</h1><p className="lede">{t("Cinquain Premium subscription. Template to be reviewed by the publisher before launch.", "Abonnement Cinquain Premium. Modèle à faire valider par l'éditeur avant la mise en ligne.")}</p></section>
-      <div className="prose">
-        <h2>1. {t("Service", "Objet")}</h2>
-        <p>{t("Cinquain is free. Premium is an optional monthly subscription that removes ads and adds detailed statistics, full history, three bonus games a day, comparative statistics and profile customisation. It gives no advantage on the main leaderboard.", "Cinquain est gratuit. Premium est un abonnement mensuel facultatif qui retire les publicités et ajoute statistiques détaillées, historique complet, trois jeux bonus par jour, statistiques comparatives et personnalisation du profil. Il ne donne aucun avantage au classement principal.")}</p>
-        <h2>2. {t("Price", "Prix")}</h2>
-        <p>{t(`${PREMIUM_PRICE.en}, all taxes included, billed monthly in advance via Stripe. Any price change is announced at least 30 days ahead and applies only from the next period.`, `${PREMIUM_PRICE.fr} TTC, facturé mensuellement et d'avance via Stripe. Toute évolution de prix est annoncée au moins 30 jours à l'avance et ne s'applique qu'à la période suivante.`)}</p>
-        <h2>3. {t("Duration and cancellation", "Durée et résiliation")}</h2>
-        <p>{t("The subscription renews every month until cancelled. You can cancel in one click from the", "L'abonnement se renouvelle chaque mois jusqu'à résiliation. Vous pouvez résilier en un clic depuis la page")} <Link href="/premium">Premium</Link> {t("page; Premium stays active until the end of the period already paid. No fee, no justification.", " ; Premium reste actif jusqu'à la fin de la période payée. Sans frais ni justification.")}</p>
-        <h2>4. {t("Right of withdrawal", "Droit de rétractation")}</h2>
-        <p>{t("Under EU consumer law you have 14 days to withdraw. Because Premium starts immediately, you're asked to agree to immediate performance; if you withdraw within 14 days, write to us and we refund the unused part of the period.", "Conformément au Code de la consommation, vous disposez de 14 jours pour vous rétracter. Premium commençant immédiatement, vous acceptez son exécution immédiate ; en cas de rétractation dans les 14 jours, écrivez-nous et nous remboursons la part non consommée de la période.")}</p>
-        <h2>5. {t("Account", "Compte")}</h2>
-        <p>{t("A free account (email and password) is required so the subscription follows you on every device.", "Un compte gratuit (e-mail et mot de passe) est nécessaire pour que l'abonnement vous suive sur tous vos appareils.")}</p>
-        <h2>6. {t("Contact and disputes", "Contact et litiges")}</h2>
-        <p><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. {t("In case of dispute you may use a consumer mediator free of charge. French law applies.", "En cas de litige, vous pouvez recourir gratuitement à un médiateur de la consommation. Droit français applicable.")}</p>
-      </div>
-    </div>
+    <LegalPage fr={fr} updated={formatDateLong(LEGAL.termsVersion, L)} title={fr ? "Conditions générales de vente" : "Terms of sale"}
+      lede={fr ? "Abonnement Cinquain Premium. Sans engagement, résiliable en deux clics." : "Cinquain Premium subscription. No commitment, cancel in two clicks."}>
+      {fr ? (<>
+        <h2>1. Vendeur</h2>
+        <p>{seller}. Contact : {mail}{LEGAL.phone && <>, {LEGAL.phone}</>}. Les présentes s'appliquent à toute souscription de Cinquain Premium par un consommateur.</p>
+        <h2>2. Offre</h2>
+        <p>Cinquain est gratuit. Premium est un abonnement mensuel facultatif à un contenu numérique qui comprend : la suppression des publicités, l'archive complète des éditions passées (les {FREE_ARCHIVE_DAYS} derniers jours restent gratuits), trois jeux bonus par jour, les statistiques détaillées et comparatives, l'historique complet et des options de personnalisation du profil. Premium ne donne aucun avantage au classement principal. Les caractéristiques essentielles sont décrites sur la page <Link href="/premium">Premium</Link> avant toute commande.</p>
+        <h2>3. Prix</h2>
+        <p>{PREMIUM_PRICE.fr} TTC ({vat}), payable mensuellement et d'avance. Le prix applicable est celui affiché au moment de la commande. Toute évolution est annoncée par e-mail au moins 30 jours à l'avance et ne s'applique qu'à la période suivante ; vous pouvez résilier avant son entrée en vigueur.</p>
+        <h2>4. Commande et paiement</h2>
+        <p>La commande nécessite un compte gratuit. Vous cochez la case d'acceptation des présentes et de démarrage immédiat, puis payez sur la page sécurisée de notre prestataire Stripe Payments Europe Ltd (carte bancaire et moyens proposés par Stripe). Cinquain n'a jamais accès à vos données bancaires. Le contrat est conclu à la confirmation du paiement ; un reçu vous est adressé par e-mail par Stripe. En cas d'échec de paiement d'une échéance, l'accès reste ouvert quelques jours le temps d'une nouvelle tentative, puis Premium est suspendu sans frais.</p>
+        <h2>5. Durée, renouvellement et résiliation</h2>
+        <p>L'abonnement est conclu pour un mois et se renouvelle tacitement chaque mois. Vous pouvez le résilier à tout moment, sans frais ni justification, depuis la page <Link href="/premium">Premium</Link> → « Résilier ou gérer mon abonnement », ou en nous écrivant. La résiliation prend effet à la fin de la période en cours, déjà payée ; aucune nouvelle échéance n'est prélevée. Supprimer votre profil résilie immédiatement l'abonnement.</p>
+        <h2>6. Droit de rétractation</h2>
+        <p>Vous disposez de 14 jours à compter de la souscription pour vous rétracter, sans motif (art. L221-18 du Code de la consommation). Premium étant un contenu numérique fourni immédiatement, vous demandez expressément, en cochant la case prévue, que l'exécution commence avant la fin de ce délai. Conformément à votre demande, si vous vous rétractez dans les 14 jours, nous vous remboursons le montant payé au prorata de la période non utilisée, dans les 14 jours suivant votre demande, par le moyen de paiement initial.</p>
+        <p>Pour vous rétracter, envoyez une déclaration dénuée d'ambiguïté à {mail}, par exemple à l'aide du modèle ci-dessous.</p>
+        <div className="panel" style={{ padding: "14px 18px", marginTop: 10 }}>
+          <p className="small"><b>Formulaire de rétractation</b> (à compléter et renvoyer uniquement si vous souhaitez vous rétracter)</p>
+          <p className="small">À l'attention de {LEGAL.publisher || "[éditeur]"}, {LEGAL.address || "[adresse]"}, {CONTACT_EMAIL} :<br />
+          Je vous notifie par la présente ma rétractation du contrat portant sur l'abonnement Cinquain Premium.<br />
+          Souscrit le : …………… · Nom : …………… · Adresse e-mail du compte : ……………<br />
+          Date : …………… · Signature (uniquement en cas d'envoi sur papier)</p>
+        </div>
+        <h2>7. Garantie légale de conformité</h2>
+        <p>Vous bénéficiez de la garantie légale de conformité des contenus et services numériques (art. L224-25-1 et suivants du Code de la consommation) pendant toute la durée de l'abonnement. En cas de défaut, écrivez-nous : nous mettons le contenu en conformité ou, à défaut, réduisons le prix ou mettons fin au contrat avec remboursement. Nous n'imposons aucune exigence technique autre qu'un navigateur récent.</p>
+        <h2>8. Données personnelles</h2>
+        <p>Les données nécessaires à l'abonnement sont traitées selon la <Link href="/confidentialite">politique de confidentialité</Link>.</p>
+        <h2>9. Réclamations et médiation</h2>
+        <p>Pour toute réclamation, écrivez d'abord à {mail} ; nous répondons sous 7 jours ouvrés. Si le différend persiste, vous pouvez saisir gratuitement le médiateur de la consommation dont nous relevons (art. L612-1 du Code de la consommation), dans un délai d'un an à compter de votre réclamation écrite : {mediator}.</p>
+        <h2>10. Droit applicable</h2>
+        <p>Les présentes sont soumises au droit français, sans vous priver de la protection des règles impératives de votre pays de résidence. À défaut d'accord amiable, le litige peut être porté devant la juridiction compétente, y compris celle de votre domicile.</p>
+      </>) : (<>
+        <h2>1. Seller</h2>
+        <p>{seller}. Contact: {mail}{LEGAL.phone && <>, {LEGAL.phone}</>}. These terms apply to every Cinquain Premium subscription taken out by a consumer.</p>
+        <h2>2. Offer</h2>
+        <p>Cinquain is free. Premium is an optional monthly subscription to digital content that includes: no ads, the full archive of past editions (the last {FREE_ARCHIVE_DAYS} days stay free), three bonus games a day, detailed and comparative statistics, full history and profile customisation. Premium gives no advantage on the main leaderboard. Its main features are described on the <Link href="/premium">Premium</Link> page before you order.</p>
+        <h2>3. Price</h2>
+        <p>{PREMIUM_PRICE.en} all taxes included ({vat}), billed monthly in advance. The price is the one shown when you order. Any change is emailed at least 30 days ahead and applies only from the following period; you may cancel before it takes effect.</p>
+        <h2>4. Order and payment</h2>
+        <p>Ordering requires a free account. You tick the box accepting these terms and the immediate start, then pay on the secure page of our provider Stripe Payments Europe Ltd. Cinquain never sees your card details. The contract is formed when payment is confirmed; Stripe emails you a receipt. If a renewal payment fails, access stays open for a few days while it is retried, then Premium is paused at no cost.</p>
+        <h2>5. Term, renewal and cancellation</h2>
+        <p>The subscription lasts one month and renews automatically each month. Cancel at any time, free and without giving a reason, from the <Link href="/premium">Premium</Link> page → “Cancel or manage my subscription”, or by writing to us. Cancellation takes effect at the end of the current, already paid period; no further payment is taken. Deleting your profile cancels the subscription immediately.</p>
+        <h2>6. Right of withdrawal</h2>
+        <p>You have 14 days from subscribing to withdraw without giving a reason. Because Premium is digital content provided immediately, you expressly ask, by ticking the box, for it to start before that period ends. As you asked, if you withdraw within 14 days we refund the amount paid pro rata to the unused period, within 14 days of your request, using the original payment method.</p>
+        <p>To withdraw, send a clear statement to {mail}, for example using this model.</p>
+        <div className="panel" style={{ padding: "14px 18px", marginTop: 10 }}>
+          <p className="small"><b>Model withdrawal form</b> (complete and return only if you wish to withdraw)</p>
+          <p className="small">To {LEGAL.publisher || "[publisher]"}, {LEGAL.address || "[address]"}, {CONTACT_EMAIL}:<br />
+          I hereby give notice that I withdraw from my contract for the Cinquain Premium subscription.<br />
+          Subscribed on: …………… · Name: …………… · Account email: ……………<br />
+          Date: …………… · Signature (only if sent on paper)</p>
+        </div>
+        <h2>7. Legal guarantee of conformity</h2>
+        <p>You benefit from the legal guarantee of conformity for digital content and services for the whole subscription. If something is wrong, write to us: we will fix it or, failing that, reduce the price or end the contract with a refund. The only technical requirement is a recent browser.</p>
+        <h2>8. Personal data</h2>
+        <p>Data needed for the subscription is handled as described in the <Link href="/confidentialite">privacy policy</Link>.</p>
+        <h2>9. Complaints and mediation</h2>
+        <p>Write first to {mail}; we answer within 7 working days. If the dispute continues, you can refer it free of charge, within one year of your written complaint, to our consumer mediator: {mediator}.</p>
+        <h2>10. Governing law</h2>
+        <p>These terms are governed by French law, without depriving you of the mandatory protections of your country of residence. Failing an amicable settlement, the dispute may be brought before the competent court, including that of your home.</p>
+      </>)}
+    </LegalPage>
   );
 }

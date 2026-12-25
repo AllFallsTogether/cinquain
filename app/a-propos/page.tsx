@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alts } from "@/lib/i18n/seo";
 import type { Metadata } from "next";
 import { gameMeta } from "@/lib/games/meta";
 import { GAME_ORDER } from "@/lib/games/types";
@@ -8,7 +9,7 @@ import { CONTACT_EMAIL } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getT();
-  return { title: t("About", "À propos"), description: t("The Cinquain project: five original daily games, how they work and how they're scored.", "Le projet Cinquain : cinq jeux quotidiens originaux, leur fonctionnement, leur notation."), alternates: { canonical: "/a-propos" } };
+  return { title: t("About", "À propos"), description: t("The Cinquain project: five original daily games, how they work and how they're scored.", "Le projet Cinquain : cinq jeux quotidiens originaux, leur fonctionnement, leur notation."), alternates: await alts("/a-propos") };
 }
 
 export default async function Page() {
@@ -27,7 +28,7 @@ export default async function Page() {
       </div>
       <div className="tiles" style={{ marginTop: 10 }}>
         {GAME_ORDER.map((g, i) => { const m = gameMeta(g, L); return (
-          <Link key={g} href={`/jeu/${g}`} className="tile" data-game={g} style={{ ["--i" as any]: i }}>
+          <Link key={g} href={`/jeux/${g}`} className="tile" data-game={g} style={{ ["--i" as any]: i }}>
             <div className="t-top"><span className="t-skill">{m.skill}</span></div>
             <div><div className="t-name">{m.name}</div><p className="t-tag" style={{ marginTop: 6 }}>{m.rules.join(" ")}</p></div>
             <GameArt id={g} />

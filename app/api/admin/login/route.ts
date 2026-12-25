@@ -3,7 +3,7 @@ import { body, fail, handle, json } from "@/lib/server/http";
 import { ADMIN_COOKIE, adminConfig, adminToken, checkPassword } from "@/lib/server/admin";
 import { cookieOptions } from "@/lib/server/cookies";
 import { clientIp } from "@/lib/server/player";
-import { rateLimit } from "@/lib/server/ratelimit";
+import { rateLimitShared } from "@/lib/server/ratelimit";
 
 /** Indique comment le mot de passe est configuré (jamais sa valeur). */
 export async function GET() {
@@ -15,7 +15,7 @@ export async function POST(req: Request) {
   return handle(async () => {
     const { source } = adminConfig();
     if (source === "missing") return fail("not-configured", "ADMIN_PASSWORD n'est pas défini. Ajoutez-le dans .env.local (ou dans les variables de l'hébergeur), puis redémarrez le serveur.", 503);
-    if (!rateLimit(`admin-login:${await clientIp()}`, 10, 10 * 60_000)) return fail("rate", "Trop de tentatives : réessayez dans 10 minutes.", 429);
+    if (!(await rateLimitShared(`admin-login:${await clientIp()}`, 10, 10 * 60_000))) return fail("rate", "Trop de tentatives : réessayez dans 10 minutes.", 429);
     const { password } = await body(req);
     if (typeof password !== "string" || !checkPassword(password)) {
       const hint = source === "dev-default"

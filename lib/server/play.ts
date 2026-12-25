@@ -169,7 +169,9 @@ export async function submit(playerId: string, date: string, mode: Mode, game: G
     const [run] = await q<{ finished_at: Date | null; started_at: Date }>("select finished_at, started_at from runs where player_id=$1 and date=$2::date and mode=$3", [playerId, date, mode]);
     if (!run?.finished_at) {
       const duration = Date.now() - new Date(run.started_at).getTime();
-      const suspicious = mode === "daily" && state.total >= 450 && duration < 90_000;
+      const [pl] = await q<{ banned: boolean }>("select banned from players where id=$1", [playerId]);
+      // résultat trop rapide pour être humain, ou joueur suspendu par la modération : hors classement
+      const suspicious = (mode === "daily" && state.total >= 450 && duration < 90_000) || !!pl?.banned;
       await q("update runs set finished_at = now(), total = $4, share_id = $5, hidden = $6 where player_id=$1 and date=$2::date and mode=$3 and finished_at is null",
         [playerId, date, mode, state.total, mode === "daily" ? randomBytes(6).toString("base64url") : null, suspicious]);
       if (mode === "daily") rewards = await awardStreakFreeze(playerId);

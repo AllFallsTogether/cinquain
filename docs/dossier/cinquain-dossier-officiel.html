@@ -1,0 +1,214 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Cinquain — Dossier officiel de lancement</title><style>
+@font-face { font-family: "Fraunces Variable"; font-weight: 100 900; font-style: normal; src: url(file:///home/user/cinquain-repo/node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2) format("woff2"); }
+@font-face { font-family: "Fraunces Variable"; font-weight: 100 900; font-style: italic; src: url(file:///home/user/cinquain-repo/node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-italic.woff2) format("woff2"); }
+@font-face { font-family: "Instrument Sans Variable"; font-weight: 400 700; src: url(file:///home/user/cinquain-repo/node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2) format("woff2"); }
+:root { --display: "Fraunces Variable", Georgia, serif; --sans: "Instrument Sans Variable", system-ui, sans-serif; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.display { font-family: var(--display); font-variation-settings: "SOFT" 30, "WONK" 0; letter-spacing: -0.02em; }
+.accent { font-style: italic; font-variation-settings: "SOFT" 100, "WONK" 1; }
+
+  @page { size: A4; margin: 0; }
+  body { font-family: var(--sans); color: #17181c; counter-reset: pg; }
+  .page { width: 210mm; height: 297mm; padding: 20mm 18mm 18mm; position: relative; background: #f5f4f0; page-break-after: always; overflow: hidden; counter-increment: pg; }
+  footer { position: absolute; left: 18mm; right: 18mm; bottom: 9mm; display: flex; justify-content: space-between; font-size: 8.5pt; color: #6b6d76; align-items: center; }
+  footer span { display: flex; gap: 6px; align-items: center; }
+  footer .pn::after { content: counter(pg); }
+  h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; }
+  h2 { font-size: 27pt; line-height: 1.05; margin: 4px 0 14px; }
+  h3 { font-size: 13pt; margin: 14px 0 6px; }
+  h2 em, h1 em { font-style: italic; font-variation-settings: "SOFT" 100, "WONK" 1; color: #4b62d6; }
+  .kicker { font: 700 8.5pt var(--sans); letter-spacing: .16em; text-transform: uppercase; color: #2b8361; }
+  p, li, td { font-size: 10pt; line-height: 1.5; color: #3b3d45; }
+  p { margin: 0 0 8px; } ul { margin: 4px 0 8px 16px; } li { margin: 2px 0; }
+  b { color: #17181c; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; }
+  td, th { text-align: left; padding: 5px 7px; border-bottom: 1px solid #e4e2dc; vertical-align: top; font-size: 9.5pt; }
+  th { font: 700 8pt var(--sans); text-transform: uppercase; letter-spacing: .08em; color: #6b6d76; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .card { background: #fff; border: 1px solid #e4e2dc; border-radius: 12px; padding: 12px 14px; }
+  .card h3 { margin-top: 0; }
+  .num { font-family: var(--display); font-size: 26pt; font-weight: 600; line-height: 1; color: #17181c; }
+  .sw { display: flex; gap: 8px; align-items: center; margin: 4px 0; font-size: 9.5pt; }
+  .sw i { width: 34px; height: 22px; border-radius: 6px; display: inline-block; border: 1px solid rgba(0,0,0,.08); }
+  .phone { border: 5px solid #17181c; border-radius: 22px; overflow: hidden; background: #fff; }
+  .phone img { display: block; width: 100%; }
+  .cover { background: #17181c; color: #fff; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover h1 { font-size: 52pt; line-height: .98; color: #fff; margin-top: 30mm; }
+  .cover h1 em { color: #e5b23d; }
+  .cover p { color: #c9cad0; font-size: 12pt; }
+  .cover footer { display: none; }
+  .bars { display: flex; gap: 6px; } .bars i { height: 10px; border-radius: 5px; display: block; }
+  .chk li { list-style: none; margin-left: -16px; } .chk li::before { content: "☐  "; color: #17181c; }
+  .ok li { list-style: none; margin-left: -16px; } .ok li::before { content: "✓  "; color: #2b8361; font-weight: 700; }
+  .warn { border-left: 3px solid #cc4624; padding: 6px 10px; background: #fff; border-radius: 0 8px 8px 0; }
+  .vid { border-radius: 10px; overflow: hidden; border: 1px solid #e4e2dc; } .vid img { width: 100%; display: block; }
+  .cap { font-size: 8pt; color: #6b6d76; margin-top: 4px; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+  </style></head><body>
+
+  <section class="page cover"><div><svg width="70" height="70" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg"><rect x="0.8" y="0.8" width="28.4" height="28.4" rx="7" fill="#1d1f25" stroke="#eeeef0" stroke-width="1.4"/><rect x="6" y="2.8000000000000007" width="4.5" height="3.6" rx="1.8" fill="#49b98b"/><rect x="6" y="8" width="9" height="3.6" rx="1.8" fill="#7d90f0"/><rect x="6" y="13.200000000000001" width="13.5" height="3.6" rx="1.8" fill="#e5b23d"/><rect x="6" y="18.400000000000002" width="18" height="3.6" rx="1.8" fill="#f0805f"/><rect x="6" y="23.6" width="4.5" height="3.6" rx="1.8" fill="#e0709f"/></svg></div>
+    <div><div class="kicker" style="color:#49b98b">Dossier officiel de lancement</div>
+    <h1>Cinq jeux.<br>Un jour.<br><em>Les mêmes pour tous.</em></h1>
+    <p style="max-width:120mm;margin-top:10mm">Marque, produit, conformité, campagne de lancement gratuite et feuille de route de Cinquain, le rendez-vous quotidien de l'esprit curieux.</p></div>
+    <div><div class="bars"><i style="background:#49b98b;width:18mm"></i><i style="background:#7d90f0;width:36mm"></i><i style="background:#e5b23d;width:54mm"></i><i style="background:#f0805f;width:72mm"></i><i style="background:#e0709f;width:18mm"></i></div>
+    <p style="margin-top:8mm">cinquain.app · décembre 2026</p></div><footer><span><svg width="14" height="14" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg"><rect x="0.8" y="0.8" width="28.4" height="28.4" rx="7" fill="#ffffff" stroke="#17181c" stroke-width="1.4"/><rect x="6" y="2.8000000000000007" width="4.5" height="3.6" rx="1.8" fill="#2b8361"/><rect x="6" y="8" width="9" height="3.6" rx="1.8" fill="#4b62d6"/><rect x="6" y="13.200000000000001" width="13.5" height="3.6" rx="1.8" fill="#cf9616"/><rect x="6" y="18.400000000000002" width="18" height="3.6" rx="1.8" fill="#cc4624"/><rect x="6" y="23.6" width="4.5" height="3.6" rx="1.8" fill="#c2477f"/></svg> Cinquain — Dossier officiel</span><span class="pn"></span></footer></section>
+
+  <section class="page "><div class="kicker">Synthèse</div><h2>Cinquain en <em>une page</em></h2>
+    <p><b>Cinquain</b> publie chaque nuit, à minuit dans le fuseau horaire de chaque joueur, une édition de <b>cinq jeux courts</b> : un par famille (Lieux, Perception, Temps, Grandeurs, Mémoire), choisis parmi <b>onze jeux originaux</b>. Tout le monde joue la même édition, et chaque réponse est suivie d'une explication courte et sourcée.</p>
+    <div class="grid3" style="margin:12px 0">
+      <div class="card"><div class="num">11</div><p>jeux originaux, en 5 familles</p></div>
+      <div class="card"><div class="num">2</div><p>langues (anglais par défaut, français)</p></div>
+      <div class="card"><div class="num">0 €</div><p>pour jouer, sans compte ni installation</p></div>
+      <div class="card"><div class="num">7</div><p>vidéos verticales prêtes à publier</p></div>
+      <div class="card"><div class="num">68</div><p>prompts prêts pour les mises à jour</p></div>
+      <div class="card"><div class="num">47</div><p>pages auditées (axe) en 4 configurations</p></div>
+    </div>
+    <h3>Ce que contient ce dossier</h3>
+    <table><tr><td>1. La marque</td><td>plateforme, ton, logo, couleurs, typographie</td></tr>
+    <tr><td>2. Le produit</td><td>les onze jeux, l'édition quotidienne, Free et Premium</td></tr>
+    <tr><td>3. La confiance</td><td>juridique, données personnelles, DSA, sécurité, accessibilité</td></tr>
+    <tr><td>4. La campagne</td><td>8 semaines de lancement sans budget média, vidéos fournies</td></tr>
+    <tr><td>5. La suite</td><td>feuille de route, check-list avant la mise en ligne, limites connues</td></tr></table>
+    <div class="warn"><p style="margin:0"><b>Principe directeur.</b> Ce dossier ne décrit que ce qui est implémenté et testé. Ce qui reste à faire (identité de l'éditeur, médiateur, relecture juridique, tests avec lecteurs d'écran, vrais paiements) est indiqué comme tel en dernière page.</p></div><footer><span><svg width="14" height="14" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg"><rect x="0.8" y="0.8" width="28.4" height="28.4" rx="7" fill="#ffffff" stroke="#17181c" stroke-width="1.4"/><rect x="6" y="2.8000000000000007" width="4.5" height="3.6" rx="1.8" fill="#2b8361"/><rect x="6" y="8" width="9" height="3.6" rx="1.8" fill="#4b62d6"/><rect x="6" y="13.200000000000001" width="13.5" height="3.6" rx="1.8" fill="#cf9616"/><rect x="6" y="18.400000000000002" width="18" height="3.6" rx="1.8" fill="#cc4624"/><rect x="6" y="23.6" width="4.5" height="3.6" rx="1.8" fill="#c2477f"/></svg> Cinquain — Dossier officiel</span><span class="pn"></span></footer></section>
+
+  <section class="page "><div class="kicker">1 · La marque</div><h2>Le rendez-vous quotidien de <em>l’esprit curieux</em></h2>
+    <p>Un <i>cinquain</i> est un poème de cinq vers (2, 4, 6, 8 et 2 syllabes). Le jeu reprend cette forme : cinq défis qui composent « le poème du jour ». Le nom est court, se prononce en français comme en anglais, et porte une histoire qui se raconte en dix secondes.</p>
+    <table>
+    <tr><th style="width:30%">Mission</th><td>Offrir chaque jour dix minutes de jeu intelligent, partagées par tout le monde, partout.</td></tr>
+    <tr><th>Promesse</th><td>Court · Varié · Équitable · Sain.</td></tr>
+    <tr><th>Preuves</th><td>11 jeux originaux ; mêmes défis pour tous ; aucune réponse envoyée au navigateur avant que le joueur ait répondu ; aucun avantage payant au classement ; pas de fil sans fin ; jouable au clavier.</td></tr>
+    <tr><th>Signature</th><td><b>Cinq jeux. Un jour. Les mêmes pour tous.</b><br><i>Five games. One day. Everyone plays the same.</i></td></tr>
+    <tr><th>Accroches</th><td>« Votre minuit, partout dans le monde. » · « La Terre est ronde, votre carte mentale non. » · « Pas de pub pendant le jeu. Jamais. »</td></tr>
+    </table>
+    <h3>Publics prioritaires</h3>
+    <ul><li><b>Les ritualistes du matin</b> (25-45 ans), qui partagent déjà un score quotidien avec leurs proches.</li>
+    <li><b>Les curieux de géographie et d'histoire</b> : vidéos de cartes, « le saviez-vous ».</li>
+    <li><b>Les enseignants et parents</b>, qui cherchent un exercice court, gratuit et sans compte.</li>
+    <li><b>Les créateurs de contenu</b> : formats « je joue en direct », « mon père contre moi ».</li></ul>
+    <h3>Personnalité</h3>
+    <table><tr><th>Nous sommes</th><th>Nous ne sommes pas</th></tr>
+    <tr><td>Curieux, précis, malicieux</td><td>Scolaires, pédants</td></tr>
+    <tr><td>Chaleureux, complices</td><td>Familiers à l'excès, sarcastiques</td></tr>
+    <tr><td>Élégants, sobres</td><td>Clinquants, criards</td></tr>
+    <tr><td>Justes : on montre la source</td><td>Approximatifs</td></tr></table>
+    <p>On célèbre l'erreur intéressante plus que le score parfait. Jamais de pression : pas de compte à rebours anxiogène, pas de culpabilisation d'une série perdue.</p><footer><span><svg width="14" height="14" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg"><rect x="0.8" y="0.8" width="28.4" height="28.4" rx="7" fill="#ffffff" stroke="#17181c" stroke-width="1.4"/><rect x="6" y="2.8000000000000007" width="4.5" height="3.6" rx="1.8" fill="#2b8361"/><rect x="6" y="8" width="9" height="3.6" rx="1.8" fill="#4b62d6"/><rect x="6" y="13.200000000000001" width="13.5" height="3.6" rx="1.8" fill="#cf9616"/><rect x="6" y="18.400000000000002" width="18" height="3.6" rx="1.8" fill="#cc4624"/><rect x="6" y="23.6" width="4.5" height="3.6" rx="1.8" fill="#c2477f"/></svg> Cinquain — Dossier officiel</span><span class="pn"></span></footer></section>
+
+  <section class="page "><div class="kicker">1 · La marque</div><h2>Logo, couleurs, <em>typographie</em></h2>
+    <div class="grid2">
+      <div class="card" style="display:flex;gap:16px;align-items:center"><svg width="84" height="84" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg"><rect x="0.8" y="0.8" width="28.4" height="28.4" rx="7" fill="#ffffff" stroke="#17181c" stroke-width="1.4"/><rect x="6" y="2.8000000000000007" width="4.5" height="3.6" rx="1.8" fill="#2b8361"/><rect x="6" y="8" width="9" height="3.6" rx="1.8" fill="#4b62d6"/><rect x="6" y="13.200000000000001" width="13.5" height="3.6" rx="1.8" fill="#cf9616"/><rect x="6" y="18.400000000000002" width="18" height="3.6" rx="1.8" fill="#cc4624"/><rect x="6" y="23.6" width="4.5" height="3.6" rx="1.8" fill="#c2477f"/></svg><div><h3 style="margin:0">Le logo est un tableau de bord</h3><p style="margin:4px 0 0">Cinq barres de longueur 2-4-6-8-2, une couleur par famille. Dans le site, chaque barre s'allume quand le jeu correspondant est terminé.</p></div></div>
+      <div class="card" style="background:#111216;display:flex;gap:16px;align-items:center"><svg width="84" height="84" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg"><rect x="0.8" y="0.8" width="28.4" height="28.4" rx="7" fill="#1d1f25" stroke="#eeeef0" stroke-width="1.4"/><rect x="6" y="2.8000000000000007" width="4.5" height="3.6" rx="1.8" fill="#49b98b"/><rect x="6" y="8" width="9" height="3.6" rx="1.8" fill="#7d90f0"/><rect x="6" y="13.200000000000001" width="13.5" height="3.6" rx="1.8" fill="#e5b23d"/><rect x="6" y="18.400000000000002" width="18" height="3.6" rx="1.8" fill="#f0805f"/><rect x="6" y="23.6" width="4.5" height="3.6" rx="1.8" fill="#e0709f"/></svg><p style="color:#c9cad0;margin:0">Version sombre. Zone de protection : une hauteur de barre. Taille minimale : 16 px.</p></div>
+    </div>
+    <h3>Couleurs</h3>
+    <div class="grid2"><div>
+      <div class="sw"><i style="background:#f5f4f0"></i><b>Papier</b> #F5F4F0</div><div class="sw"><i style="background:#ffffff"></i><b>Carte</b> #FFFFFF</div><div class="sw"><i style="background:#17181c"></i><b>Encre</b> #17181C</div><div class="sw"><i style="background:#111216"></i><b>Nuit</b> #111216</div>
+    </div><div>
+      <div class="sw"><i style="background:#2b8361"></i><b>Lieux</b> #2B8361 · sombre #49B98B</div><div class="sw"><i style="background:#4b62d6"></i><b>Perception</b> #4B62D6 · sombre #7D90F0</div><div class="sw"><i style="background:#cf9616"></i><b>Temps</b> #CF9616 · sombre #E5B23D</div><div class="sw"><i style="background:#cc4624"></i><b>Grandeurs</b> #CC4624 · sombre #F0805F</div><div class="sw"><i style="background:#c2477f"></i><b>Mémoire</b> #C2477F · sombre #E0709F</div>
+    </div></div>
+    <p>Les contrastes sont vérifiés à 4,5:1 minimum pour le texte, en clair comme en sombre. La couleur n'est jamais la seule information : chaque score est aussi un nombre.</p>
+    <h3>Typographie</h3>
+    <div class="grid2">
+      <div class="card"><div class="display" style="font-size:30pt;font-weight:600">Fraunces <span class="accent" style="color:#cf9616">italique</span></div><p>Titres, chiffres, accroches. Accent en italique « doux », dans la couleur de la famille.</p></div>
+      <div class="card"><div style="font-size:24pt;font-weight:600">Instrument Sans</div><p>Texte, interface, sous-titres des vidéos. Les deux polices sont sous licence libre (SIL OFL).</p></div>
+    </div>
+    <h3>Mouvement et son</h3>
+    <p>Ressorts courts (200 à 400 ms), barres qui se remplissent, aiguille qui se cale ; jamais de clignotement rapide, et toujours désactivable. Le son repose sur des carillons et un marimba en gamme pentatonique, avec une musique d'ambiance générative facultative. Les vidéos reprennent cette palette sonore, synthétisée : aucun échantillon sous droits.</p>
+    <h3>Kit presse</h3>
+    <p>Logos, avatars, bannières X / YouTube / LinkedIn, visuel carré et affiche A4 : <b>cinquain.app/presse</b> (fichiers dans <code>public/press/</code>).</p><footer><span><svg width="14" height="14" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg"><rect x="0.8" y="0.8" width="28.4" height="28.4" rx="7" fill="#ffffff" stroke="#17181c" stroke-width="1.4"/><rect x="6" y="2.8000000000000007" width="4.5" height="3.6" rx="1.8" fill="#2b8361"/><rect x="6" y="8" width="9" height="3.6" rx="1.8" fill="#4b62d6"/><rect x="6" y="13.200000000000001" width="13.5" height="3.6" rx="1.8" fill="#cf9616"/><rect x="6" y="18.400000000000002" width="18" height="3.6" rx="1.8" fill="#cc4624"/><rect x="6" y="23.6" width="4.5" height="3.6" rx="1.8" fill="#c2477f"/></svg> Cinquain — Dossier officiel</span><span class="pn"></span></footer></section>
+
+  <section class="page "><div class="kicker">2 · Le produit</div><h2>Onze jeux, <em>cinq familles</em></h2>
+    <p>Chaque jour, la rotation choisit un jeu par famille. Un même jeu ne revient jamais deux jours de suite, et l'édition est générée de façon déterministe, la même pour tous.</p>
+    <table><tr><th>Famille</th><th>Jeu</th><th>Compétence</th><th>Le principe</th></tr>
+    <tr><td><span class="dot" style="background:#2b8361"></span>Lieux</td><td><b>Boussole</b></td><td>Orientation</td><td>Visez la bonne direction, sur une Terre ronde.</td></tr><tr><td><span class="dot" style="background:#2b8361"></span>Lieux</td><td><b>Globe</b></td><td>Géographie</td><td>Faites tourner la planète. Plantez l'épingle.</td></tr><tr><td><span class="dot" style="background:#4b62d6"></span>Perception</td><td><b>Nuée</b></td><td>Perception</td><td>Deux secondes pour estimer une foule de points.</td></tr><tr><td><span class="dot" style="background:#4b62d6"></span>Perception</td><td><b>Prisme</b></td><td>Mémoire des couleurs</td><td>Une couleur, un battement de cils. Recréez-la de mémoire.</td></tr><tr><td><span class="dot" style="background:#4b62d6"></span>Perception</td><td><b>Diapason</b></td><td>Mémoire des sons</td><td>Un son, une fois. Retrouvez sa hauteur à l'oreille.</td></tr><tr><td><span class="dot" style="background:#cf9616"></span>Temps</td><td><b>Frise</b></td><td>Chronologie</td><td>Cinq moments d'histoire, un seul bon ordre.</td></tr><tr><td><span class="dot" style="background:#cf9616"></span>Temps</td><td><b>Millésime</b></td><td>Dates</td><td>Un événement, une année. À combien près ?</td></tr><tr><td><span class="dot" style="background:#cc4624"></span>Grandeurs</td><td><b>Échelle</b></td><td>Ordres de grandeur</td><td>Trois questions, une règle : le bon ordre de grandeur.</td></tr><tr><td><span class="dot" style="background:#cc4624"></span>Grandeurs</td><td><b>Duel</b></td><td>Comparaison</td><td>Deux grandeurs s'affrontent. Laquelle gagne, et de combien ?</td></tr><tr><td><span class="dot" style="background:#c2477f"></span>Mémoire</td><td><b>Mosaïque</b></td><td>Mémoire visuelle</td><td>Un motif s'allume. Reconstruisez-le de mémoire.</td></tr><tr><td><span class="dot" style="background:#c2477f"></span>Mémoire</td><td><b>Écho</b></td><td>Mémoire des suites</td><td>Des lumières et des notes. Rejouez-les.</td></tr>
+    </table>
+    <h3>L'édition du jour</h3>
+    <ul><li>Elle est publiée à <b>minuit, heure locale du joueur</b> : l'audience est mondiale.</li>
+    <li>Chaque jeu compte 1 à 3 manches et vaut 100 points, soit 500 points par jour, avec un titre poétique selon le score (de Brouillon à Chef-d'œuvre).</li>
+    <li>Une explication suit chaque réponse ; le partage se fait par une grille de carrés, sans divulgâcher.</li>
+    <li>On peut jouer sans compte. Le compte, facultatif, conserve séries, badges, profil et avatar d'un appareil à l'autre.</li></ul>
+    <h3>Gratuit et Premium</h3>
+    <div class="grid2">
+      <div class="card"><h3>Gratuit, pour toujours</h3><ul><li>Les cinq jeux du jour</li><li>Scores, séries, classement général</li><li>Archives des 7 derniers jours</li><li>Publicités discrètes, jamais pendant un jeu</li></ul></div>
+      <div class="card"><h3>Premium · 2,99 € / mois</h3><ul><li>Aucune publicité</li><li>3 jeux bonus par jour (hors classement)</li><li>Archives complètes, statistiques détaillées</li><li>Personnalisation du profil</li><li>Résiliation en un clic</li></ul></div>
+    </div><footer><span><svg width="14" height="14" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg"><rect x="0.8" y="0.8" width="28.4" height="28.4" rx="7" fill="#ffffff" stroke="#17181c" stroke-width="1.4"/><rect x="6" y="2.8000000000000007" width="4.5" height="3.6" rx="1.8" fill="#2b8361"/><rect x="6" y="8" width="9" height="3.6" rx="1.8" fill="#4b62d6"/><rect x="6" y="13.200000000000001" width="13.5" height="3.6" rx="1.8" fill="#cf9616"/><rect x="6" y="18.400000000000002" width="18" height="3.6" rx="1.8" fill="#cc4624"/><rect x="6" y="23.6" width="4.5" height="3.6" rx="1.8" fill="#c2477f"/></svg> Cinquain — Dossier officiel</span><span class="pn"></span></footer></section>
+
+  <section class="page "><div class="kicker">2 · Le produit</div><h2>À quoi ça <em>ressemble</em></h2>
+    <div class="grid3">
+      <div><div class="phone"><img src="file:///home/user/cinquain-repo/docs/dossier/img/accueil.jpg"></div><div class="cap">Accueil : l'édition du jour</div></div><div><div class="phone"><img src="file:///home/user/cinquain-repo/docs/dossier/img/jeu-boussole.jpg"></div><div class="cap">Boussole : le vrai chemin sur le globe</div></div><div><div class="phone"><img src="file:///home/user/cinquain-repo/docs/dossier/img/jeu-globe.jpg"></div><div class="cap">Globe : placer la ville</div></div>
+      <div><div class="phone" style="max-height:118mm"><img src="file:///home/user/cinquain-repo/docs/dossier/img/jeu-nuee.jpg"></div><div class="cap">Nuée : deux secondes pour estimer</div></div><div><div class="phone" style="max-height:118mm"><img src="file:///home/user/cinquain-repo/docs/dossier/img/jeu-echelle.jpg"></div><div class="cap">Échelle : l'ordre de grandeur</div></div><div><div class="phone" style="max-height:118mm"><img src="file:///home/user/cinquain-repo/docs/dossier/img/accueil-sombre.jpg"></div><div class="cap">Thème sombre</div></div>
+    </div>
+    <p class="cap" style="margin-top:8px">Captures réelles du site (mobile), prises lors de parties enregistrées.</p><footer><span><svg width="14" height="14" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg"><rect x="0.8" y="0.8" width="28.4" height="28.4" rx="7" fill="#ffffff" stroke="#17181c" stroke-width="1.4"/><rect x="6" y="2.8000000000000007" width="4.5" height="3.6" rx="1.8" fill="#2b8361"/><rect x="6" y="8" width="9" height="3.6" rx="1.8" fill="#4b62d6"/><rect x="6" y="13.200000000000001" width="13.5" height="3.6" rx="1.8" fill="#cf9616"/><rect x="6" y="18.400000000000002" width="18" height="3.6" rx="1.8" fill="#cc4624"/><rect x="6" y="23.6" width="4.5" height="3.6" rx="1.8" fill="#c2477f"/></svg> Cinquain — Dossier officiel</span><span class="pn"></span></footer></section>
+
+  <section class="page "><div class="kicker">3 · La confiance</div><h2>Juridique, données, sécurité, <em>accessibilité</em></h2>
+    <div class="grid2">
+    <div><h3>Mentions et contrats</h3><ul class="ok">
+      <li>Mentions légales (LCEN) : éditeur, directeur de publication, hébergeur, point de contact DSA.</li>
+      <li>CGU : âge minimum de 15 ans (ou accord parental), règles de conduite, modération, recours.</li>
+      <li>CGV : prix TTC, droit de rétractation avec formulaire type, garantie légale de conformité, bouton « Résilier ou gérer mon abonnement », médiateur de la consommation.</li>
+      <li>Version des CGU acceptée et horodatée à l'inscription.</li></ul>
+    <h3>Données personnelles (RGPD)</h3><ul class="ok">
+      <li>Politique de confidentialité : finalités, bases légales, durées, cookies et sous-traitants, en tableaux.</li>
+      <li>Consentement aux cookies publicitaires (plateforme certifiée Google), modifiable à tout moment.</li>
+      <li>Export et suppression du compte en libre-service ; purge automatique des données inactives (13 mois sans compte, 36 mois avec compte).</li>
+      <li>Registre des traitements (<code>docs/registre-rgpd.md</code>).</li></ul></div>
+    <div><h3>Règlement sur les services numériques (DSA)</h3><ul class="ok">
+      <li>Signalement d'un profil en deux clics (7 motifs), dédoublonné, limité contre les abus.</li>
+      <li>Outil de modération pour l'équipe : classer, réinitialiser ou suspendre un profil, avec masquage public.</li></ul>
+    <h3>Sécurité</h3><ul class="ok">
+      <li>En-têtes stricts : CSP, interdiction d'intégration en cadre, HSTS, politique de permissions.</li>
+      <li>Protection CSRF sur toutes les écritures ; limitation de débit partagée en base.</li>
+      <li>Mots de passe hachés (scrypt), sessions signées, admin cloisonné.</li>
+      <li>Réponses jamais envoyées avant la réponse du joueur ; images à vue unique contre la triche.</li>
+      <li><code>security.txt</code> et politique de divulgation responsable ; 0 vulnérabilité connue dans les dépendances au moment du test.</li></ul>
+    <h3>Accessibilité</h3><ul class="ok">
+      <li>Les 11 jeux sont jouables <b>au clavier seul</b>, testés automatiquement.</li>
+      <li>Réglages : taille du texte, lecture facilitée, mouvement réduit, contraste renforcé, thème sombre.</li>
+      <li>Audit axe-core de 47 pages × 4 configurations (clair, sombre, mobile, 320 px avec très gros texte).</li>
+      <li>Déclaration d'accessibilité publique : « partiellement conforme », avec les exemptions expliquées.</li></ul></div></div><footer><span><svg width="14" height="14" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg"><rect x="0.8" y="0.8" width="28.4" height="28.4" rx="7" fill="#ffffff" stroke="#17181c" stroke-width="1.4"/><rect x="6" y="2.8000000000000007" width="4.5" height="3.6" rx="1.8" fill="#2b8361"/><rect x="6" y="8" width="9" height="3.6" rx="1.8" fill="#4b62d6"/><rect x="6" y="13.200000000000001" width="13.5" height="3.6" rx="1.8" fill="#cf9616"/><rect x="6" y="18.400000000000002" width="18" height="3.6" rx="1.8" fill="#cc4624"/><rect x="6" y="23.6" width="4.5" height="3.6" rx="1.8" fill="#c2477f"/></svg> Cinquain — Dossier officiel</span><span class="pn"></span></footer></section>
+
+  <section class="page "><div class="kicker">4 · La campagne</div><h2>8 semaines, <em>0 € de média</em></h2>
+    <p>Le lancement s'appuie sur ce qui rend Cinquain partageable : le rendez-vous quotidien, le score à comparer et les faits contre-intuitifs. Le plan détaillé, avec 30 scripts, les messages types, le communiqué et Product Hunt / Show HN, se trouve dans <code>docs/14-campagne-promotion-gratuite.md</code>.</p>
+    <div class="grid3" style="grid-template-columns:repeat(7,1fr);gap:6px;margin:8px 0">
+      <div class="vid"><img src="file:///home/user/cinquain-repo/docs/dossier/img/video-en-01-anchorage-cairo.jpg"></div><div class="vid"><img src="file:///home/user/cinquain-repo/docs/dossier/img/video-en-02-five-families.jpg"></div><div class="vid"><img src="file:///home/user/cinquain-repo/docs/dossier/img/video-fr-01-anchorage-le-caire.jpg"></div><div class="vid"><img src="file:///home/user/cinquain-repo/docs/dossier/img/video-fr-02-globe.jpg"></div><div class="vid"><img src="file:///home/user/cinquain-repo/docs/dossier/img/video-fr-03-nuee.jpg"></div><div class="vid"><img src="file:///home/user/cinquain-repo/docs/dossier/img/video-fr-04-cinq-familles.jpg"></div><div class="vid"><img src="file:///home/user/cinquain-repo/docs/dossier/img/video-fr-05-et-toi.jpg"></div>
+    </div>
+    <p class="cap">Les 7 vidéos verticales fournies (1080×1920, avec son) : vraies parties filmées sur le site, habillage animé, musique synthétisée. Fichiers dans <code>marketing/videos/</code>.</p>
+    <div class="card" style="margin:10px 0"><h3>L'accroche n° 1, vérifiée par le calcul</h3><p style="margin:0">D'<b>Anchorage</b> au <b>Caire</b>, une carte classique indique l'ouest-sud-ouest (256°). Sur la Terre ronde, le plus court chemin part <b>plein nord</b> (359°) et frôle le pôle Nord. C'est exactement ce que le jeu Boussole fait découvrir.</p></div>
+    <table><tr><th>Semaine</th><th>Thème</th><th>Actions clés</th></tr>
+    <tr><td>0</td><td>Préparation</td><td>Réserver les comptes, publier 3 vidéos socles, 20 proches en avant-première</td></tr>
+    <tr><td>1</td><td>Lancement discret</td><td>2 vidéos/jour (TikTok, Reels, Shorts), score du jour sur X/Bluesky</td></tr>
+    <tr><td>2</td><td>Géographie</td><td>Série « pièges de la carte », publication Reddit soignée</td></tr>
+    <tr><td>3</td><td>Communauté</td><td>Discord, défi du lundi</td></tr>
+    <tr><td>4</td><td>Presse et créateurs</td><td>Communiqué à 30 médias, 40 créateurs contactés (collaborations signalées)</td></tr>
+    <tr><td>5</td><td>Lancements tech</td><td>Product Hunt (mardi), Show HN (jeudi)</td></tr>
+    <tr><td>6</td><td>Écoles</td><td>Kit enseignant, bibliothèques, associations</td></tr>
+    <tr><td>7-8</td><td>Bilan</td><td>Garder les 3 formats gagnants, planifier la suite</td></tr></table>
+    <p><b>Indicateur roi :</b> la part des joueurs qui reviennent le lendemain. Objectif : 25 % en semaine 4, 30 % en semaine 8.</p><footer><span><svg width="14" height="14" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg"><rect x="0.8" y="0.8" width="28.4" height="28.4" rx="7" fill="#ffffff" stroke="#17181c" stroke-width="1.4"/><rect x="6" y="2.8000000000000007" width="4.5" height="3.6" rx="1.8" fill="#2b8361"/><rect x="6" y="8" width="9" height="3.6" rx="1.8" fill="#4b62d6"/><rect x="6" y="13.200000000000001" width="13.5" height="3.6" rx="1.8" fill="#cf9616"/><rect x="6" y="18.400000000000002" width="18" height="3.6" rx="1.8" fill="#cc4624"/><rect x="6" y="23.6" width="4.5" height="3.6" rx="1.8" fill="#c2477f"/></svg> Cinquain — Dossier officiel</span><span class="pn"></span></footer></section>
+
+  <section class="page "><div class="kicker">5 · La suite</div><h2>Feuille de route : <em>68 prompts</em> prêts</h2>
+    <p>Chaque évolution est rédigée sous forme de prompt prêt à coller, avec des critères d'acceptation et une obligation de tests (<code>docs/15-prompts-futures-maj.md</code>).</p>
+    <div class="grid2">
+      <div class="card"><h3>Nouveaux jeux (10)</h3><p style="margin:0">Fuseau, Relief, Silhouette, Tempo, Équerre, Contemporains, Panier, Foule, Liste, Itinéraire.</p></div><div class="card"><h3>Jeux existants (10)</h3><p style="margin:0">Animation carte/globe dans Boussole, zoom adaptatif du Globe, variantes de Nuée, graduation d'Échelle, glisser-déposer accessible dans Frise…</p></div><div class="card"><h3>Engagement (8)</h3><p style="margin:0">Ligues hebdomadaires, défi entre amis, carte de score animée, centiles, rappels facultatifs, clubs, badges saisonniers, révision.</p></div><div class="card"><h3>Accessibilité (6)</h3><p style="margin:0">Audit RGAA complet, tests NVDA et VoiceOver, mode sans limite de temps, contraste élevé, police lisible, FALC.</p></div><div class="card"><h3>International (4)</h3><p style="margin:0">Espagnol, allemand, questions locales, unités impériales.</p></div><div class="card"><h3>Monétisation (5)</h3><p style="margin:0">Annuel, cartes cadeaux, offre Classe, régie respectueuse de la vie privée, pourboire.</p></div><div class="card"><h3>Contenu (5)</h3><p style="margin:0">Outil éditorial sourcé, 200 nouvelles questions, journal, éditions thématiques, visuel quotidien.</p></div><div class="card"><h3>Vidéos (4), technique (8), juridique (4), cadrages (4)</h3><p style="margin:0">Sous-titres, format horizontal, PWA, CI, CSP stricte, sauvegardes, ré-acceptation des CGU, application mobile, duel en direct…</p></div>
+    </div><footer><span><svg width="14" height="14" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg"><rect x="0.8" y="0.8" width="28.4" height="28.4" rx="7" fill="#ffffff" stroke="#17181c" stroke-width="1.4"/><rect x="6" y="2.8000000000000007" width="4.5" height="3.6" rx="1.8" fill="#2b8361"/><rect x="6" y="8" width="9" height="3.6" rx="1.8" fill="#4b62d6"/><rect x="6" y="13.200000000000001" width="13.5" height="3.6" rx="1.8" fill="#cf9616"/><rect x="6" y="18.400000000000002" width="18" height="3.6" rx="1.8" fill="#cc4624"/><rect x="6" y="23.6" width="4.5" height="3.6" rx="1.8" fill="#c2477f"/></svg> Cinquain — Dossier officiel</span><span class="pn"></span></footer></section>
+
+  <section class="page "><div class="kicker">Avant la mise en ligne</div><h2>Check-list et <em>limites connues</em></h2>
+    <div class="grid2"><div>
+    <h3>À faire par l'éditeur</h3><ul class="chk">
+      <li>Créer la structure (micro-entreprise ou société) ; renseigner SIRET, adresse et directeur de publication dans les variables <code>NEXT_PUBLIC_*</code>. Les champs manquants s'affichent en rouge sur les pages légales.</li>
+      <li>Adhérer à un médiateur de la consommation et renseigner son nom et son site.</li>
+      <li>Acheter le domaine, puis configurer <code>NEXT_PUBLIC_SITE_URL</code>, l'e-mail de contact et l'e-mail de sécurité.</li>
+      <li>Stripe en mode réel : produit Premium, webhook, portail client (docs/11).</li>
+      <li>AdSense : validation du site, plateforme de consentement certifiée (docs/11).</li>
+      <li>Déposer la marque à l'INPI (classes 9, 41 et 42), réserver les comptes sociaux.</li>
+      <li>Faire relire CGU, CGV et politique de confidentialité par un professionnel du droit.</li>
+    </ul></div><div>
+    <h3>Limites connues (en toute transparence)</h3><ul>
+      <li>Les paiements ont été testés avec un serveur Stripe simulé, pas avec de vrais paiements.</li>
+      <li>La publicité a été intégrée et vérifiée sans compte AdSense validé.</li>
+      <li>L'accessibilité a été testée automatiquement (axe, clavier, 320 px), mais <b>pas encore avec des personnes utilisant un lecteur d'écran</b>.</li>
+      <li>Aucune relecture par un avocat n'a eu lieu : les textes suivent les obligations connues au moment de la rédaction.</li>
+      <li>La montée en charge n'a pas été testée au-delà d'un usage local.</li>
+    </ul>
+    <h3>Mettre à jour son poste</h3>
+    <p><code>git pull</code>, puis <code>npm install</code>, puis <code>npm run dev</code>.</p></div></div>
+    <div style="margin-top:14mm;display:flex;gap:14px;align-items:center"><svg width="48" height="48" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg"><rect x="0.8" y="0.8" width="28.4" height="28.4" rx="7" fill="#ffffff" stroke="#17181c" stroke-width="1.4"/><rect x="6" y="2.8000000000000007" width="4.5" height="3.6" rx="1.8" fill="#2b8361"/><rect x="6" y="8" width="9" height="3.6" rx="1.8" fill="#4b62d6"/><rect x="6" y="13.200000000000001" width="13.5" height="3.6" rx="1.8" fill="#cf9616"/><rect x="6" y="18.400000000000002" width="18" height="3.6" rx="1.8" fill="#cc4624"/><rect x="6" y="23.6" width="4.5" height="3.6" rx="1.8" fill="#c2477f"/></svg><div><div class="display" style="font-size:20pt;font-weight:600">Cinquain</div><p style="margin:0">Cinq jeux. Un jour. Les mêmes pour tous. · cinquain.app</p></div></div><footer><span><svg width="14" height="14" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg"><rect x="0.8" y="0.8" width="28.4" height="28.4" rx="7" fill="#ffffff" stroke="#17181c" stroke-width="1.4"/><rect x="6" y="2.8000000000000007" width="4.5" height="3.6" rx="1.8" fill="#2b8361"/><rect x="6" y="8" width="9" height="3.6" rx="1.8" fill="#4b62d6"/><rect x="6" y="13.200000000000001" width="13.5" height="3.6" rx="1.8" fill="#cf9616"/><rect x="6" y="18.400000000000002" width="18" height="3.6" rx="1.8" fill="#cc4624"/><rect x="6" y="23.6" width="4.5" height="3.6" rx="1.8" fill="#c2477f"/></svg> Cinquain — Dossier officiel</span><span class="pn"></span></footer></section>
+  </body></html>

@@ -35,13 +35,13 @@ export function LeaderBoard({ data, L, unit, empty, showTime }: { data: { top: L
           ))}
         </div>
       )}
-      <table className="table">
+      <div className="table-scroll" tabIndex={0} role="region" aria-label={t("Leaderboard", "Classement")}><table className="table">
         <thead><tr><th>#</th><th>{t("Player", "Joueur")}</th><th className="hide-sm">{showTime ? t("Time", "Temps") : ""}</th><th className="r">{t("Score", "Score")}</th></tr></thead>
         <tbody>
           {(podium.length === 3 ? rest : data.top).map((r, i) => <Row key={i} r={r} i={i} L={L} showTime={showTime} unit={unit} />)}
           {meOutside && <><tr aria-hidden><td colSpan={4} className="center muted" style={{ background: "transparent", border: 0 }}>⋯</td></tr><Row r={meOutside} i={0} L={L} showTime={showTime} unit={unit} /></>}
         </tbody>
-      </table>
+      </table></div>
       <p className="tiny muted" style={{ marginTop: 8, fontWeight: 700 }}>{t(`${data.count} ranked`, `${data.count} classés`)}{data.me ? ` · ${t("your rank", "votre rang")} : #${data.me.rank}` : ""}</p>
     </div>
   );

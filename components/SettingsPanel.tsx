@@ -58,6 +58,16 @@ export function SettingsPanel() {
         <Setting title={t("High contrast", "Contraste renforcé")} desc={t("Stronger text and borders.", "Textes et bordures plus marqués.")}>
           <Switch label={t("High contrast", "Contraste renforcé")} on={prefs.contrast} onChange={(v) => set({ contrast: v })} />
         </Setting>
+        <Setting title={t("Text size", "Taille du texte")} desc={t("Enlarges all text and buttons. Your browser zoom also works.", "Agrandit tous les textes et boutons. Le zoom du navigateur fonctionne aussi.")}>
+          <div className="seg" role="group" aria-label={t("Text size", "Taille du texte")}>
+            {([["m", "A"], ["l", "A+"], ["xl", "A++"]] as const).map(([v, l]) => (
+              <button key={v} aria-pressed={prefs.text === v} onClick={() => { sfx.tap(); set({ text: v }); }}>{l}</button>
+            ))}
+          </div>
+        </Setting>
+        <Setting title={t("Easy reading", "Lecture facilitée")} desc={t("More space between letters, words and lines; no italics. Helpful for dyslexia.", "Plus d'espace entre lettres, mots et lignes ; pas d'italique. Utile en cas de dyslexie.")}>
+          <Switch label={t("Easy reading", "Lecture facilitée")} on={prefs.readable} onChange={(v) => set({ readable: v })} />
+        </Setting>
         <Setting title={t("Animations", "Animations")} desc={t("Turn off to reduce motion (confetti, transitions).", "Désactivez pour réduire les mouvements (confettis, transitions).")}>
           <Switch label={t("Animations", "Animations")} on={prefs.motion === "full"} onChange={(v) => { set({ motion: v ? "full" : "reduced" }); if (v) setTimeout(() => confetti(40), 50); }} />
         </Setting>
@@ -74,6 +84,11 @@ export function SettingsPanel() {
         <Setting title={t("Vibrations", "Vibrations")} desc={t("On supported phones.", "Sur les téléphones compatibles.")}>
           <Switch label={t("Vibrations", "Vibrations")} on={prefs.haptics} onChange={(v) => { set({ haptics: v }); if (v) setTimeout(() => haptic(30), 50); }} />
         </Setting>
+      </section>
+
+      <section className="card pad">
+        <h2>{t("Accessibility", "Accessibilité")}</h2>
+        <p className="small" style={{ marginTop: 6 }}>{t("Every game can be played with a keyboard and is labelled for screen readers, except where the game itself is about seeing or hearing (colours, pitch). Text size, easy reading, contrast and motion are set above.", "Tous les jeux se jouent au clavier et sont étiquetés pour les lecteurs d'écran, sauf quand le jeu porte sur la vue ou l'ouïe elle-même (couleurs, hauteur d'un son). Taille du texte, lecture facilitée, contraste et animations se règlent ci-dessus.")} <a href="/accessibilite">{t("Accessibility statement", "Déclaration d'accessibilité")}</a></p>
       </section>
     </div>
   );

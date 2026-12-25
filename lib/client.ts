@@ -27,7 +27,7 @@ export const api = {
   stats: (date: string) => call<any>(`/api/stats?date=${date}`),
   profile: () => call<{ stats: any; code: string | null; comparison: any }>("/api/profile"),
   saveProfile: (b: Record<string, unknown>) => post<{ ok: true }>("/api/profile", b),
-  account: (b: { action: string; email?: string; password?: string }) => post<{ ok: true }>("/api/account", b),
+  account: (b: { action: string; email?: string; password?: string; terms?: boolean } | Record<string, string | boolean>) => post<{ ok: true }>("/api/account", b),
   friends: (b: { action: "follow" | "unfollow"; name: string }) => post<{ ok: true; following: boolean; name?: string }>("/api/friends", b),
   checkout: (consent: boolean) => post<{ ok: true; url?: string; demo?: boolean }>("/api/billing/checkout", { consent }),
   portal: () => post<{ ok: true; url?: string; demo?: boolean }>("/api/billing/portal", {}),
