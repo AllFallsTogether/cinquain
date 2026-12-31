@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { editionDate, editionStart, editionEnd, rankedWindowOpen, isValidDate, addDays, editionNumber } from "@/lib/time";
 
-describe("horloge d'édition (Europe/Paris)", () => {
-  it("change à minuit heure de Paris, pas à minuit UTC", () => {
+describe("horloge d'édition par défaut (Europe/Brussels)", () => {
+  it("change à minuit heure de Bruxelles, pas à minuit UTC", () => {
     expect(editionDate(new Date("2027-01-10T22:59:59Z"))).toBe("2027-01-10");
     expect(editionDate(new Date("2027-01-10T23:00:00Z"))).toBe("2027-01-11"); // hiver UTC+1
     expect(editionDate(new Date("2027-07-10T21:59:59Z"))).toBe("2027-07-10");

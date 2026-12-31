@@ -2,17 +2,41 @@
 
 Ce guide se suit dans l'ordre. Il complète [06](06-deploiement.md) (technique) et [09](09-mise-en-ligne-et-promotion-tiktok.md) (calendrier et promotion).
 
-> Ce document n'est pas un conseil juridique ou fiscal. Pour le statut, la TVA et les CGV, un expert-comptable ou la CCI de votre région peut valider vos choix en une séance.
+> Ce document n'est pas un conseil juridique ou fiscal. L'éditeur est établi **en Belgique** : pour le statut,
+> la TVA et les CGV, un comptable, ta caisse d'assurances sociales ou ton guichet d'entreprises peut valider
+> tes choix en une séance.
 
 ---
 
-## Étape 0 — Avant tout : le statut
+## Étape 0 — Avant tout : le statut (Belgique)
 
-Pour **encaisser de l'argent de manière régulière** (abonnements, publicité), il faut une activité déclarée. Le plus simple en France est la **micro-entreprise** : déclaration gratuite sur le guichet unique de l'INPI, avec un numéro **SIRET** en quelques jours.
+Pour **encaisser de l'argent de manière régulière** (abonnements, publicité), il faut exercer comme
+**indépendant**, à titre principal ou **à titre complémentaire** (à côté d'un emploi ou d'études), ou via une
+société (SRL). Pour un indépendant personne physique, les étapes sont les suivantes :
 
-- Stripe et AdSense demandent l'identité du titulaire et un compte bancaire **à son nom** (IBAN). Un compte dédié à l'activité est recommandé, et parfois obligatoire selon le chiffre d'affaires.
-- TVA : en micro-entreprise, on est souvent en **franchise en base de TVA**. Les CGV doivent alors porter la mention « TVA non applicable, art. 293 B du CGI », et le prix de 2,99 € est le prix final. À faire confirmer.
-- Compléter ensuite les **mentions légales** (`NEXT_PUBLIC_PUBLISHER`, `…_ADDRESS`, `…_DIRECTOR`, `NEXT_PUBLIC_HOST_INFO`) et relire `/cgv` et `/confidentialite`.
+1. **Inscription à la Banque-Carrefour des Entreprises (BCE)** via un **guichet d'entreprises agréé**
+   (Partena, Xerius, Securex, UCM, Liantis…). Tu reçois un **numéro d'entreprise** à 10 chiffres
+   (`0123.456.789`). Les frais d'inscription sont fixés par la loi, environ 110 € hors TVA.
+2. **TVA** : un abonnement numérique est une activité soumise à la TVA. Il faut donc s'identifier à la TVA
+   (le guichet peut s'en charger). Sous 25 000 € de chiffre d'affaires annuel, tu peux choisir le
+   **régime de la franchise des petites entreprises** : pas de TVA facturée ni de déclarations
+   trimestrielles, mais un listing clients annuel à déposer. Le site affiche alors automatiquement la
+   mention « régime particulier de franchise des petites entreprises » (laisser `NEXT_PUBLIC_PUBLISHER_VAT`
+   vide), et 2,99 € est le prix final. **Point à faire confirmer par un comptable** : les ventes
+   numériques à des particuliers d'autres pays de l'UE au-delà de 10 000 € par an relèvent de la TVA du
+   pays du client (guichet unique OSS).
+3. **Affiliation à une caisse d'assurances sociales**, obligatoire. Les cotisations sont trimestrielles et
+   dues dès le premier trimestre ; à titre complémentaire, elles dépendent des revenus.
+4. Un **compte bancaire dédié** à l'activité est recommandé. Stripe et AdSense demandent l'identité du
+   titulaire et un IBAN **à son nom**.
+
+Compléter ensuite les informations de l'éditeur (`NEXT_PUBLIC_PUBLISHER`, `…_ADDRESS`, `…_BCE`, `…_STATUS`,
+`NEXT_PUBLIC_HOST_INFO`, voir doc 12) et relire `/cgv` et `/confidentialite`.
+
+**Médiation** : il n'y a pas de médiateur payant à choisir. Le **Service de médiation pour le consommateur**
+(mediationconsommateur.be), le guichet public belge, est indiqué par défaut dans les CGV. Depuis le
+1er janvier 2027, une entreprise sollicitée doit **coopérer** à la médiation et verse une contribution par
+dossier recevable (250 €, d'après l'annonce du ministre). D'où l'intérêt de répondre vite aux réclamations.
 
 ---
 
@@ -27,12 +51,12 @@ Le code est **complet et testé** :
 - portail client ;
 - résiliation automatique à la suppression du compte.
 
-Ces 29 contrôles passent contre un faux serveur Stripe (`npm run stripe:sim`). **Il ne manque que vos clés.**
+Ces 41 contrôles, rétractation en ligne comprise, passent contre un faux serveur Stripe (`npm run stripe:sim`). **Il ne manque que vos clés.**
 
 ### 1.1 Créer et activer le compte
-1. Créer un compte sur stripe.com, en choisissant le pays France.
+1. Créer un compte sur stripe.com, en choisissant le pays **Belgique**.
 2. Dans le tableau de bord, compléter **« Activer les paiements »** :
-   - type d'entreprise (entreprise individuelle et SIRET pour une micro-entreprise) ;
+   - type d'entreprise (« entreprise individuelle » pour un indépendant personne physique, avec le numéro d'entreprise BCE) ;
    - identité ;
    - description de l'activité (« abonnement à un jeu en ligne ») et URL du site ;
    - **IBAN du compte qui recevra les virements**.
@@ -123,7 +147,7 @@ Google valide les sites qui ont un **contenu original et utile**, des pages lég
 
 Recommandé : **Vercel Pro + Neon**. L'offre gratuite de Vercel est interdite en usage commercial, voir 06.
 
-1. **Domaine** : acheter `cinquain.fr` ou `.com` (environ 10 €/an, chez OVH, Gandi ou un autre registraire). Vérifier d'abord que le nom est libre sur le site de l'INPI.
+1. **Domaine** : acheter `cinquain.be`, `.app` ou `.com` (environ 10 à 20 €/an, chez OVH, Combell, Gandi ou un autre registraire). Vérifier d'abord que le nom est libre comme marque dans le registre Benelux de l'OBPI (boip.int) et dans TMview.
 2. **Base de données** : créer un projet sur neon.tech et copier l'URL de connexion **poolée**, qui donne `DATABASE_URL`. Le site a été testé sur un vrai PostgreSQL 16 : 54/54 contrôles passent.
 3. **Vercel** :
    - *Add New → Project* ;
@@ -138,7 +162,7 @@ Recommandé : **Vercel Pro + Neon**. L'offre gratuite de Vercel est interdite en
 | `DATABASE_URL` | URL Neon |
 | `NEXT_PUBLIC_SITE_URL` | `https://votre-domaine` |
 | `NEXT_PUBLIC_EPOCH` | date de l'édition n°1, par exemple le jour de l'ouverture publique |
-| `NEXT_PUBLIC_PUBLISHER`, `…_ADDRESS`, `…_DIRECTOR`, `NEXT_PUBLIC_HOST_INFO`, `NEXT_PUBLIC_CONTACT_EMAIL` | mentions légales |
+| `NEXT_PUBLIC_PUBLISHER`, `…_ADDRESS`, `…_BCE`, `NEXT_PUBLIC_HOST_INFO`, `NEXT_PUBLIC_CONTACT_EMAIL` | informations légales (doc 12) |
 | `RESEND_API_KEY`, `MAIL_FROM` | e-mails de mot de passe oublié (voir 06) |
 | `STRIPE_SECRET_KEY`, `STRIPE_PRICE_ID`, `STRIPE_WEBHOOK_SECRET` | étape 1 |
 | `NEXT_PUBLIC_ADSENSE_*` | étape 2 (plus tard) |
@@ -160,7 +184,7 @@ Recommandé : **Vercel Pro + Neon**. L'offre gratuite de Vercel est interdite en
 
 ## Étape 4 — Checklist « ouverture au public »
 
-- [ ] Micro-entreprise déclarée, mentions légales et CGV complétées (mention TVA)
+- [ ] Inscription BCE, TVA et caisse d'assurances sociales faites ; informations de l'éditeur et CGV complétées (mention TVA)
 - [ ] Domaine branché, HTTPS actif, `/api/health` au vert, surveillance en place
 - [ ] Stripe en **live** : un vrai paiement fait puis remboursé, webhook à 200, `BILLING_DEMO` absent
 - [ ] « Mot de passe oublié » testé avec une vraie adresse (Resend)

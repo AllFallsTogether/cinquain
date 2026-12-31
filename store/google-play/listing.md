@@ -49,7 +49,7 @@ RESPECTUEUX
 
 Hors ligne ? L'appli vous le dit clairement et reprend dès que la connexion revient.
 
-Cinquain est un jeu indépendant, conçu en France.
+Cinquain est un jeu indépendant, conçu en Belgique.
 
 **Catégorie** : Jeux → Réflexion (ou Culture générale)
 **Tags suggérés** : réflexion, culture générale, jeu quotidien, géographie, mémoire
@@ -96,6 +96,6 @@ RESPECTFUL
 
 Offline? The app tells you clearly and picks up as soon as you're back online.
 
-Cinquain is an independent game, made in France.
+Cinquain is an independent game, made in Belgium.
 
 **Category**: Games → Puzzle (or Trivia)

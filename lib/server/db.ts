@@ -119,6 +119,20 @@ create table if not exists bank_items (
   active boolean not null default true,
   created_at timestamptz not null default now()
 );
+-- Rétractations reçues par la fonction en ligne (Code de droit économique, art. VI.61/2) : preuve de la
+-- déclaration et de sa date. Pas de clé étrangère : la trace doit survivre à la suppression du profil.
+create table if not exists withdrawals (
+  id text primary key,
+  player_id text,
+  name text not null,
+  email text not null,
+  contract text not null,
+  status text not null,
+  refund_cents int,
+  note text,
+  created_at timestamptz not null default now()
+);
+create index if not exists withdrawals_created_idx on withdrawals (created_at desc);
 `;
 
 let driverPromise: Promise<Driver> | null = null;

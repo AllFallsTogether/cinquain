@@ -22,7 +22,7 @@ Services utilisés (offres gratuites suffisantes au départ) : **GitHub** (code)
 But : un site en ligne, sur une vraie base, **invisible du public**, avec un paiement en **mode test** (aucun argent réel).
 
 ### 1.1 Base de données
-1. Neon → *New project* « cinquain », région **Frankfurt (eu-central-1)** (proche de la France, RGPD).
+1. Neon → *New project* « cinquain », région **Frankfurt (eu-central-1)** (proche de la Belgique, RGPD).
 2. Créez une **branche** `staging` (Neon → *Branches*) : elle aura sa propre URL. La branche `main` servira à la production.
 3. Copiez l'URL de connexion **poolée** (*Pooled connection*) de la branche `staging`.
 
@@ -91,10 +91,10 @@ But : un site en ligne, sur une vraie base, **invisible du public**, avec un pai
 
 | ☐ | Action |
 |---|---|
-| ☐ | **Domaine** acheté (vérifier la marque « Cinquain » sur la base INPI/EUIPO et la disponibilité des pseudos @cinquain sur TikTok, Instagram et X) |
-| ☐ | **Statut juridique** : micro-entreprise ou société pour encaisser les abonnements (obligatoire pour Stripe en live), numéro SIRET |
-| ☐ | **Mentions légales** : `NEXT_PUBLIC_PUBLISHER`, `…_ADDRESS`, `…_DIRECTOR`, `NEXT_PUBLIC_HOST_INFO` (Vercel Inc., adresse à recopier depuis vercel.com/legal) |
-| ☐ | **CGV** (`/cgv`) relues ; un médiateur de la consommation désigné (obligatoire pour la vente en ligne aux particuliers) |
+| ☐ | **Domaine** acheté (vérifier la marque « Cinquain » dans les registres Benelux (boip.int) et européen (TMview, EUIPO) et la disponibilité des pseudos @cinquain sur TikTok, Instagram et X) |
+| ☐ | **Statut** : indépendant (principal ou complémentaire) ou société, pour encaisser les abonnements (obligatoire pour Stripe en live) : numéro d'entreprise BCE, TVA, caisse d'assurances sociales (doc 11, étape 0) |
+| ☐ | **Mentions légales** : `NEXT_PUBLIC_PUBLISHER`, `…_ADDRESS`, `…_BCE`, `NEXT_PUBLIC_HOST_INFO` (Vercel Inc., adresse à recopier depuis vercel.com/legal) |
+| ☐ | **CGV** (`/cgv`) relues ; fonction « Se rétracter du contrat ici » testée (`/retractation`) ; e-mails Resend actifs (l'accusé de réception de rétractation est obligatoire) |
 | ☐ | **Stripe live** : compte activé (identité, IBAN), produit et prix recréés en mode live, webhook live, portail client live |
 | ☐ | **Publicité** : seulement si vous activez AdSense, avec une CMP certifiée. Sinon, laissez l'encart Premium « maison » (recommandé au lancement : un site sans pub tierce est plus agréable) |
 | ☐ | **Adresse de contact** fonctionnelle (`NEXT_PUBLIC_CONTACT_EMAIL`) |
@@ -198,12 +198,12 @@ Rythme : **1 vidéo par jour** au minimum, à heure fixe. Testez 12 h 30 et 19 h
 
 ### Publicité payante (facultatif, après 4 semaines)
 - Ne payez **que pour pousser une vidéo qui marche déjà** (Spark Ads : promotion d'un post existant).
-- Test : 5–10 €/jour pendant 7 jours sur la meilleure vidéo, ciblage France 18–45 ans, centres d'intérêt jeux et quiz.
+- Test : 5–10 €/jour pendant 7 jours sur la meilleure vidéo, ciblage Belgique et France 18–45 ans, centres d'intérêt jeux et quiz.
 - Mesure : coût par visite et, surtout, **combien reviennent le lendemain**. Une visite sans retour ne vaut rien pour un jeu quotidien.
 
 ### Relais hors TikTok (même contenu, coût nul)
 - **Instagram Reels** et **YouTube Shorts** : reposter les mêmes vidéos, sans filigrane TikTok (exportez l'original).
-- **Reddit** : r/france (sobre, une fois), puis r/WebGames et r/dailygames pour l'anglais. Présentez-vous en créateur, demandez des retours.
+- **Reddit** : r/belgium et r/belgique, puis r/france (sobre, une fois chacun), puis r/WebGames et r/dailygames pour l'anglais. Présentez-vous en créateur, demandez des retours.
 - **Le partage du site lui-même** : chaque résultat partagé (grille d'emojis + lien) est une publicité gratuite. Encouragez-le dans les vidéos (« partage ta grille »).
 
 ### Indicateurs à suivre chaque semaine

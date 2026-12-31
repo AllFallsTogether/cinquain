@@ -7,26 +7,32 @@ export const PREMIUM_PRICE = { en: "€2.99 / month", fr: "2,99 € / mois" };
 export const FREE_ARCHIVE_DAYS = 7;
 
 /**
- * Informations légales de l'éditeur, lues dans les variables d'environnement
+ * Informations légales de l'éditeur (entreprise belge), lues dans les variables d'environnement
  * (voir .env.example et docs/12). Tant qu'une valeur manque, la page l'indique
  * clairement par « [à compléter] » : ne mettez pas le site en ligne publiquement avant.
+ * Base : Code de droit économique, art. III.17 (numéro d'entreprise), VI.45 et XII.6 (informations
+ * à fournir en ligne : identité, adresse géographique, e-mail, numéro d'entreprise, TVA).
  */
 const env = (k: string) => (process.env[k] || "").trim();
 export const LEGAL = {
-  publisher: env("NEXT_PUBLIC_PUBLISHER"),            // ex. « Camille Martin, entrepreneur individuel » ou « Studio X SAS »
-  status: env("NEXT_PUBLIC_PUBLISHER_STATUS"),        // ex. « Entrepreneur individuel (micro-entreprise) »
-  address: env("NEXT_PUBLIC_PUBLISHER_ADDRESS"),
-  siret: env("NEXT_PUBLIC_PUBLISHER_SIRET"),
-  rcs: env("NEXT_PUBLIC_PUBLISHER_RCS"),              // société : « RCS Paris 123 456 789 », capital
-  vat: env("NEXT_PUBLIC_PUBLISHER_VAT"),              // vide = franchise en base de TVA
-  director: env("NEXT_PUBLIC_PUBLISHER_DIRECTOR"),
+  publisher: env("NEXT_PUBLIC_PUBLISHER"),            // ex. « Camille Martin » (personne physique) ou « Studio X SRL »
+  status: env("NEXT_PUBLIC_PUBLISHER_STATUS"),        // ex. « Indépendant (personne physique) » ou « SRL, siège social à … »
+  address: env("NEXT_PUBLIC_PUBLISHER_ADDRESS"),      // adresse géographique (pas une simple boîte postale)
+  /** Numéro d'entreprise BCE, 10 chiffres : « 0123.456.789 ». */
+  enterprise: env("NEXT_PUBLIC_PUBLISHER_BCE"),
+  rpm: env("NEXT_PUBLIC_PUBLISHER_RPM"),              // société : « RPM Bruxelles, division francophone »
+  vat: env("NEXT_PUBLIC_PUBLISHER_VAT"),              // « BE0123456789 » ; vide = régime de franchise des petites entreprises
   phone: env("NEXT_PUBLIC_PUBLISHER_PHONE"),
   host: env("NEXT_PUBLIC_HOST_INFO") || "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA — vercel.com",
-  mediator: env("NEXT_PUBLIC_MEDIATOR_NAME"),         // médiateur de la consommation (obligatoire en France)
-  mediatorUrl: env("NEXT_PUBLIC_MEDIATOR_URL"),
-  /** Âge minimum pour créer un compte sans accord parental (art. 45 loi Informatique et Libertés). */
-  minAge: 15,
+  /** Règlement extrajudiciaire des litiges de consommation (Code de droit économique, livre XVI). */
+  mediator: env("NEXT_PUBLIC_MEDIATOR_NAME") || "Service de médiation pour le consommateur",
+  mediatorUrl: env("NEXT_PUBLIC_MEDIATOR_URL") || "https://mediationconsommateur.be",
+  /**
+   * Âge à partir duquel une personne peut créer un compte sans accord parental : 13 ans en Belgique
+   * (art. 7 de la loi du 30 juillet 2018). Un pays plus exigeant s'applique à ses résidents (CGU, art. 2).
+   */
+  minAge: 13,
   /** Version des CGU/CGV, enregistrée avec l'acceptation. */
-  termsVersion: "2026-12-25",
+  termsVersion: "2027-01-01",
 };
-export const legalComplete = () => !!(LEGAL.publisher && LEGAL.address && LEGAL.director && (LEGAL.siret || LEGAL.rcs) && LEGAL.mediator);
+export const legalComplete = () => !!(LEGAL.publisher && LEGAL.address && LEGAL.enterprise);

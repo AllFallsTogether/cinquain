@@ -26,8 +26,8 @@ Certaines techniques « très addictives » relèvent des **dark patterns**. Ell
 
 | Refusé | Pourquoi |
 |---|---|
-| Fausse rareté / faux compte à rebours sur l'offre (« plus que 2 h ! ») | Pratique commerciale trompeuse (directive 2005/29/CE, Code de la consommation) |
-| Culpabilisation (*confirmshaming* : « Non merci, je préfère perdre ma série ») | Listé comme dark pattern par la CNIL et la Commission européenne ; règlement DSA, art. 25 |
+| Fausse rareté / faux compte à rebours sur l'offre (« plus que 2 h ! ») | Pratique commerciale trompeuse (directive 2005/29/CE, Code de droit économique belge, art. VI.93 et suivants) |
+| Culpabilisation (*confirmshaming* : « Non merci, je préfère perdre ma série ») | Listé comme dark pattern par le Comité européen de la protection des données et la Commission européenne ; règlement DSA, art. 25 |
 | Résiliation difficile | La loi française impose une résiliation en ligne « en trois clics » (depuis juin 2023). Chez nous : **un clic** depuis /premium |
 | Avantage payant au classement (*pay-to-win*) | Les jeux bonus Premium ne comptent pas au classement principal |
 | Défilement infini, jeu illimité | Le rituel se termine après 5 jeux : c'est ce qui le rend désirable demain |

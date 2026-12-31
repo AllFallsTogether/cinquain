@@ -120,7 +120,7 @@ Toutes deux sous licence SIL Open Font License : utilisables librement en vidéo
 
 ## 10. Protection de la marque (à faire avant la promotion)
 
-1. **Recherche d'antériorité** sur [data.inpi.fr](https://data.inpi.fr) et [TMview](https://www.tmdn.org/tmview) pour « Cinquain » en classes 9 (logiciels, applications), 41 (divertissement, jeux en ligne) et 35 (publicité).
-2. **Dépôt INPI** en ligne (environ 190 € pour une classe, +40 € par classe supplémentaire) ; extension européenne (EUIPO) si le trafic international décolle.
-3. **Noms de domaine** : la version principale (`.app`, `.fr` ou `.com` selon la disponibilité) et les variantes courantes, redirigées vers le site.
+1. **Recherche d'antériorité** dans le registre Benelux ([boip.int](https://www.boip.int)) et sur [TMview](https://www.tmdn.org/tmview) pour « Cinquain » en classes 9 (logiciels, applications), 41 (divertissement, jeux en ligne) et 35 (publicité).
+2. **Dépôt Benelux** en ligne auprès de l'OBPI (protège la Belgique, les Pays-Bas et le Luxembourg), ou directement une **marque de l'Union européenne** (EUIPO) pour couvrir la France et toute l'UE. Vérifiez les tarifs actuels sur chaque site avant de déposer.
+3. **Noms de domaine** : la version principale (`.app`, `.be` ou `.com` selon la disponibilité, avec `.fr` en redirection) et les variantes courantes, redirigées vers le site.
 4. **Logo** : déposé avec la marque (dépôt semi-figuratif) une fois la charte figée.

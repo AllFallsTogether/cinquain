@@ -1,6 +1,19 @@
 /** Journal des nouveautés, affiché sur /nouveautes (le plus récent d'abord). */
 export const CHANGELOG: { date: string; en: { title: string; items: string[] }; fr: { title: string; items: string[] } }[] = [
   {
+    date: "2027-01-01",
+    en: { title: "Belgian terms and a withdrawal button", items: [
+      "Our terms now follow Belgian law, where Cinquain is published: Belgian consumer code, Data Protection Authority, consumer mediation service.",
+      "New “Withdraw from contract here” function: within 14 days of subscribing, Premium is cancelled and the unused part refunded automatically, with an acknowledgement by email.",
+      "Accounts can be created from age 13 (or the higher age set in your country).",
+    ] },
+    fr: { title: "Conditions belges et bouton de rétractation", items: [
+      "Nos conditions suivent désormais le droit belge, pays d'édition de Cinquain : Code de droit économique, Autorité de protection des données, Service de médiation pour le consommateur.",
+      "Nouvelle fonction « Se rétracter du contrat ici » : dans les 14 jours suivant la souscription, Premium est résilié et la période non utilisée remboursée automatiquement, avec un accusé de réception par e-mail.",
+      "Création de compte dès 13 ans (ou l'âge plus élevé fixé dans votre pays).",
+    ] },
+  },
+  {
     date: "2026-12-31",
     en: { title: "More to discover", items: [
       "59 new historical events, 37 new questions for Scale and Duel and 55 new cities: today's games repeat far less often.",

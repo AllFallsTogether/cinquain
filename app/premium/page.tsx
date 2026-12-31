@@ -73,6 +73,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
             </p>
           ) : <>
             <PremiumCta premium={premium} demo={demo} hasAccount={hasAccount} />
+            {premium && <p className="small"><Link href="/retractation" data-testid="withdraw-link">{t("Withdraw from contract here", "Se rétracter du contrat ici")}</Link> <span className="muted">{t("(within 14 days of subscribing, refunded)", "(dans les 14 jours suivant la souscription, avec remboursement)")}</span></p>}
             <p className="tiny muted">{t(`${PREMIUM_PRICE.en}, VAT included. Cancel anytime.`, `${PREMIUM_PRICE.fr} TTC. Résiliable à tout moment.`)} <Link href="/cgv" style={{ color: "inherit" }}>{t("Terms of sale", "CGV")}</Link></p>
           </>}
         </section>

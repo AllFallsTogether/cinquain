@@ -38,8 +38,8 @@ dans l'environnement de construction). Faites l'essai de l'étape 5 avant d'envo
    - *Personnel* : plus simple, mais un compte personnel créé après le 13 novembre 2023 doit faire un
      **test fermé avec au moins 12 testeurs inscrits pendant 14 jours d'affilée** avant de pouvoir publier
      en production ([règle Google](https://support.google.com/googleplay/android-developer/answer/14151465)).
-   - *Organisation* (entreprise, micro-entreprise avec numéro D-U-N-S) : pas d'obligation de test fermé,
-     et le nom de l'éditeur affiché est celui de l'entreprise. Recommandé si la micro-entreprise existe déjà (doc 11).
+   - *Organisation* (société ou entreprise inscrite à la BCE, avec un numéro D-U-N-S) : pas d'obligation de test fermé,
+     et le nom de l'éditeur affiché est celui de l'entreprise. Recommandé si l'entreprise existe déjà (doc 11).
 3. Validez l'identité (pièce d'identité) et, pour une organisation, le D-U-N-S.
 
 ---
@@ -139,8 +139,8 @@ d'autres joueurs), avec signalement et modération. Classement attendu : tout pu
 avec éventuellement la mention « Interaction entre utilisateurs ». Le résultat dépend du questionnaire officiel.
 
 **Public cible** : 13–15, 16–17 et 18 ans et plus. Ne cochez pas « moins de 13 ans » : cela soumettrait
-l'appli au programme Familles (exigences supplémentaires). Les CGU réservent la création de compte aux 15 ans
-et plus (ou plus jeunes avec l'accord d'un parent) ; jouer ne demande aucun compte.
+l'appli au programme Familles (exigences supplémentaires). Les CGU réservent la création de compte aux 13 ans
+et plus (âge belge, art. 7 de la loi du 30 juillet 2018) (ou plus jeunes avec l'accord d'un parent) ; jouer ne demande aucun compte.
 
 **Sécurité des données** (d'après ce que le code collecte réellement) :
 

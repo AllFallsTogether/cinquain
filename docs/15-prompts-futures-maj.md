@@ -127,7 +127,7 @@ Chaque prompt ci-dessous est **prêt à coller** dans un assistant de développe
 
 ## F. Monétisation (toujours facultative et honnête)
 
-**F1.** « Ajoute un abonnement annuel avec une réduction de [X] %, dans Stripe et dans la page Premium. Les CGV et le bouton de résiliation doivent rester conformes (résiliation en 3 clics, article L215-1-1 du Code de la consommation). Teste avec le faux serveur Stripe (`scripts/stripe-sim`). »
+**F1.** « Ajoute un abonnement annuel avec une réduction de [X] %, dans Stripe et dans la page Premium. Les CGV, le bouton de résiliation et la fonction « Se rétracter du contrat ici » doivent rester conformes, et ajoute le **rappel par e-mail au moins 15 jours avant la date limite pour annuler la reconduction** (Code de droit économique belge, art. VI.91, § 1/1, contrats de plus d'un mois). Teste avec le faux serveur Stripe (`scripts/stripe-sim`). »
 
 **F2.** « Ajoute des cartes cadeaux Premium (1, 3 ou 12 mois) achetées en paiement unique, avec un code envoyé par e-mail et une page d'activation. Mets à jour les CGV (pas de droit de rétractation une fois le code utilisé, avec l'accord exprès de l'acheteur). »
 
@@ -193,7 +193,7 @@ Chaque prompt ci-dessous est **prêt à coller** dans un assistant de développe
 
 **J3.** « Ajoute un export des données au format JSON lisible et un historique des consentements (date, version), conformément aux articles 15, 20 et 7 du RGPD. »
 
-**J4.** « Prépare le passage hors du statut de micro-entreprise : TVA (mentions, prix TTC), facturation conforme et, si le seuil est dépassé, conformité complète à l'European Accessibility Act. »
+**J4.** « Prépare la sortie du régime de franchise TVA des petites entreprises (au-delà de 25 000 €/an) : TVA belge et OSS (mentions, prix TTC), facturation conforme et, si le seuil est dépassé, conformité complète à l'European Accessibility Act. »
 
 ---
 

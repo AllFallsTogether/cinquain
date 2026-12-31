@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("Legal notice", "Mentions légales"), alternates: await alts("/mentions-legales") };
 }
 
-/** Mentions obligatoires (art. 6-III de la loi pour la confiance dans l'économie numérique). */
+/** Informations obligatoires d'un site d'entreprise belge (Code de droit économique, art. III.17, VI.45 et XII.6). */
 export default async function Page() {
   const { L } = await getT();
   const fr = L === "fr";
@@ -23,11 +23,11 @@ export default async function Page() {
         {f(LEGAL.publisher, "Name or company name", "Nom ou dénomination sociale")}<br />
         {LEGAL.status && <>{LEGAL.status}<br /></>}
         {f(LEGAL.address, "Address", "Adresse")}<br />
-        {LEGAL.rcs ? <>{LEGAL.rcs}<br /></> : <>SIRET : {f(LEGAL.siret, "SIRET", "SIRET")}<br /></>}
-        {fr ? "TVA : " : "VAT: "}{LEGAL.vat || (fr ? "non applicable, art. 293 B du CGI" : "not applicable, art. 293 B of the French tax code")}<br />
+        {fr ? "Numéro d'entreprise (BCE) : " : "Enterprise number (Belgian CBE): "}{f(LEGAL.enterprise, "Enterprise number", "Numéro d'entreprise")}<br />
+        {LEGAL.rpm && <>{LEGAL.rpm}<br /></>}
+        {fr ? "TVA : " : "VAT: "}{LEGAL.vat || (fr ? "régime particulier de franchise des petites entreprises (TVA non applicable)" : "special small-business exemption scheme (no VAT charged)")}<br />
         {fr ? "Contact : " : "Contact: "}<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>{LEGAL.phone && <> · {LEGAL.phone}</>}
       </p>
-      <p>{fr ? "Directeur ou directrice de la publication : " : "Publication director: "}{f(LEGAL.director, "Name", "Nom")}</p>
       <h2>{fr ? "Hébergement" : "Hosting"}</h2>
       <p>{LEGAL.host}</p>
       <h2>{fr ? "Propriété intellectuelle" : "Intellectual property"}</h2>

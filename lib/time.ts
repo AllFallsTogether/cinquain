@@ -7,11 +7,11 @@ import { intlLocale, type Locale } from "./i18n";
  * - côté serveur, il vient du cookie `cq_tz` (voir lib/server/clock.ts), sinon de EDITION_TZ.
  * EDITION_TZ sert aussi de référence à l'administration.
  */
-export const EDITION_TZ = process.env.NEXT_PUBLIC_EDITION_TZ || "Europe/Paris";
+export const EDITION_TZ = process.env.NEXT_PUBLIC_EDITION_TZ || "Europe/Brussels";
 /** Cookie qui transmet au serveur le fuseau de l'appareil. */
 export const TZ_COOKIE = "cq_tz";
 
-/** Fuseau IANA valide (« Europe/Paris », « America/Montreal »…) ? */
+/** Fuseau IANA valide (« Europe/Brussels », « America/Montreal »…) ? */
 export function validTz(tz: unknown): tz is string {
   if (typeof tz !== "string" || tz.length > 64 || !/^[A-Za-z0-9_+\-/]+$/.test(tz)) return false;
   try { new Intl.DateTimeFormat("en", { timeZone: tz }); return true; } catch { return false; }

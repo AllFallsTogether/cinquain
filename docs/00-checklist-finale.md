@@ -1,30 +1,36 @@
 # 00 — Checklist finale : ce qu'il reste à faire, dans l'ordre
 
-Le code est terminé et vérifié (état au 31 décembre 2026, voir « Vérifications » en bas).
+Le code est terminé et vérifié (état au 1er janvier 2027, voir « Vérifications » en bas).
 Ce qui reste demande **ton identité, tes comptes ou ton argent** : personne d'autre ne peut le faire.
 Coche au fur et à mesure. Chaque étape renvoie au document qui la détaille.
 
-## A. Statut et informations légales (avant toute ouverture publique)
-- [ ] Créer la micro-entreprise (ou la société) et obtenir le SIRET — doc 11, étape 0.
-- [ ] Adhérer à un **médiateur de la consommation** (obligatoire pour vendre Premium en France) — doc 12.
-- [ ] Renseigner sur Vercel : `NEXT_PUBLIC_PUBLISHER`, `NEXT_PUBLIC_PUBLISHER_STATUS`, `NEXT_PUBLIC_PUBLISHER_ADDRESS`,
-      `NEXT_PUBLIC_PUBLISHER_SIRET`, `NEXT_PUBLIC_PUBLISHER_DIRECTOR`, `NEXT_PUBLIC_MEDIATOR_NAME`, `NEXT_PUBLIC_MEDIATOR_URL`,
-      et `NEXT_PUBLIC_PUBLISHER_VAT` seulement si tu n'es pas en franchise de TVA.
+## A. Statut et informations légales en Belgique (avant toute ouverture publique)
+- [ ] T'inscrire comme **indépendant** (à titre principal ou complémentaire) via un guichet d'entreprises :
+      numéro d'entreprise **BCE**, identification **TVA** (régime de franchise si moins de 25 000 €/an),
+      affiliation à une **caisse d'assurances sociales** — doc 11, étape 0.
+- [ ] Faire valider la TVA par un comptable, surtout pour les ventes à des particuliers d'autres pays de l'UE (OSS).
+- [ ] Renseigner sur Vercel : `NEXT_PUBLIC_PUBLISHER`, `NEXT_PUBLIC_PUBLISHER_STATUS`, `NEXT_PUBLIC_PUBLISHER_ADDRESS`
+      (adresse géographique), `NEXT_PUBLIC_PUBLISHER_BCE`, et `NEXT_PUBLIC_PUBLISHER_VAT` seulement si tu factures la TVA — doc 12.
 - [ ] Vérifier qu'aucune page n'affiche plus « [à compléter] » : mentions légales, CGV, confidentialité.
 - [ ] Relire le registre RGPD (`docs/registre-rgpd.md`) et le compléter avec tes coordonnées.
+- [ ] Médiation : rien à souscrire (Service de médiation pour le consommateur indiqué par défaut), mais depuis le
+      1er janvier 2027 tu dois **coopérer** si un client le saisit : réponds vite aux réclamations.
 
 ## B. Mise en ligne du site — doc 06 puis doc 11, étape 3
 - [ ] Base de données Neon (région UE) → `DATABASE_URL`.
 - [ ] Secrets longs et aléatoires : `SEED_SECRET`, `ADMIN_PASSWORD`, `CRON_SECRET` (jamais partagés, jamais dans Git).
 - [ ] Nom de domaine → `NEXT_PUBLIC_SITE_URL` (en `https://`), `NEXT_PUBLIC_CONTACT_EMAIL`.
-- [ ] E-mails de réinitialisation : compte Resend, domaine vérifié → `RESEND_API_KEY`, `MAIL_FROM`.
+- [ ] E-mails : compte Resend, domaine vérifié → `RESEND_API_KEY`, `MAIL_FROM`. **Indispensable avant de vendre Premium** :
+      l'accusé de réception des rétractations est obligatoire (CDE art. VI.61/2).
 - [ ] Après le déploiement : `https://ton-domaine/api/health` répond « ok », et l'édition du jour s'affiche.
 - [ ] Faire un tour complet sur ton téléphone : jouer les 5 jeux, créer un compte, exporter ses données, supprimer le compte.
 
 ## C. Paiements Premium (Stripe) — doc 11, étape 1
 - [ ] Compte Stripe activé (identité, IBAN pour les virements).
 - [ ] Produit Premium 2,99 €/mois → `STRIPE_PRICE_ID` ; `STRIPE_SECRET_KEY` ; webhook → `STRIPE_WEBHOOK_SECRET`.
-- [ ] Un vrai achat test en mode test Stripe, puis une résiliation, avant de passer en mode réel.
+- [ ] Compte Stripe créé avec le pays **Belgique**.
+- [ ] Un vrai achat test en mode test Stripe, puis une rétractation depuis `/retractation` (remboursement visible dans Stripe)
+      et une résiliation, avant de passer en mode réel.
 
 ## D. Publicité (facultatif) — doc 11, étape 2
 - [ ] Compte AdSense validé pour ton domaine, message de consentement (CMP) Google activé pour l'UE.
@@ -68,6 +74,7 @@ Coche au fur et à mesure. Chaque étape renvoie au document qui la détaille.
 | Partie complète dans un vrai navigateur | `node scripts/e2e/play.js` | aucune erreur |
 | Mode application et PWA | `npm run e2e:app` | 24 vérifications, aucune erreur |
 | Performance mobile (4G simulée, processeur ÷ 4) | `node scripts/e2e/perf.js` | LCP < 1,2 s, CLS < 0,03, JS ≈ 160 Ko |
+| Paiement, webhooks et rétractation (faux Stripe + faux Resend) | `npm run stripe:sim` | 41 contrôles |
 | Dépendances | `npm audit --omit=dev` | 0 vulnérabilité |
 | Appli Android | `./gradlew lintRelease bundleRelease` + bundletool | 0 erreur de lint, AAB valide (API 36) |
 

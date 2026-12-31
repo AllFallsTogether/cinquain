@@ -80,7 +80,7 @@ Avec PGlite, une seule instance doit accéder au volume `/data` ; pour plusieurs
 
 - [ ] `SEED_SECRET`, `ADMIN_PASSWORD`, `CRON_SECRET` forts et confidentiels.
 - [ ] `NEXT_PUBLIC_EPOCH` = date de la première édition publique (numérotation N°1).
-- [ ] Mentions légales complétées (éditeur, directeur de publication, hébergeur).
+- [ ] Informations légales complétées (éditeur, adresse, numéro d'entreprise BCE, TVA, hébergeur).
 - [ ] 21 jours d'éditions générés **et relus** dans l'admin.
 - [ ] Vérification du domaine et de la marque « Cinquain ».
 - [ ] `node scripts/integrity-check.mjs https://votre-domaine` au vert.

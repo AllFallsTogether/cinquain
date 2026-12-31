@@ -8,7 +8,7 @@ Dernière vérification complète : **version 3** (11 jeux en rotation, DA édit
 |---|---|---|
 | **Vrai PostgreSQL 16** (comme Neon) | Build de production branché sur Postgres : `integrity-check`, parcours complets, audit | ✅ après correction d'un défaut bloquant (JSON stocké comme chaîne, voir 04) |
 | Contrôles HTTP | `integrity-check` : **54 contrôles**, dont archives (J−2 gratuit, J−10 refusé sans Premium, contenu non servi) et fuseau (édition d'après-demain refusée même depuis UTC+14) | ✅ 54/54 |
-| **Paiement Stripe** | `scripts/stripe-sim.mjs` : faux serveur Stripe et **29 contrôles**. Ils couvrent le compte exigé, l'accord CGV, les paramètres envoyés à Checkout, l'activation au retour de paiement (et son refus pour une session non payée, inconnue ou appartenant à un autre joueur), la signature du webhook (invalide, trop ancienne, mauvais secret), le rejeu, les événements dans le désordre, le renouvellement, l'échec de paiement, le portail et la résiliation à la suppression du profil | ✅ 29/29 |
+| **Paiement Stripe** | `scripts/stripe-sim.mjs` : faux serveur Stripe et **41 contrôles** (faux Resend inclus). Ils couvrent la fonction de rétractation en ligne (déclaration, confirmation, résiliation, remboursement au prorata, accusé de réception, demandes hors délai ou sans profil), le compte exigé, l'accord CGV, les paramètres envoyés à Checkout, l'activation au retour de paiement (et son refus pour une session non payée, inconnue ou appartenant à un autre joueur), la signature du webhook (invalide, trop ancienne, mauvais secret), le rejeu, les événements dans le désordre, le renouvellement, l'échec de paiement, le portail et la résiliation à la suppression du profil | ✅ 29/29 |
 | **Audit de toutes les pages** | `scripts/e2e/audit.js` : 31 pages × 3 configurations (mobile anglais clair, mobile français sombre, bureau sombre). Il vérifie les erreurs console et JS, les requêtes en échec, 52 liens internes, le débordement horizontal, les images sans texte alternatif, la langue, les titres, et l'accessibilité **axe-core** (violations graves) | ✅ aucun problème après corrections : contrastes (boutons de jeu, or, carte Premium, badges verrouillés), attribut ARIA |
 | Bouton invisible en fin de jeu | Le style du gros score (`.big`) s'appliquait aussi au bouton « Suivant » (texte de la couleur du fond). Un contrôle a été ajouté à `play.js` pour chaque jeu | ✅ corrigé |
 | Heure locale | Tests unitaires (fuseaux, UTC+14, délai de grâce) et navigateurs simulés à Kiribati, Los Angeles, Paris et Pago Pago : la date servie correspond toujours à la date locale, et le compte à rebours suit l'heure locale | ✅ |
@@ -53,7 +53,7 @@ Avec l'identifiant AdSense fictif, le script de Google produit des erreurs dans 
 | Notation | cas limites de chaque jeu ; Échelle : stratégie « milieu du curseur » < 0,35 ; Prisme : couleur exacte = 100, couleur au hasard < 0,3 en moyenne | ✅ |
 | Couleur (CIEDE2000) | identité, symétrie, noir/blanc, seuils de la courbe de score | ✅ |
 | Traductions | les contenus (questions Échelle, villes, événements Frise) diffèrent bien entre `en` et `fr` | ✅ |
-| Horloge / changement de jour | minuit Europe/Paris, heure d'été, fenêtre de grâce de 3 h | ✅ (tests unitaires) |
+| Horloge / changement de jour | minuit local (défaut Europe/Brussels), heure d'été, fenêtre de grâce de 3 h | ✅ (tests unitaires) |
 | Contrôles HTTP | `scripts/integrity-check.mjs`, **40 contrôles** : triche (ordre, double envoi, dates futures, images Nuée/Prisme sans démarrage ou 3e affichage), bonus refusés sans Premium (402), **aucun identifiant de joueur dans les classements**, comptes (mot de passe court, mauvais mot de passe, connexion sur un 2e appareil = même progression), amis, admin et cron protégés, pseudos uniques | ✅ 40/40 |
 | Parcours mobile complet (anglais) | Playwright, iPhone 13 : 5 jeux dont Prisme, résultats, partage, classement, stats, archives, profil, paramètres, Premium, bonus verrouillé, page partagée | ✅ sans erreur console |
 | Parcours bureau, thème sombre | `scripts/e2e/premium.js` : thème système sombre, bascule clair/sombre persistante, passage en français, Premium démo, 3 jeux bonus + manche jouée, profil Premium (couleur, bannière, bio) enregistré, stats détaillées déverrouillées, onglets 7 jours et séries, résiliation en un clic, retour en anglais | ✅ 14/14, sans erreur console |
@@ -85,7 +85,7 @@ Avec l'identifiant AdSense fictif, le script de Google produit des erreurs dans 
 
 **Publicité et RGPD**
 - Avant d'activer AdSense dans l'UE : plateforme de consentement (CMP) obligatoire, non fournie.
-- CGV et politique de confidentialité : modèles à faire valider (éditeur, médiateur de la consommation).
+- CGV et politique de confidentialité : rédigées pour le droit belge, à faire relire (informations de l'éditeur à compléter).
 
 **Anti-triche**
 - Analyse automatique d'images ou du son WAV (fréquence de Diapason), calcul de caps ou recherche de dates : impossible à empêcher totalement. Atténuations : vues limitées, masquage des scores parfaits trop rapides, outil admin.

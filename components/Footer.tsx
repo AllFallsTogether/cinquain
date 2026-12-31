@@ -19,6 +19,7 @@ export function Footer() {
           {ADSENSE_CLIENT && !me?.premium && <button className="link-btn" onClick={showConsentChoices}>{t("Privacy choices", "Choix de confidentialité")}</button>}
           <Link href="/cgu">{t("Terms of use", "CGU")}</Link>
           <Link href="/cgv">{t("Terms of sale", "CGV")}</Link>
+          <Link href="/retractation">{t("Withdraw from contract here", "Se rétracter du contrat ici")}</Link>
           <Link href="/accessibilite">{t("Accessibility", "Accessibilité")}</Link>
           <Link href="/supprimer-mon-compte">{t("Delete my account", "Supprimer mon compte")}</Link>
           <Link href="/presse">{t("Press", "Presse")}</Link>

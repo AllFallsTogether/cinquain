@@ -217,7 +217,7 @@ Un argument honnête : Cinquain fait travailler la géographie (caps, latitudes)
 - Défi de classe : jouer l'édition du jour au tableau en 5 minutes.
 
 **Rappels importants**
-- Âge minimum pour créer un compte : 15 ans, ou accord parental. Le jeu sans compte ne collecte que le minimum (voir la [politique de confidentialité](../app/confidentialite/page.tsx)).
+- Âge minimum pour créer un compte : 13 ans (droit belge), ou accord parental. Le jeu sans compte ne collecte que le minimum (voir la [politique de confidentialité](../app/confidentialite/page.tsx)).
 - En classe, privilégier le jeu sans compte.
 
 ---

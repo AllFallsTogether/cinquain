@@ -15,9 +15,9 @@ export default async function Page() {
   const { L } = await getT();
   const fr = L === "fr";
   const mail = <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>;
-  const seller = <><Fill fr={fr} v={LEGAL.publisher} label={fr ? "Nom ou raison sociale" : "Name or company"} />, <Fill fr={fr} v={LEGAL.address} label={fr ? "Adresse" : "Address"} />, {LEGAL.rcs || <>SIRET <Fill fr={fr} v={LEGAL.siret} label="SIRET" /></>}</>;
-  const vat = LEGAL.vat ? (fr ? `TVA incluse (n° ${LEGAL.vat})` : `VAT included (no. ${LEGAL.vat})`) : (fr ? "TVA non applicable, art. 293 B du CGI" : "VAT not applicable, art. 293 B of the French tax code");
-  const mediator = LEGAL.mediator ? <>{LEGAL.mediator}{LEGAL.mediatorUrl && <> — <a href={LEGAL.mediatorUrl} rel="noopener">{LEGAL.mediatorUrl.replace(/^https?:\/\//, "")}</a></>}</> : <Fill fr={fr} v="" label={fr ? "Médiateur de la consommation" : "Consumer mediator"} />;
+  const seller = <><Fill fr={fr} v={LEGAL.publisher} label={fr ? "Nom ou raison sociale" : "Name or company"} />, <Fill fr={fr} v={LEGAL.address} label={fr ? "Adresse" : "Address"} />, {fr ? "numéro d'entreprise " : "enterprise number "}<Fill fr={fr} v={LEGAL.enterprise} label={fr ? "Numéro BCE" : "CBE number"} />{LEGAL.vat && <>, {fr ? "TVA " : "VAT "}{LEGAL.vat}</>}</>;
+  const vat = LEGAL.vat ? (fr ? `TVA incluse (n° ${LEGAL.vat})` : `VAT included (no. ${LEGAL.vat})`) : (fr ? "régime particulier de franchise des petites entreprises, TVA non applicable" : "special small-business exemption scheme, no VAT charged");
+  const mediator = <>{LEGAL.mediator}{LEGAL.mediatorUrl && <> — <a href={LEGAL.mediatorUrl} rel="noopener">{LEGAL.mediatorUrl.replace(/^https?:\/\//, "")}</a></>}</>;
   return (
     <LegalPage fr={fr} updated={formatDateLong(LEGAL.termsVersion, L)} title={fr ? "Conditions générales de vente" : "Terms of sale"}
       lede={fr ? "Abonnement Cinquain Premium. Sans engagement, résiliable en deux clics." : "Cinquain Premium subscription. No commitment, cancel in two clicks."}>
@@ -33,8 +33,8 @@ export default async function Page() {
         <h2>5. Durée, renouvellement et résiliation</h2>
         <p>L'abonnement est conclu pour un mois et se renouvelle tacitement chaque mois. Vous pouvez le résilier à tout moment, sans frais ni justification, depuis la page <Link href="/premium">Premium</Link> → « Résilier ou gérer mon abonnement », ou en nous écrivant. La résiliation prend effet à la fin de la période en cours, déjà payée ; aucune nouvelle échéance n'est prélevée. Supprimer votre profil résilie immédiatement l'abonnement.</p>
         <h2>6. Droit de rétractation</h2>
-        <p>Vous disposez de 14 jours à compter de la souscription pour vous rétracter, sans motif (art. L221-18 du Code de la consommation). Premium étant un contenu numérique fourni immédiatement, vous demandez expressément, en cochant la case prévue, que l'exécution commence avant la fin de ce délai. Conformément à votre demande, si vous vous rétractez dans les 14 jours, nous vous remboursons le montant payé au prorata de la période non utilisée, dans les 14 jours suivant votre demande, par le moyen de paiement initial.</p>
-        <p>Pour vous rétracter, envoyez une déclaration dénuée d'ambiguïté à {mail}, par exemple à l'aide du modèle ci-dessous.</p>
+        <p>Vous disposez de 14 jours à compter de la souscription pour vous rétracter, sans motif (Code de droit économique, art. VI.47). Premium étant un contenu numérique fourni immédiatement, vous demandez expressément, en cochant la case prévue, que l'exécution commence avant la fin de ce délai. La loi permettrait d'exclure la rétractation si vous y renonciez expressément (art. VI.53, 13°) ; nous ne vous le demandons pas : si vous vous rétractez dans les 14 jours, nous vous remboursons le montant payé au prorata de la période non utilisée, dans les 14 jours suivant votre demande, par le moyen de paiement initial.</p>
+        <p>Le plus simple : la fonction <Link href="/retractation"><b>Se rétracter du contrat ici</b></Link>, disponible en permanence (art. VI.61/2). Vous indiquez votre nom, le contrat et l'adresse e-mail où recevoir l'accusé de réception, puis vous confirmez. Vous pouvez aussi envoyer une déclaration dénuée d'ambiguïté à {mail}, par exemple à l'aide du modèle ci-dessous.</p>
         <div className="panel" style={{ padding: "14px 18px", marginTop: 10 }}>
           <p className="small"><b>Formulaire de rétractation</b> (à compléter et renvoyer uniquement si vous souhaitez vous rétracter)</p>
           <p className="small">À l'attention de {LEGAL.publisher || "[éditeur]"}, {LEGAL.address || "[adresse]"}, {CONTACT_EMAIL} :<br />
@@ -43,13 +43,13 @@ export default async function Page() {
           Date : …………… · Signature (uniquement en cas d'envoi sur papier)</p>
         </div>
         <h2>7. Garantie légale de conformité</h2>
-        <p>Vous bénéficiez de la garantie légale de conformité des contenus et services numériques (art. L224-25-1 et suivants du Code de la consommation) pendant toute la durée de l'abonnement. En cas de défaut, écrivez-nous : nous mettons le contenu en conformité ou, à défaut, réduisons le prix ou mettons fin au contrat avec remboursement. Nous n'imposons aucune exigence technique autre qu'un navigateur récent.</p>
+        <p>Vous bénéficiez de la garantie légale de conformité des contenus et services numériques (Code civil, art. 1701/1 et suivants) pendant toute la durée de l'abonnement. En cas de défaut, écrivez-nous : nous mettons le contenu en conformité ou, à défaut, réduisons le prix ou mettons fin au contrat avec remboursement. Nous n'imposons aucune exigence technique autre qu'un navigateur récent.</p>
         <h2>8. Données personnelles</h2>
         <p>Les données nécessaires à l'abonnement sont traitées selon la <Link href="/confidentialite">politique de confidentialité</Link>.</p>
         <h2>9. Réclamations et médiation</h2>
-        <p>Pour toute réclamation, écrivez d'abord à {mail} ; nous répondons sous 7 jours ouvrés. Si le différend persiste, vous pouvez saisir gratuitement le médiateur de la consommation dont nous relevons (art. L612-1 du Code de la consommation), dans un délai d'un an à compter de votre réclamation écrite : {mediator}.</p>
+        <p>Pour toute réclamation, écrivez d'abord à {mail} ; nous répondons sous 7 jours ouvrés. Si le différend persiste, vous pouvez saisir gratuitement le {mediator} (Code de droit économique, livre XVI), qui traite la demande ou la transmet à l'entité de règlement extrajudiciaire compétente. Nous coopérons à toute médiation. Si vous résidez dans un autre pays de l'Union, l'organisme de médiation de votre pays ou le Centre européen des consommateurs peut aussi vous aider (eccbelgium.be).</p>
         <h2>10. Droit applicable</h2>
-        <p>Les présentes sont soumises au droit français, sans vous priver de la protection des règles impératives de votre pays de résidence. À défaut d'accord amiable, le litige peut être porté devant la juridiction compétente, y compris celle de votre domicile.</p>
+        <p>Les présentes sont soumises au droit belge, sans vous priver de la protection des règles impératives de votre pays de résidence. À défaut d'accord amiable, le litige peut être porté devant la juridiction compétente ; en tant que consommateur, vous pouvez toujours agir devant le tribunal de votre domicile.</p>
       </>) : (<>
         <h2>1. Seller</h2>
         <p>{seller}. Contact: {mail}{LEGAL.phone && <>, {LEGAL.phone}</>}. These terms apply to every Cinquain Premium subscription taken out by a consumer.</p>
@@ -62,8 +62,8 @@ export default async function Page() {
         <h2>5. Term, renewal and cancellation</h2>
         <p>The subscription lasts one month and renews automatically each month. Cancel at any time, free and without giving a reason, from the <Link href="/premium">Premium</Link> page → “Cancel or manage my subscription”, or by writing to us. Cancellation takes effect at the end of the current, already paid period; no further payment is taken. Deleting your profile cancels the subscription immediately.</p>
         <h2>6. Right of withdrawal</h2>
-        <p>You have 14 days from subscribing to withdraw without giving a reason. Because Premium is digital content provided immediately, you expressly ask, by ticking the box, for it to start before that period ends. As you asked, if you withdraw within 14 days we refund the amount paid pro rata to the unused period, within 14 days of your request, using the original payment method.</p>
-        <p>To withdraw, send a clear statement to {mail}, for example using this model.</p>
+        <p>You have 14 days from subscribing to withdraw without giving a reason. Because Premium is digital content provided immediately, you expressly ask, by ticking the box, for it to start before that period ends. The law would let us exclude withdrawal if you expressly waived it; we don't ask you to: if you withdraw within 14 days we refund the amount paid pro rata to the unused period, within 14 days of your request, using the original payment method.</p>
+        <p>The easiest way: the <Link href="/retractation"><b>Withdraw from contract here</b></Link> function, always available. You give your name, the contract and the email address for the acknowledgement of receipt, then confirm. You can also send a clear statement to {mail}, for example using this model.</p>
         <div className="panel" style={{ padding: "14px 18px", marginTop: 10 }}>
           <p className="small"><b>Model withdrawal form</b> (complete and return only if you wish to withdraw)</p>
           <p className="small">To {LEGAL.publisher || "[publisher]"}, {LEGAL.address || "[address]"}, {CONTACT_EMAIL}:<br />
@@ -76,9 +76,9 @@ export default async function Page() {
         <h2>8. Personal data</h2>
         <p>Data needed for the subscription is handled as described in the <Link href="/confidentialite">privacy policy</Link>.</p>
         <h2>9. Complaints and mediation</h2>
-        <p>Write first to {mail}; we answer within 7 working days. If the dispute continues, you can refer it free of charge, within one year of your written complaint, to our consumer mediator: {mediator}.</p>
+        <p>Write first to {mail}; we answer within 7 working days. If the dispute continues, you can refer it free of charge to the Belgian consumer mediation service ({mediator}), which handles it or forwards it to the competent out-of-court body. We cooperate with any mediation. If you live elsewhere in the EU, your national body or the European Consumer Centre can also help (eccbelgium.be).</p>
         <h2>10. Governing law</h2>
-        <p>These terms are governed by French law, without depriving you of the mandatory protections of your country of residence. Failing an amicable settlement, the dispute may be brought before the competent court, including that of your home.</p>
+        <p>These terms are governed by Belgian law, without depriving you of the mandatory protections of your country of residence. Failing an amicable settlement, the dispute may be brought before the competent court; as a consumer you can always sue in the courts of your home.</p>
       </>)}
     </LegalPage>
   );

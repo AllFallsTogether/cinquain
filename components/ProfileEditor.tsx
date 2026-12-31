@@ -1,4 +1,5 @@
 "use client";
+import { LEGAL } from "@/lib/site";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -278,7 +279,7 @@ function Account({ email, code }: { email: string | null; code: string | null })
           <form style={{ display: "grid", gap: 12, marginTop: 14, maxWidth: 420 }} onSubmit={(e) => { e.preventDefault(); run(mode, mode === "register" ? { email: mail, password: pw, terms } : { email: mail, password: pw }); }}>
             <div className="field"><label htmlFor="mail">{t("Email", "E-mail")}</label><input id="mail" className="input" type="email" autoComplete="email" value={mail} onChange={(e) => setMail(e.target.value)} required /></div>
             <div className="field"><label htmlFor="pw">{t("Password (8+ characters)", "Mot de passe (8 caractères min.)")}</label><input id="pw" className="input" type="password" autoComplete={mode === "login" ? "current-password" : "new-password"} minLength={8} value={pw} onChange={(e) => setPw(e.target.value)} required /></div>
-            {mode === "register" && <label className="consent"><input type="checkbox" checked={terms} onChange={(e) => setTerms(e.target.checked)} required /><span>{t("I accept the ", "J'accepte les ")}<Link href="/cgu" target="_blank">{t("terms of use", "conditions d'utilisation")}</Link>{t(" and confirm I am 15 or older, or have a parent's consent. ", " et confirme avoir 15 ans ou plus, ou l'accord d'un parent. ")}<Link href="/confidentialite" target="_blank">{t("How we use your data", "Comment nous utilisons vos données")}</Link>.</span></label>}
+            {mode === "register" && <label className="consent"><input type="checkbox" checked={terms} onChange={(e) => setTerms(e.target.checked)} required /><span>{t("I accept the ", "J'accepte les ")}<Link href="/cgu" target="_blank">{t("terms of use", "conditions d'utilisation")}</Link>{t(` and confirm I am ${LEGAL.minAge} or older, or have a parent's consent. `, ` et confirme avoir ${LEGAL.minAge} ans ou plus, ou l'accord d'un parent. `)}<Link href="/confidentialite" target="_blank">{t("How we use your data", "Comment nous utilisons vos données")}</Link>.</span></label>}
             <button className="btn" disabled={busy || (mode === "register" && !terms)}>{mode === "register" ? t("Create my account", "Créer mon compte") : t("Log in", "Se connecter")}</button>
             {mode === "login" && <p className="tiny"><Link href="/reinitialiser">{t("Forgot your password?", "Mot de passe oublié ?")}</Link></p>}
             {mode === "login" && <p className="tiny muted">{t("Logging in replaces the progress of this browser with your account's.", "Se connecter remplace la progression de ce navigateur par celle du compte.")}</p>}

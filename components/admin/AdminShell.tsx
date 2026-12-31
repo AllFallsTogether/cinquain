@@ -40,6 +40,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           <Link href="/admin">Calendrier</Link>
           <Link href="/admin/banque">Banque de contenus</Link>
           <Link href="/admin/signalements">Signalements</Link>
+          <Link href="/admin/retractations">Rétractations</Link>
         </div>
         <button className="link-btn" onClick={async () => { await adminFetch("/api/admin/login", { method: "DELETE" }); location.reload(); }}>Se déconnecter</button>
       </div>

@@ -10,7 +10,7 @@ import { SITE_URL } from "@/lib/site";
 /**
  * Démarre l'abonnement Premium (Stripe Checkout), ou l'active en mode démonstration.
  * Exige l'accord exprès du joueur : acceptation des CGV et demande d'exécution immédiate
- * (Code de la consommation, rétractation), conservé dans les métadonnées de l'abonnement Stripe.
+ * (Code de droit économique, art. VI.53, 13° : rétractation), conservé dans les métadonnées de l'abonnement Stripe.
  */
 export async function POST(req: Request) {
   return handle(async () => {

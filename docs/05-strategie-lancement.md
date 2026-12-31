@@ -11,7 +11,7 @@
 
 | | |
 |---|---|
-| **Nom** | Cinquain. Court, francophone, cultivé, mémorable, raconte le concept (cinq vers ↔ cinq défis). *À faire avant le lancement : vérifier la disponibilité de `cinquain.fr` / `.com` et l'absence de marque déposée (INPI, EUIPO) en classes 9, 28 et 41.* |
+| **Nom** | Cinquain. Court, francophone, cultivé, mémorable, raconte le concept (cinq vers ↔ cinq défis). *À faire avant le lancement : vérifier la disponibilité de `cinquain.app` / `.be` / `.com` et l'absence de marque déposée (Benelux OBPI, EUIPO) en classes 9, 28 et 41.* |
 | **Promesse** | « Cinq défis par jour, les mêmes pour tout le monde. Dix minutes pour apprendre quelque chose. » |
 | **Public cœur** | Francophones de 25 à 50 ans, curieux, joueurs de Wordle/Sutom/Cémantix ou de Draw the Plot, lecteurs de vulgarisation (géographie, histoire, sciences). Pause café, transports, rituel du matin. |
 | **Publics relais** | Enseignants (géographie, histoire, maths), passionnés de cartes, communautés de quiz, couples et familles (comparer les scores au dîner). |
@@ -77,7 +77,7 @@ Tournage : capture d'écran du téléphone + voix off ou texte à l'écran, 10�
 
 | Jour | Format | Exemple de publication |
 |---|---|---|
-| Lundi | **Le piège Boussole** | « Depuis Dubaï, Vancouver est… plein nord. Oui. 🧭 Le jeu du jour : cinquain.fr » |
+| Lundi | **Le piège Boussole** | « Depuis Dubaï, Vancouver est… plein nord. Oui. 🧭 Le jeu du jour : cinquain.app » |
 | Mardi | **2 secondes** (Nuée) | « Combien de points orange ? Réponse demain. » |
 | Mercredi | **Frise impossible** | « Mammouths ou pyramides : qui était là en premier ? (les deux en même temps) » |
 | Jeudi | **Ordre de grandeur** | « Il y a ≈ 20 millions de milliards de fourmis sur Terre. Vous aviez dit combien ? » |

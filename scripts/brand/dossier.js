@@ -119,7 +119,7 @@ function html() {
     <tr><td>3. La confiance</td><td>juridique, données personnelles, DSA, sécurité, accessibilité</td></tr>
     <tr><td>4. La campagne</td><td>8 semaines de lancement sans budget média, vidéos fournies</td></tr>
     <tr><td>5. La suite</td><td>feuille de route, check-list avant la mise en ligne, limites connues</td></tr></table>
-    <div class="warn"><p style="margin:0"><b>Principe directeur.</b> Ce dossier ne décrit que ce qui est implémenté et testé. Ce qui reste à faire (identité de l'éditeur, médiateur, relecture juridique, tests avec lecteurs d'écran, vrais paiements) est indiqué comme tel en dernière page.</p></div>`)}
+    <div class="warn"><p style="margin:0"><b>Principe directeur.</b> Ce dossier ne décrit que ce qui est implémenté et testé. Ce qui reste à faire (identité de l'éditeur, numéro d'entreprise, relecture juridique, tests avec lecteurs d'écran, vrais paiements) est indiqué comme tel en dernière page.</p></div>`)}
 
   ${page(`${h('1 · La marque', 'Le rendez-vous quotidien de <em>l’esprit curieux</em>')}
     <p>Un <i>cinquain</i> est un poème de cinq vers (2, 4, 6, 8 et 2 syllabes). Le jeu reprend cette forme : cinq défis qui composent « le poème du jour ». Le nom est court, se prononce en français comme en anglais, et porte une histoire qui se raconte en dix secondes.</p>
@@ -191,9 +191,9 @@ function html() {
   ${page(`${h('3 · La confiance', 'Juridique, données, sécurité, <em>accessibilité</em>')}
     <div class="grid2">
     <div><h3>Mentions et contrats</h3><ul class="ok">
-      <li>Mentions légales (LCEN) : éditeur, directeur de publication, hébergeur, point de contact DSA.</li>
-      <li>CGU : âge minimum de 15 ans (ou accord parental), règles de conduite, modération, recours.</li>
-      <li>CGV : prix TTC, droit de rétractation avec formulaire type, garantie légale de conformité, bouton « Résilier ou gérer mon abonnement », médiateur de la consommation.</li>
+      <li>Informations légales (Code de droit économique belge, art. III.17, VI.45, XII.6) : éditeur, numéro d'entreprise, TVA, hébergeur, point de contact DSA.</li>
+      <li>CGU : âge minimum de 13 ans (droit belge) (ou accord parental), règles de conduite, modération, recours.</li>
+      <li>CGV : prix TTC, droit de rétractation avec formulaire type, garantie légale de conformité, bouton « Résilier ou gérer mon abonnement », fonction « Se rétracter du contrat ici » avec accusé de réception, Service de médiation pour le consommateur.</li>
       <li>Version des CGU acceptée et horodatée à l'inscription.</li></ul>
     <h3>Données personnelles (RGPD)</h3><ul class="ok">
       <li>Politique de confidentialité : finalités, bases légales, durées, cookies et sous-traitants, en tableaux.</li>
@@ -250,12 +250,12 @@ function html() {
   ${page(`${h('Avant la mise en ligne', 'Check-list et <em>limites connues</em>')}
     <div class="grid2"><div>
     <h3>À faire par l'éditeur</h3><ul class="chk">
-      <li>Créer la structure (micro-entreprise ou société) ; renseigner SIRET, adresse et directeur de publication dans les variables <code>NEXT_PUBLIC_*</code>. Les champs manquants s'affichent en rouge sur les pages légales.</li>
-      <li>Adhérer à un médiateur de la consommation et renseigner son nom et son site.</li>
+      <li>S'inscrire comme indépendant ou créer la société (BCE, TVA, caisse d'assurances sociales) ; renseigner le numéro d'entreprise et l'adresse dans les variables <code>NEXT_PUBLIC_*</code>. Les champs manquants s'affichent en rouge sur les pages légales.</li>
+      <li>Activer l'envoi d'e-mails (Resend) : il porte l'accusé de réception des rétractations.</li>
       <li>Acheter le domaine, puis configurer <code>NEXT_PUBLIC_SITE_URL</code>, l'e-mail de contact et l'e-mail de sécurité.</li>
       <li>Stripe en mode réel : produit Premium, webhook, portail client (docs/11).</li>
       <li>AdSense : validation du site, plateforme de consentement certifiée (docs/11).</li>
-      <li>Déposer la marque à l'INPI (classes 9, 41 et 42), réserver les comptes sociaux.</li>
+      <li>Déposer la marque au Benelux (OBPI) ou dans l'UE (EUIPO), classes 9, 41 et 42 ; réserver les comptes sociaux.</li>
       <li>Faire relire CGU, CGV et politique de confidentialité par un professionnel du droit.</li>
     </ul></div><div>
     <h3>Limites connues (en toute transparence)</h3><ul>
