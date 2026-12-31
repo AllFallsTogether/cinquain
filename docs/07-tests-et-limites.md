@@ -72,7 +72,7 @@ Avec l'identifiant AdSense fictif, le script de Google produit des erreurs dans 
 ## 7.3 Limites connues
 
 **Contenu (priorité n°1)**
-- Banques intégrées : 179 événements (partagés par Frise et Millésime), 94 grandeurs pour Échelle et Duel, 131 villes (partagées par Boussole et Globe). Fenêtres anti-répétition : environ 35 jours pour les événements, 50 pour les grandeurs, 69 pour les villes. Compléter via `/admin/banque` (avec le bloc `en`) pour les allonger encore.
+- Banques intégrées : 195 événements (partagés par Frise et Millésime), 98 grandeurs pour Échelle et Duel, 133 villes (partagées par Boussole et Globe). Fenêtres anti-répétition : environ 39 jours pour les événements, 52 pour les grandeurs, 70 pour les villes. Compléter via `/admin/banque` (avec le bloc `en`) pour les allonger encore.
 - **Traductions anglaises** des contenus rédigées sans relecture native : à faire relire.
 - Faits à revérifier contre leurs sources avant publication.
 

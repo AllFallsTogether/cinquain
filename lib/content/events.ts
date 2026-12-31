@@ -190,6 +190,23 @@ export const EVENTS: HistEvent[] = [
   { id: "cortes", label: "Hernán Cortés débarque au Mexique", year: 1519, theme: "exploration", context: "Deux ans plus tard, Tenochtitlan, capitale aztèque, tombe aux mains des Espagnols." },
   { id: "kepler", label: "Kepler publie ses premières lois du mouvement des planètes", year: 1609, theme: "sciences", context: "Il montre que les planètes tournent sur des ellipses, et non sur des cercles parfaits." },
   { id: "pascaline", label: "Blaise Pascal invente sa machine à calculer, la Pascaline", year: 1642, theme: "techno", context: "Il l'a conçue à 19 ans pour aider son père, collecteur d'impôts." },
+  { id: "vesale", label: "André Vésale publie De humani corporis fabrica", year: 1543, theme: "sciences", context: "Ce médecin bruxellois révolutionne l'anatomie en disséquant lui-même les corps." },
+  { id: "mercator", label: "Gérard Mercator publie sa carte du monde à projection conforme", year: 1569, theme: "exploration", context: "Né en Flandre, il conserve les angles, très utiles aux marins : mais le Groenland y paraît énorme." },
+  { id: "manneken-pis", label: "Jérôme Duquesnoy l'Ancien réalise le Manneken-Pis", year: 1619, theme: "culture", context: "La statue exposée aujourd'hui est une copie ; l'original est conservé au Musée de la Ville de Bruxelles." },
+  { id: "belgique-independance", label: "La Belgique proclame son indépendance", year: 1830, theme: "histoire", context: "La révolution éclate à Bruxelles, au sortir d'une représentation de l'opéra La Muette de Portici." },
+  { id: "leopold-1", label: "Léopold Ier prête serment comme premier roi des Belges", year: 1831, theme: "histoire", context: "Il le fait un 21 juillet, devenu le jour de la fête nationale belge." },
+  { id: "saxophone", label: "Adolphe Sax brevette le saxophone", year: 1846, theme: "techno", context: "Né à Dinant, il dépose son brevet à Paris." },
+  { id: "bakelite", label: "Leo Baekeland invente la bakélite, premier plastique entièrement synthétique", year: 1907, theme: "techno", context: "Ce chimiste né à Gand a fait fortune aux États-Unis." },
+  { id: "solvay", label: "Premier conseil Solvay de physique, à Bruxelles", year: 1911, theme: "sciences", context: "Marie Curie, Albert Einstein et Max Planck y participent." },
+  { id: "lemaitre", label: "Georges Lemaître propose un univers en expansion", year: 1927, theme: "sciences", context: "Ce prêtre et astronome de Louvain pose les bases de ce qu'on appellera le Big Bang." },
+  { id: "trahison-images", label: "Magritte peint « Ceci n'est pas une pipe » (La Trahison des images)", year: 1929, theme: "culture", context: "Le tableau rappelle qu'une image n'est pas l'objet qu'elle représente." },
+  { id: "vote-femmes-be", label: "Les femmes belges obtiennent le droit de vote aux élections législatives", year: 1948, theme: "societe", context: "Elles votaient déjà aux élections communales depuis 1921." },
+  { id: "atomium", label: "Inauguration de l'Atomium, à Bruxelles", year: 1958, theme: "techno", context: "Construit pour l'Exposition universelle, il représente un cristal de fer agrandi 165 milliards de fois." },
+  { id: "schtroumpfs", label: "Première apparition des Schtroumpfs", year: 1958, theme: "culture", context: "Peyo les fait naître dans une aventure de Johan et Pirlouit, publiée dans le journal Spirou." },
+  { id: "merckx", label: "Eddy Merckx remporte son premier Tour de France", year: 1969, theme: "societe", context: "Il gagne la même année le classement général, celui par points et celui de la montagne." },
+  { id: "frimout", label: "Dirk Frimout devient le premier Belge dans l'espace", year: 1992, theme: "exploration", context: "Il vole à bord de la navette spatiale Atlantis." },
+  { id: "belgique-federale", label: "La Belgique devient un État fédéral", year: 1993, theme: "histoire", context: "La Constitution reconnaît désormais les communautés et les régions." },
+  { id: "grand-place", label: "La Grand-Place de Bruxelles entre au patrimoine mondial de l'UNESCO", year: 1998, theme: "culture", context: "Victor Hugo la décrivait comme « une merveille »." },
 ];
 
 export function formatYear(e: Pick<HistEvent, "year" | "approx">, L: "en" | "fr" = "fr") {

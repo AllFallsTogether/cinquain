@@ -115,6 +115,8 @@ Chaque prompt ci-dessous est **prêt à coller** dans un assistant de développe
 
 ## E. Langues et international
 
+**E0 — néerlandais (priorité belge).** « Ajoute le néerlandais (`nl`) : la moitié de la Belgique le parle. Remplace l'aide `t(en, fr)` par un dictionnaire par langue (`lib/i18n/{en,fr,nl}.ts`) avec repli sur l'anglais, ajoute `?lang=nl`, le cookie, hreflang `nl-BE`, le sitemap, le manifeste et la fiche Google Play en néerlandais. Traduis les 11 jeux, les banques de contenus (noms de villes : Antwerpen, Gent, Luik…) et les pages juridiques, avec la mention de la version qui fait foi. Vérifie les débordements à 320 px et relance tous les tests e2e dans les trois langues. »
+
 **E1.** « Ajoute l'espagnol (`es`) : sélecteur de langue, `?lang=es`, hreflang, sitemap, traductions des 11 jeux et des pages légales (avec la mention "seule la version française fait foi"). Génère les noms de villes en espagnol. »
 
 **E2.** « Ajoute l'allemand (`de`) sur le même modèle, puis vérifie les débordements de texte à 320 px (les mots allemands sont longs). »
@@ -192,6 +194,8 @@ Chaque prompt ci-dessous est **prêt à coller** dans un assistant de développe
 **J2.** « Ajoute la ré-acceptation des CGU : quand `LEGAL.termsVersion` change, les comptes voient une bannière non bloquante pendant 30 jours, puis une acceptation obligatoire à la connexion. »
 
 **J3.** « Ajoute un export des données au format JSON lisible et un historique des consentements (date, version), conformément aux articles 15, 20 et 7 du RGPD. »
+
+**J0.** « Vérifie les textes belges cités dans les pages juridiques (Code de droit économique VI.45, VI.47, VI.53, VI.61/2, VI.91, XII.6, livre XVI ; Code civil 1701/1 ; loi du 30 juillet 2018 ; loi du 13 juin 2005) contre leur version consolidée sur ejustice.just.fgov.be, et corrige les numéros d'articles ou les règles qui ont changé. »
 
 **J4.** « Prépare la sortie du régime de franchise TVA des petites entreprises (au-delà de 25 000 €/an) : TVA belge et OSS (mentions, prix TTC), facturation conforme et, si le seuil est dépassé, conformité complète à l'European Accessibility Act. »
 

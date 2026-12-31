@@ -6,11 +6,13 @@ export const CHANGELOG: { date: string; en: { title: string; items: string[] }; 
       "Our terms now follow Belgian law, where Cinquain is published: Belgian consumer code, Data Protection Authority, consumer mediation service.",
       "New “Withdraw from contract here” function: within 14 days of subscribing, Premium is cancelled and the unused part refunded automatically, with an acknowledgement by email.",
       "Accounts can be created from age 13 (or the higher age set in your country).",
+      "17 new events, 5 new questions and 3 new cities from Belgium: Atomium, Merckx, Lemaître, Magritte, the Smurfs…",
     ] },
     fr: { title: "Conditions belges et bouton de rétractation", items: [
       "Nos conditions suivent désormais le droit belge, pays d'édition de Cinquain : Code de droit économique, Autorité de protection des données, Service de médiation pour le consommateur.",
       "Nouvelle fonction « Se rétracter du contrat ici » : dans les 14 jours suivant la souscription, Premium est résilié et la période non utilisée remboursée automatiquement, avec un accusé de réception par e-mail.",
       "Création de compte dès 13 ans (ou l'âge plus élevé fixé dans votre pays).",
+      "17 nouveaux événements, 5 nouvelles questions et 3 nouvelles villes venus de Belgique : Atomium, Merckx, Lemaître, Magritte, les Schtroumpfs…",
     ] },
   },
   {

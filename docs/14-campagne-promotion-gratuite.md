@@ -169,7 +169,8 @@ Toutes les vidéos suivent le même schéma : **question à l'écran (1 s) → l
 **Reddit** : lire les règles de chaque communauté avant de publier.
 - r/geography, r/MapPorn : le fait Anchorage-Le Caire en image, avec la carte.
 - r/WebGames, r/incremental_games (selon les règles), r/dailygames.
-- r/france, r/Quebec : uniquement là où l'auto-promotion est autorisée (souvent le fil hebdomadaire).
+- **r/belgium** (en anglais) et **r/belgique** en premier : le jeu est belge, c'est un vrai angle (« un jeu quotidien fait en Belgique, avec l'Atomium, Merckx et Lemaître dans les questions »).
+- r/france, r/Quebec, r/Switzerland : uniquement là où l'auto-promotion est autorisée (souvent le fil hebdomadaire).
 
 ---
 
@@ -177,7 +178,7 @@ Toutes les vidéos suivent le même schéma : **question à l'écran (1 s) → l
 
 > **Cinquain, cinq petits jeux par jour pour exercer le sens de l'orientation, l'estimation et la mémoire**
 >
-> *[Ville], le [date].* Cinquain est un nouveau site de jeux quotidiens, gratuit et sans installation. Chaque jour, à minuit dans le fuseau horaire de chaque joueur, une édition de cinq jeux courts est publiée : un par famille (Lieux, Perception, Temps, Grandeurs, Mémoire), choisis parmi onze. On y vise une ville sur une Terre ronde, on estime une nuée de points vue deux secondes, on remet l'Histoire dans l'ordre. Chaque réponse est suivie d'une explication courte.
+> *[Ville], le [date].* Cinquain est un nouveau site de jeux quotidiens conçu en Belgique, gratuit et sans installation. Chaque jour, à minuit dans le fuseau horaire de chaque joueur, une édition de cinq jeux courts est publiée : un par famille (Lieux, Perception, Temps, Grandeurs, Mémoire), choisis parmi onze. On y vise une ville sur une Terre ronde, on estime une nuée de points vue deux secondes, on remet l'Histoire dans l'ordre. Chaque réponse est suivie d'une explication courte.
 >
 > « Les cartes plates nous trompent sans qu'on s'en rende compte : d'Anchorage, le plus court chemin vers Le Caire part plein nord », explique [prénom nom], créateur de Cinquain. « Le jeu montre l'écart entre notre intuition et la réalité, en dix minutes par jour. »
 >
@@ -185,8 +186,10 @@ Toutes les vidéos suivent le même schéma : **question à l'écran (1 s) → l
 >
 > Kit presse : [domaine]/presse — Contact : [e-mail presse]
 
-**À qui l'envoyer**
-- Rubriques « appli/site du jour » des médias tech (Numerama, Frandroid, Presse-citron, Korben).
+**À qui l'envoyer** (la Belgique d'abord : « jeu belge » est un angle que la presse nationale reprend volontiers)
+- Belgique francophone : RTBF (sites et émissions radio de La Première, Tipik), Le Soir, La Libre, DH, Sudinfo, L'Avenir, Moustique, 7sur7, BX1 pour Bruxelles ; et les rubriques locales de ta ville.
+- Belgique néerlandophone, une fois le site traduit (voir doc 15, prompt « néerlandais ») : VRT NWS, De Standaard, HLN, Bruzz.
+- France : rubriques « appli/site du jour » des médias tech (Numerama, Frandroid, Presse-citron, Korben).
 - Newsletters culture générale et géographie, émissions radio « bons plans ».
 - Blogs d'enseignants.
 
@@ -202,7 +205,7 @@ Viser des créateurs de **5 000 à 100 000 abonnés** qui parlent de géographie
 > Bonjour [prénom], j'aime beaucoup [vidéo précise]. J'ai créé Cinquain, cinq mini-jeux quotidiens (dont un où l'on vise une ville sur une Terre ronde : Anchorage → Le Caire part plein nord !). Je pense que ça pourrait plaire à ta communauté. Je peux t'offrir un an de Premium et créer une édition « défi » à ton nom pour un live ou une vidéo. Aucune obligation, et si tu en parles, merci de mentionner la collaboration. Bonne journée ! [prénom]
 
 **Règles**
-- Signaler toute contrepartie : un Premium offert compte comme un avantage en nature, au sens de la loi de 2023.
+- Signaler toute contrepartie : un Premium offert est un avantage en nature. En Belgique, une publicité non signalée est une pratique commerciale déloyale (Code de droit économique) ; suivre aussi les recommandations du Jury d'éthique publicitaire (JEP) sur le marketing d'influence. Pour un créateur établi en France, la loi française de 2023 sur l'influence commerciale s'applique en plus.
 - Ne pas imposer de texte.
 - Remercier publiquement.
 
@@ -211,6 +214,8 @@ Viser des créateurs de **5 000 à 100 000 abonnés** qui parlent de géographie
 ## 9. Écoles, bibliothèques, associations
 
 Un argument honnête : Cinquain fait travailler la géographie (caps, latitudes), les ordres de grandeur, la chronologie et l'estimation. Les explications sont courtes et non moralisatrices.
+
+**En Belgique** : proposer le jeu aux enseignants de géographie, d'histoire et de mathématiques du secondaire (Fédération Wallonie-Bruxelles, plateforme de ressources e-classe), aux bibliothèques publiques et aux « classes ouvertes » des musées scientifiques.
 
 **Kit enseignant (PDF à faire)**
 - Une fiche par famille de jeux, avec un exemple et la notion travaillée (orthodromie, échelle logarithmique, chronologie).

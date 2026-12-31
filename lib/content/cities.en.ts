@@ -75,4 +75,7 @@ export const CITIES_EN: Record<string, [string, string]> = {
   "punta-arenas": ["Punta Arenas", "Chile"],
   "pointe-a-pitre": ["Pointe-à-Pitre", "Guadeloupe"],
   "longyearbyen": ["Longyearbyen", "Svalbard, Norway"],
+  "anvers": ["Antwerp", "Belgium"],
+  "liege": ["Liège", "Belgium"],
+  "gand": ["Ghent", "Belgium"],
 };

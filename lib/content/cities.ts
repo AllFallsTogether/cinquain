@@ -132,4 +132,7 @@ export const CITIES: City[] = [
   { id: "punta-arenas", name: "Punta Arenas", country: "Chili", lat: -53.164, lon: -70.917 },
   { id: "pointe-a-pitre", name: "Pointe-à-Pitre", country: "Guadeloupe", lat: 16.241, lon: -61.533 },
   { id: "longyearbyen", name: "Longyearbyen", country: "Svalbard, Norvège", lat: 78.223, lon: 15.627 },
+  { id: "anvers", name: "Anvers", country: "Belgique", lat: 51.219, lon: 4.402 },
+  { id: "liege", name: "Liège", country: "Belgique", lat: 50.633, lon: 5.567 },
+  { id: "gand", name: "Gand", country: "Belgique", lat: 51.054, lon: 3.717 },
 ];

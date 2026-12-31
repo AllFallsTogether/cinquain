@@ -54,8 +54,8 @@ Coche au fur et à mesure. Chaque étape renvoie au document qui la détaille.
 
 ## G. Les mois suivants
 - [ ] Ajouter des contenus depuis `/admin/banque` (événements, grandeurs, villes) : plus la banque est grande,
-      plus les répétitions s'espacent. État actuel : 179 événements, 94 grandeurs, 131 villes (répétitions
-      espacées d'environ 35, 50 et 69 jours).
+      plus les répétitions s'espacent. État actuel : 195 événements, 98 grandeurs, 133 villes (répétitions
+      espacées d'environ 39, 52 et 70 jours).
 - [ ] Choisir les prochaines mises à jour dans la banque de prompts (doc 15).
 - [ ] Une fois par an : relever la version Android cible (doc 16, section 9).
 

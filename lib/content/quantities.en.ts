@@ -93,4 +93,9 @@ export const QUANTITIES_EN: Record<string, [string, string, string, string?]> = 
   "mots-robert": ["How many words are in a standard French desk dictionary such as Le Petit Robert?", "words", "About 60,000 words; a person uses a few thousand regularly.", "Le Robert"],
   "terrain-foot": ["How long is a football pitch of the size recommended for top matches?", "metres", "The laws allow 90 to 120 m, but 105 × 68 m is the norm for international games.", "FIFA"],
   "colisee-places": ["How many spectators could the Roman Colosseum hold?", "spectators", "Thanks to 80 entrances, it could empty in a few minutes.", "Colosseum Archaeological Park"],
+  "atomium-h": ["How tall is the Atomium in Brussels?", "metres", "Its nine spheres, each 18 metres across, stand for the atoms of an iron crystal.", "Atomium"],
+  "botrange": ["How high is Signal de Botrange, Belgium's highest point?", "metres", "A 6-metre mound was built on top to reach a symbolic 700 metres.", "Belgian National Geographic Institute"],
+  "beffroi-bruges": ["How many steps lead to the top of the Bruges belfry?", "steps", "The tower is 83 metres tall and houses a carillon of 47 bells.", "Musea Brugge"],
+  "communes-be": ["How many municipalities has Belgium had since 1 January 2025?", "municipalities", "Mergers in Flanders brought the total down from 581 to 565.", "Statbel"],
+  "cote-belge": ["How long is the Belgian coastline?", "km", "A tram, the Kusttram, runs along almost all of it, from De Panne to Knokke.", "Province of West Flanders"],
 };
