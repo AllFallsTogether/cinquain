@@ -56,6 +56,19 @@ const ok = (cond, msg) => { console.log((cond ? '✓ ' : '✗ ') + msg); if (!co
   ok(portal === 403, 'appli : le portail de paiement web est refusé (' + portal + ')');
   await page.goto(BASE + '/supprimer-mon-compte', { waitUntil: 'networkidle' });
   ok(/Supprimer son compte/.test(await page.locator('h1').textContent()), 'page publique de suppression de compte');
+  await page.goto(BASE + '/presse', { waitUntil: 'networkidle' });
+  ok(!/2[,.]99/.test(await page.locator('main').innerText()), 'appli : aucun prix sur la page Presse');
+
+  // 4 bis. l'appli partage les cookies de Chrome : un onglet ordinaire doit repasser en mode web,
+  //        et l'onglet de l'appli doit retrouver le mode appli ensuite
+  const tab = await ctx.newPage();
+  await tab.goto(BASE + '/premium', { waitUntil: 'networkidle' });
+  await tab.waitForFunction(() => /2[,.]99/.test(document.querySelector('main')?.innerText || ''), null, { timeout: 8000 }).catch(() => {});
+  ok(/2[,.]99/.test(await tab.locator('main').innerText()), 'onglet Chrome ordinaire après l’appli : mode web rétabli (prix visible)');
+  await tab.close();
+  await page.goto(BASE + '/premium', { waitUntil: 'networkidle' });
+  await page.waitForFunction(() => !!document.querySelector('[data-testid="premium-app-note"]'), null, { timeout: 8000 }).catch(() => {});
+  ok(await page.getByTestId('premium-app-note').count() === 1, 'onglet de l’appli : mode appli retrouvé');
 
   // 5. retour au web
   await page.goto(BASE + '/premium?source=web', { waitUntil: 'networkidle' });

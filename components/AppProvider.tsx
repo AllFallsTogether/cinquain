@@ -4,6 +4,7 @@ import { MusicDirector } from "./MusicDirector";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Toaster } from "./Toast";
 import { ServiceWorker } from "./ServiceWorker";
+import { AppModeSync } from "./AppModeSync";
 import { useRouter } from "next/navigation";
 import type { GameId } from "@/lib/games/types";
 import { makeT, type Locale, type T } from "@/lib/i18n";
@@ -63,7 +64,7 @@ export function AppProvider({ L, prefs: initialPrefs, me, today: initialToday, s
   const setLang = useCallback(async (next: Locale) => { await save({ lang: next }); router.refresh(); }, [save, router]);
   const setPrefs = useCallback(async (p: Partial<Prefs>) => { const n = { ...prefs, ...p }; setP(n); await save({ prefs: n }); }, [prefs, save]);
   const value = useMemo<Ctx>(() => ({ L, t: makeT(L), prefs, me, platform, today, setToday, setLang, setPrefs, refreshMe: () => router.refresh() }), [L, prefs, me, platform, today, setLang, setPrefs, router]);
-  return <C.Provider value={value}>{children}<Toaster /><ServiceWorker /><MusicDirector enabled={prefs.music && prefs.sound} /></C.Provider>;
+  return <C.Provider value={value}>{children}<Toaster /><ServiceWorker /><AppModeSync platform={platform} /><MusicDirector enabled={prefs.music && prefs.sound} /></C.Provider>;
 }
 export function useApp() {
   const v = useContext(C);

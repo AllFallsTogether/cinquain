@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ game: str
     description: s.intro[L].slice(0, 155),
     keywords: s.keywords[L],
     alternates: await alts(`/jeux/${game}`),
-    openGraph: { title: `${s.title[L]} · ${SITE_NAME}`, description: s.intro[L].slice(0, 155) },
+    openGraph: { type: "website", siteName: SITE_NAME, title: `${s.title[L]} · ${SITE_NAME}`, description: s.intro[L].slice(0, 155), images: [{ url: "/api/og/site", width: 1200, height: 630 }] },
   };
 }
 

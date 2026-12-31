@@ -1,3 +1,4 @@
+import { appPlatform } from "@/lib/server/appmode";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { alts } from "@/lib/i18n/seo";
@@ -29,6 +30,7 @@ const FILES: [string, string, string][] = [
 export default async function Page() {
   const { t, L } = await getT();
   const fr = L === "fr";
+  const inApp = (await appPlatform()) === "android";
   return (
     <div className="col">
       <section className="hero" style={{ paddingBottom: 12 }}>
@@ -44,7 +46,9 @@ export default async function Page() {
           <li>{t("11 original games in 5 families; 5 played each day; about 10 minutes.", "11 jeux originaux en 5 familles ; 5 joués chaque jour ; environ 10 minutes.")}</li>
           <li>{t("A score out of 500 and a poetic title, from “Draft” to “Masterpiece”.", "Un score sur 500 et un titre poétique, de « Brouillon » à « Chef-d'œuvre ».")}</li>
           <li>{t("Free, no sign-up, in English and French, on any browser. Fully playable with a keyboard.", "Gratuit, sans inscription, en français et en anglais, sur tout navigateur. Entièrement jouable au clavier.")}</li>
-          <li>{t("Optional Premium (€2.99/month): no ads, bonus games, full archive. No pay-to-win.", "Premium facultatif (2,99 €/mois) : sans publicité, jeux bonus, archive complète. Aucun avantage payant au classement.")}</li>
+          <li>{inApp
+            ? t("Optional Premium: no ads, bonus games, full archive. No pay-to-win.", "Premium facultatif : sans publicité, jeux bonus, archive complète. Aucun avantage payant au classement.")
+            : t("Optional Premium (€2.99/month): no ads, bonus games, full archive. No pay-to-win.", "Premium facultatif (2,99 €/mois) : sans publicité, jeux bonus, archive complète. Aucun avantage payant au classement.")}</li>
           <li>{t("The logo is the game: five bars for the five lines of a cinquain poem (2-4-6-8-2 syllables); each bar lights up when you finish a game.", "Le logo est le jeu : cinq barres pour les cinq vers d'un cinquain (2-4-6-8-2 syllabes) ; chaque barre s'allume quand vous terminez un jeu.")}</li>
         </ul>
         <h2>{t("The games", "Les jeux")}</h2>

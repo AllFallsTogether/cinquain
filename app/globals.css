@@ -4,6 +4,10 @@
    de jeux, chacune avec sa teinte (désaturée, lisible en clair comme en sombre).
    Une typo de titre sérieuse, des mouvements courts et discrets.
    ========================================================================== */
+/* Polices de secours aux proportions des polices web (calculées par next/font) : le texte ne se
+   remet pas en page quand Fraunces et Instrument Sans arrivent (stabilité visuelle, CLS). */
+@font-face { font-family: "Fraunces Fallback"; src: local("Times New Roman"), local("Times"), local("Liberation Serif"); ascent-override: 76.84%; descent-override: 20.04%; line-gap-override: 0%; size-adjust: 127.27%; }
+@font-face { font-family: "Instrument Fallback"; src: local("Arial"), local("Helvetica"), local("Liberation Sans"), local("Arimo"), local("Roboto"); ascent-override: 93.97%; descent-override: 24.22%; line-gap-override: 0%; size-adjust: 103.22%; }
 :root {
   --paper: #f5f4f0;
   --paper-2: #ebe9e3;
@@ -30,8 +34,8 @@
   --on-boussole: #fff; --on-globe: #fff; --on-nuee: #fff; --on-prisme: #fff; --on-diapason: #fff;
   --on-frise: #17181c; --on-millesime: #fff; --on-echelle: #fff; --on-duel: #fff; --on-mosaique: #fff; --on-echo: #fff;
 
-  --display: "Fraunces Variable", "Iowan Old Style", Georgia, serif;
-  --sans: "Instrument Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Fraunces Variable", "Fraunces Fallback", "Iowan Old Style", Georgia, serif;
+  --sans: "Instrument Sans Variable", "Instrument Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --bw: 1px;
   --r-sm: 8px;

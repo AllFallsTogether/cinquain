@@ -21,7 +21,8 @@
     "store:icons": "node scripts/brand/app-icons.js",
     "store:visuals": "node scripts/brand/play-store.js",
     "store:check": "node scripts/brand/listing-check.js",
-    "android:build": "cd android && ./gradlew bundleRelease"
+    "android:build": "cd android && ./gradlew bundleRelease",
+    "e2e:perf": "node scripts/e2e/perf.js"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.3",

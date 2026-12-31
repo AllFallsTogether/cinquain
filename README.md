@@ -74,6 +74,8 @@ Ajouter un jeu : un module `lib/games/<jeu>.ts` qui implémente `GameModule`, so
 
 ## Documentation
 
+**Commencer ici : [checklist finale](docs/00-checklist-finale.md)**, tout ce qu'il reste à faire pour lancer, dans l'ordre.
+
 1. [Étude concurrentielle et positionnement](docs/01-etude-concurrentielle.md)
 2. [Concept, 13 mécaniques, sélection argumentée des 5 jeux, scores et gamification](docs/02-concept-et-jeux.md)
 3. [Identité visuelle](docs/03-identite-visuelle.md)

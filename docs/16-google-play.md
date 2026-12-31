@@ -24,7 +24,7 @@ chaque mise à jour du site met l'appli à jour, sans republier sur le store.
 | Bannière 1024 × 500 et 12 captures 1080 × 1920 (FR/EN) | `store/google-play/` | Générées par `node scripts/brand/play-store.js` à partir de vraies parties |
 | Textes de la fiche (FR/EN) | `store/google-play/listing.md` | Longueurs vérifiées : `node scripts/brand/listing-check.js` |
 
-Test automatique du mode application : `BASE=http://localhost:3100 npm run e2e:app` (21 vérifications).
+Test automatique du mode application : `BASE=http://localhost:3100 npm run e2e:app` (24 vérifications).
 
 **Non testé ici** : l'appli n'a pas pu être lancée sur un téléphone ou un émulateur (pas de virtualisation
 dans l'environnement de construction). Faites l'essai de l'étape 5 avant d'envoyer l'appli en test.

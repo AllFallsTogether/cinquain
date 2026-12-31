@@ -1,6 +1,19 @@
 /** Journal des nouveautés, affiché sur /nouveautes (le plus récent d'abord). */
 export const CHANGELOG: { date: string; en: { title: string; items: string[] }; fr: { title: string; items: string[] } }[] = [
   {
+    date: "2026-12-31",
+    en: { title: "More to discover", items: [
+      "59 new historical events, 37 new questions for Scale and Duel and 55 new cities: today's games repeat far less often.",
+      "Smoother page loading: text no longer jumps when the fonts arrive.",
+      "The Android app and the website no longer get mixed up when both are open.",
+    ] },
+    fr: { title: "Plus à découvrir", items: [
+      "59 nouveaux événements historiques, 37 nouvelles questions pour Échelle et Duel et 55 nouvelles villes : les jeux du jour se répètent beaucoup moins souvent.",
+      "Chargement plus fluide : le texte ne saute plus à l'arrivée des polices.",
+      "L'application Android et le site ne se mélangent plus quand les deux sont ouverts.",
+    ] },
+  },
+  {
     date: "2026-12-25",
     en: { title: "Open to everyone", items: [
       "Accessibility: every game can now be played with the keyboard alone (including the globe), larger text sizes and an easy-reading mode in Settings, visible focus everywhere, and a public accessibility statement.",

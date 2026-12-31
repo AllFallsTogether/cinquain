@@ -4,6 +4,8 @@
  * l'édition du jour, les scores et les réponses viennent toujours du serveur (équité, pas de triche).
  * Seuls les fichiers statiques versionnés de Next.js (/_next/static, immuables) sont gardés localement. */
 const VERSION = "cq-v1";
+// fichiers statiques gardés au plus : les plus anciens (versions précédentes du site) sont retirés
+const MAX_STATIC = 120;
 const SHELL = ["/offline.html", "/icons/icon-192.png", "/icon.svg"];
 
 self.addEventListener("install", (e) => {
@@ -28,8 +30,14 @@ self.addEventListener("fetch", (e) => {
       const hit = await c.match(req);
       if (hit) return hit;
       const res = await fetch(req);
-      if (res.ok) c.put(req, res.clone());
+      if (res.ok) e.waitUntil(c.put(req, res.clone()).then(() => trim(c)));
       return res;
     }));
   }
 });
+
+// retire les entrées les plus anciennes (ordre d'insertion), sans jamais toucher la page hors ligne
+async function trim(cache) {
+  const keys = (await cache.keys()).filter((r) => new URL(r.url).pathname.startsWith("/_next/static/"));
+  for (const r of keys.slice(0, Math.max(0, keys.length - MAX_STATIC))) await cache.delete(r);
+}
