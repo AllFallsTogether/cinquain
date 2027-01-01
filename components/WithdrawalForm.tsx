@@ -27,8 +27,8 @@ export function WithdrawalForm({ name: n0, email: e0, contract: c0 }: { name: st
   }
 
   if (done) {
-    const when = new Date(done.at).toLocaleString(L === "fr" ? "fr-BE" : "en-GB", { dateStyle: "full", timeStyle: "short" });
-    const money = done.refundCents != null && done.currency ? `${(done.refundCents / 100).toFixed(2).replace(".", L === "fr" ? "," : ".")} ${done.currency.toUpperCase()}` : null;
+    const when = new Date(done.at).toLocaleString(L === "fr" ? "fr-BE" : L === "nl" ? "nl-BE" : "en-GB", { dateStyle: "full", timeStyle: "short" });
+    const money = done.refundCents != null && done.currency ? `${(done.refundCents / 100).toFixed(2).replace(".", L === "en" ? "." : ",")} ${done.currency.toUpperCase()}` : null;
     return (
       <div className="unlock" role="status" data-testid="withdrawal-done">
         <span className="big-ico">✓</span>

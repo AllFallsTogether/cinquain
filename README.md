@@ -2,7 +2,7 @@
 
 **Cinq jeux originaux chaque jour, les mêmes pour tout le monde, tirés parmi onze.** Une partie dure environ dix minutes. Elle donne un score sur 500 et un résultat à partager.
 
-Le site est **en anglais par défaut**, et **en français** au choix (Paramètres ou pied de page). Il propose :
+Le site est **en anglais par défaut**, et **en français** ou **en néerlandais** au choix (Paramètres ou pied de page ; un navigateur réglé en français ou en néerlandais les choisit seul). Il propose :
 - un thème clair, sombre ou automatique ;
 - des sons et des vibrations ;
 - un profil avec personnage personnalisable, badges, niveaux, et séries avec gels ;
@@ -62,7 +62,7 @@ components/     interface : écran de jeu, résultats, partage, admin, un compos
 lib/games/      logique pure des jeux : génération, version publique, notation, révélation
 lib/content/    banques de contenus intégrées (villes, événements, quantités)
 lib/server/     base de données, système quotidien, parties, statistiques, comptes, Premium/Stripe, sécurité, images
-lib/i18n/       langues (anglais par défaut, français) ; *.en.ts dans lib/content = traductions des contenus
+lib/i18n/       langues (anglais par défaut, français, néerlandais : nl.ts, indexé par le texte anglais) ; *.en.ts et *.nl.ts dans lib/content = traductions des contenus
 lib/progression.ts  niveaux, XP, badges, options d'avatar ; lib/fx.ts : sons, vibrations, confettis
 lib/time.ts     horloge des éditions (minuit heure locale du joueur ; lib/server/clock.ts côté serveur)
 tests/          tests unitaires

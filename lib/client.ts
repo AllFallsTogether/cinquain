@@ -1,16 +1,17 @@
 "use client";
 import type { PlayState } from "./server/play";
+import { isLocale, tr, type Locale } from "./i18n";
 export type { PlayState };
 
 export class ApiError extends Error { constructor(public code: string, msg: string, public status: number) { super(msg); } }
-const fr = () => typeof document !== "undefined" && document.documentElement.lang === "fr";
+const lang = (): Locale => { const l = typeof document !== "undefined" ? document.documentElement.lang : "en"; return isLocale(l) ? l : "en"; };
 
 async function call<T>(url: string, init?: RequestInit): Promise<T> {
   let res: Response;
   try {
     res = await fetch(url, { ...init, headers: { "Content-Type": "application/json", ...(init?.headers || {}) }, cache: "no-store" });
   } catch {
-    throw new ApiError("network", fr() ? "Connexion impossible. Vérifiez votre réseau et réessayez." : "Can't connect. Check your network and try again.", 0);
+    throw new ApiError("network", tr(lang(), "Can't connect. Check your network and try again.", "Connexion impossible. Vérifiez votre réseau et réessayez."), 0);
   }
   const data = await res.json().catch(() => null);
   if (!res.ok) throw new ApiError(data?.error?.code ?? "http", data?.error?.message ?? `Error ${res.status}`, res.status);

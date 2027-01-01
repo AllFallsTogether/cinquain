@@ -36,6 +36,8 @@ const POINTS_FR = ["nord", "nord-nord-est", "nord-est", "est-nord-est", "est", "
   "sud", "sud-sud-ouest", "sud-ouest", "ouest-sud-ouest", "ouest", "ouest-nord-ouest", "nord-ouest", "nord-nord-ouest"];
 const POINTS_EN = ["north", "north-northeast", "northeast", "east-northeast", "east", "east-southeast", "southeast", "south-southeast",
   "south", "south-southwest", "southwest", "west-southwest", "west", "west-northwest", "northwest", "north-northwest"];
-export function compassName(bearing: number, L: "en" | "fr" = "en") {
-  return (L === "fr" ? POINTS_FR : POINTS_EN)[Math.round(norm360(bearing) / 22.5) % 16];
+const POINTS_NL = ["noord", "noordnoordoost", "noordoost", "oostnoordoost", "oost", "oostzuidoost", "zuidoost", "zuidzuidoost",
+  "zuid", "zuidzuidwest", "zuidwest", "westzuidwest", "west", "westnoordwest", "noordwest", "noordnoordwest"];
+export function compassName(bearing: number, L: "en" | "fr" | "nl" = "en") {
+  return (L === "fr" ? POINTS_FR : L === "nl" ? POINTS_NL : POINTS_EN)[Math.round(norm360(bearing) / 22.5) % 16];
 }

@@ -1,5 +1,7 @@
+import { tr } from "../i18n";
 import { EVENTS, formatYear, type HistEvent } from "../content/events";
 import { EVENTS_EN } from "../content/events.en";
+import { EVENTS_NL } from "../content/events.nl";
 import type { Locale } from "../i18n";
 import { clamp01, type GameModule } from "./types";
 import type { Rng } from "../rng";
@@ -20,14 +22,16 @@ export function spanHint(evs: Pick<HistEvent, "year">[], L: Locale = "fr") {
   const ys = evs.map((e) => e.year);
   const span = Math.max(...ys) - Math.min(...ys);
   const fr = L === "fr";
-  if (span <= 130) return fr ? "ces événements tiennent en un peu plus d'un siècle" : "these events fit within about a century";
-  if (span <= 400) return fr ? "ces événements s'étalent sur quelques siècles" : "these events spread over a few centuries";
-  if (span <= 1300) return fr ? "ces événements couvrent environ un millénaire" : "these events cover about a millennium";
-  return fr ? "ces événements couvrent plusieurs millénaires" : "these events span several millennia";
+  if (span <= 130) return tr(L, "these events fit within about a century", "ces événements tiennent en un peu plus d'un siècle");
+  if (span <= 400) return tr(L, "these events spread over a few centuries", "ces événements s'étalent sur quelques siècles");
+  if (span <= 1300) return tr(L, "these events cover about a millennium", "ces événements couvrent environ un millénaire");
+  return tr(L, "these events span several millennia", "ces événements couvrent plusieurs millénaires");
 }
 
 export function eventText(e: HistEvent, L: Locale) {
   if (L === "fr") return { label: e.label, context: e.context };
+  const nl = L === "nl" ? EVENTS_NL[e.id] : undefined;
+  if (nl) return { label: nl[0], context: nl[1] };
   const en = EVENTS_EN[e.id];
   return { label: en?.[0] ?? e.en?.label ?? e.label, context: en?.[1] ?? e.en?.context ?? e.context };
 }

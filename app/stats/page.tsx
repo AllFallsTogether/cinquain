@@ -48,7 +48,7 @@ export default async function Page() {
   const today = (await todayFor());
   const last14 = Array.from({ length: 14 }, (_, i) => addDays(today, i - 13)).map((d) => ({ d, total: s.history.find((h) => h.date === d)?.total ?? null }));
   const trend = s.history.slice(-30).map((h) => h.total);
-  const dowNames = L === "fr" ? ["D", "L", "M", "M", "J", "V", "S"] : ["S", "M", "T", "W", "T", "F", "S"];
+  const dowNames = L === "fr" ? ["D", "L", "M", "M", "J", "V", "S"] : L === "nl" ? ["Z", "M", "D", "W", "D", "V", "Z"] : ["S", "M", "T", "W", "T", "F", "S"];
   // carte de chaleur : 26 semaines, colonnes = semaines (lundi en haut)
   const start = (() => { let d = addDays(today, -7 * 26 + 1); while (new Date(d + "T12:00:00Z").getUTCDay() !== 1) d = addDays(d, -1); return d; })();
   const heat = Array.from({ length: diffDays(today, start) + 1 }, (_, i) => addDays(start, i)).map((d) => {

@@ -3,7 +3,7 @@ import { alts } from "@/lib/i18n/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { gameMeta, familyName } from "@/lib/games/meta";
-import { GAME_SEO } from "@/lib/games/seo";
+import { seoText } from "@/lib/games/seo";
 import { FAMILIES, familyOf, GAME_ORDER, type GameId } from "@/lib/games/types";
 import { isGameId } from "@/lib/games";
 import { GameArt } from "@/components/GameArt";
@@ -20,13 +20,13 @@ export async function generateMetadata({ params }: { params: Promise<{ game: str
   const { game } = await params;
   if (!isGameId(game)) return {};
   const { L } = await getT();
-  const s = GAME_SEO[game];
+  const s = seoText(game, L);
   return {
-    title: s.title[L],
-    description: s.intro[L].slice(0, 155),
-    keywords: s.keywords[L],
+    title: s.title,
+    description: s.intro.slice(0, 155),
+    keywords: s.keywords,
     alternates: await alts(`/jeux/${game}`),
-    openGraph: { type: "website", siteName: SITE_NAME, title: `${s.title[L]} · ${SITE_NAME}`, description: s.intro[L].slice(0, 155), images: [{ url: "/api/og/site", width: 1200, height: 630 }] },
+    openGraph: { type: "website", siteName: SITE_NAME, title: `${s.title} · ${SITE_NAME}`, description: s.intro.slice(0, 155), images: [{ url: "/api/og/site", width: 1200, height: 630 }] },
   };
 }
 
@@ -35,7 +35,7 @@ export default async function Page({ params }: { params: Promise<{ game: string 
   if (!isGameId(game)) notFound();
   const g = game as GameId;
   const { t, L } = await getT();
-  const m = gameMeta(g, L), s = GAME_SEO[g];
+  const m = gameMeta(g, L), s = seoText(g, L);
   const date = await today();
   // page éditoriale : elle reste disponible même si l'édition du jour ne peut pas être lue
   const inToday = await lineupOf(date).then((o) => o.includes(g)).catch(() => false);
@@ -49,7 +49,7 @@ export default async function Page({ params }: { params: Promise<{ game: string 
     [t("Does it work on a phone?", "Est-ce que ça marche sur téléphone ?"), t("Yes, in any recent browser, on phone, tablet or computer. Nothing to install. It can also be played entirely with a keyboard.", "Oui, dans n'importe quel navigateur récent, sur téléphone, tablette ou ordinateur. Rien à installer. Il se joue aussi entièrement au clavier.")],
   ];
   const ld = [
-    { "@context": "https://schema.org", "@type": "VideoGame", name: `${m.name} — ${SITE_NAME}`, url: `${SITE_URL}/jeux/${g}`, description: s.intro[L], genre: ["Puzzle", m.skill], gamePlatform: "Web browser", applicationCategory: "Game", operatingSystem: "Any", inLanguage: L, isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" }, publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL } },
+    { "@context": "https://schema.org", "@type": "VideoGame", name: `${m.name} — ${SITE_NAME}`, url: `${SITE_URL}/jeux/${g}`, description: s.intro, genre: ["Puzzle", m.skill], gamePlatform: "Web browser", applicationCategory: "Game", operatingSystem: "Any", inLanguage: L, isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" }, publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL } },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: SITE_NAME, item: SITE_URL },
@@ -63,8 +63,8 @@ export default async function Page({ params }: { params: Promise<{ game: string 
       <nav className="small muted" aria-label={t("Breadcrumb", "Fil d'Ariane")} style={{ paddingTop: 20 }}><Link href="/jeux">{t("Games", "Jeux")}</Link> › {familyName(g, L)}</nav>
       <section className="hero" style={{ paddingBottom: 8 }}>
         <span className="eyebrow">{familyName(g, L)} · {m.skill}</span>
-        <h1>{s.title[L]}</h1>
-        <p className="lede">{s.intro[L]}</p>
+        <h1>{s.title}</h1>
+        <p className="lede">{s.intro}</p>
       </section>
       <div className="tile" data-game={g} style={{ maxWidth: 360, pointerEvents: "none" }} aria-hidden><div><div className="t-name">{m.name}</div><p className="t-tag">{m.tagline}</p></div><GameArt id={g} /></div>
       <div className="row" style={{ gap: 12, marginTop: 20, flexWrap: "wrap" }}>
@@ -77,9 +77,9 @@ export default async function Page({ params }: { params: Promise<{ game: string 
         <h2>{t("How to play", "Comment jouer")}</h2>
         <ol>{m.rules.map((r) => <li key={r}>{r}</li>)}</ol>
         <h2>{t("Scoring", "La notation")}</h2>
-        <p>{s.scoring[L]}</p>
+        <p>{s.scoring}</p>
         <h2>{t("Tips", "Conseils")}</h2>
-        <ul>{s.tips[L].map((x) => <li key={x}>{x}</li>)}</ul>
+        <ul>{s.tips.map((x) => <li key={x}>{x}</li>)}</ul>
         <h2>{t("Questions", "Questions")}</h2>
         {faq.map(([q, a]) => <details key={q} style={{ marginTop: 10 }}><summary style={{ fontWeight: 700, cursor: "pointer" }}>{q}</summary><p style={{ marginTop: 6 }}>{a}</p></details>)}
         {siblings.length > 0 && <>

@@ -23,7 +23,7 @@ export async function POST(req: Request) {
     if (!EMAIL_RE.test(email)) return fail("email", t("Enter a valid email address.", "Saisissez une adresse e-mail valide."));
     if (contract.length < 3 || contract.length > 300) return fail("contract", t("Say which contract you are withdrawing from.", "Indiquez le contrat dont vous vous rétractez."));
     if (b.confirm !== true) return fail("confirm", t("Please confirm your withdrawal.", "Confirmez votre rétractation."));
-    const r = await recordWithdrawal({ playerId: await readPlayerId(), name, email, contract, fr: L === "fr" });
+    const r = await recordWithdrawal({ playerId: await readPlayerId(), name, email, contract, L });
     return json({ ok: true, ...r });
   });
 }

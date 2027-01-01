@@ -1,4 +1,5 @@
 "use client";
+import { tr } from "@/lib/i18n";
 import { useEffect, useRef, useState } from "react";
 import { draft } from "@/lib/client";
 import { Verdict, type GameUIProps } from "./shared";
@@ -41,7 +42,7 @@ export function NueeGame({ pub, gs, round, date, mode, start, submit, onNext, is
           nearMiss={Math.abs(diff) > 3 && Math.abs(diff) <= 8 ? t(`So close — ${Math.abs(diff)}% off!`, `Si près : ${Math.abs(diff)} % d'écart !`) : null}
           extra={<p className="small" style={{ marginTop: 10 }}>
             <b>{t(`There were ${rv.answer}`, `Il y en avait ${rv.answer}`)}</b>
-            {r.kind === "deux-couleurs" && <> {t(`(out of ${rv.total} in total)`, `(sur ${rv.total} au total)`)}</>} · {t("you", "vous")} : {mine} ({diff > 0 ? "+" : ""}{diff}{L === "fr" ? " %" : "%"})
+            {r.kind === "deux-couleurs" && <> {t(`(out of ${rv.total} in total)`, `(sur ${rv.total} au total)`)}</>} · {t("you", "vous")} : {mine} ({diff > 0 ? "+" : ""}{diff}{tr(L, "%", " %")})
             {crowd != null && <> · {t("players' median", "médiane des joueurs")} : {crowd}</>}
           </p>}>
           {rv.context}

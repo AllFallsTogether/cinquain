@@ -1,4 +1,5 @@
 "use client";
+import { tr } from "@/lib/i18n";
 import { useEffect, useRef, useState } from "react";
 import { geoAzimuthalEquidistant, geoGraticule10, geoPath } from "d3-geo";
 import { feature } from "topojson-client";
@@ -61,7 +62,7 @@ function MapDisc({ from, to, distance }: { from: { lat: number; lon: number }; t
 
 export function BoussoleGame({ pub, gs, round, date, mode, submit, onNext, isLast, community, fresh }: GameUIProps) {
   const { t, L } = useT();
-  const LETTERS = [["N", 0], ["E", 90], ["S", 180], [L === "fr" ? "O" : "W", 270]] as const;
+  const LETTERS = [["N", 0], ["E", 90], ["S", 180], [tr(L, "W", "O"), 270]] as const;
   const lastTick = useRef(0);
   const r = pub.rounds[round];
   const st = gs.rounds[round];

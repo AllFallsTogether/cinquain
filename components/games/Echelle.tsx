@@ -101,7 +101,7 @@ export function EchelleGame({ pub, gs, round, date, mode, submit, onNext, isLast
           {rv.context}
         </Verdict>
       )}
-      {st.done && <p className="tiny muted center" style={{ marginTop: 10 }}>Source : {rv.source}</p>}
+      {st.done && <p className="tiny muted center" style={{ marginTop: 10 }}>{t("Source:", "Source :")} {rv.source}</p>}
     </div>
   );
 }

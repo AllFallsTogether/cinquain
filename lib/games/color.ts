@@ -72,7 +72,14 @@ export function deltaE(a: RGB, b: RGB): number {
 export const colorAccuracy = (dE: number) => Math.max(0, Math.min(1, Math.exp(-Math.pow(Math.max(0, dE - 2) / 22, 1.3))));
 
 /** Nom approximatif d'une couleur, pour la révélation. */
-export function colorName(rgb: RGB, L: "en" | "fr" = "en"): string {
+const NL_COLOR: Record<string, string> = { "off-white": "gebroken wit", "near black": "bijna zwart", grey: "grijs", red: "rood", orange: "oranje", amber: "amber", yellow: "geel", lime: "limoengroen",
+  green: "groen", teal: "blauwgroen", cyan: "cyaan", blue: "blauw", indigo: "indigo", violet: "violet", magenta: "magenta", pink: "roze", light: "licht", deep: "diep", muted: "zacht", vivid: "fel" };
+export function colorName(rgb: RGB, L: "en" | "fr" | "nl" = "en"): string {
+  if (L === "nl") {
+    // en néerlandais l'adjectif se soude au nom : lichtblauw, diepgroen, felrood
+    const en = colorName(rgb, "en");
+    return NL_COLOR[en] ?? en.split(" ").map((w) => NL_COLOR[w] ?? w).join("");
+  }
   const [h, s, l] = rgbToHsl(rgb);
   const fr = L === "fr";
   if (s < 12) return l > 85 ? (fr ? "blanc cassé" : "off-white") : l < 18 ? (fr ? "presque noir" : "near black") : (fr ? "gris" : "grey");

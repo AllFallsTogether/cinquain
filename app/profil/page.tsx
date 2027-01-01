@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { friendList, playerStats } from "@/lib/server/stats";
 import { readPlayerId } from "@/lib/server/player";
 import { getT } from "@/lib/i18n/server";
+import { tr } from "@/lib/i18n";
 import { DEFAULT_AVATAR, levelFromXp } from "@/lib/progression";
 import { BADGES } from "@/lib/progression";
 import { ProfileEditor, type ProfileData } from "@/components/ProfileEditor";
@@ -24,7 +25,7 @@ export default async function Page() {
   } : {
     nickname: null, name: t("New player", "Nouveau joueur"), avatar: DEFAULT_AVATAR, bio: null, country: null, favGame: null, showcase: [],
     premium: false, email: null, level: levelFromXp(0), streak: 0, maxStreak: 0, played: 0, best: null, average: null,
-    badges: BADGES.map((b) => ({ id: b.id, icon: b.icon, tier: b.tier, name: b[L][0], desc: b[L][1], goal: b.goal, value: 0, unlocked: false })), memberSince: new Date().toISOString(),
+    badges: BADGES.map((b) => ({ id: b.id, icon: b.icon, tier: b.tier, name: tr(L, b.en[0], b.fr[0]), desc: tr(L, b.en[1], b.fr[1]), goal: b.goal, value: 0, unlocked: false })), memberSince: new Date().toISOString(),
   };
   const friends = await friendList(pid, L);
   return (

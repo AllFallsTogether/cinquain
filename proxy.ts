@@ -4,9 +4,9 @@ import { NextResponse, type NextRequest } from "next/server";
  * 1. Protection CSRF en profondeur : les cookies sont déjà SameSite=Lax, mais on refuse en plus
  *    toute requête d'écriture vers l'API venant d'un autre site (en-têtes Origin / Sec-Fetch-Site).
  *    Exceptions : le webhook Stripe et la tâche planifiée, appelés de serveur à serveur.
- * 2. Langue des pages : `?lang=fr` ou `?lang=en` force la langue (et la mémorise) — ce sont les URL
+ * 2. Langue des pages : `?lang=fr`, `?lang=nl` ou `?lang=en` force la langue (et la mémorise) — ce sont les URL
  *    que les moteurs de recherche indexent pour chaque langue (balises hreflang). Sans cookie
- *    ni paramètre, la langue du navigateur (Accept-Language) choisit le français ou l'anglais.
+ *    ni paramètre, la langue du navigateur (Accept-Language) choisit le français, le néerlandais ou l'anglais.
  * 3. Application Android (Trusted Web Activity) : l'appli ouvre `/?source=android` et Chrome envoie
  *    le référent `android-app://…`. On le mémorise (cookie cq_app) pour appliquer les règles de
  *    Google Play : pas d'achat de contenu numérique hors Google Play dans l'appli (lib/app-mode.ts).
@@ -40,10 +40,12 @@ function api(req: NextRequest, path: string) {
 function page(req: NextRequest, path: string) {
   void path;
   const param = req.nextUrl.searchParams.get("lang");
-  const forced = param === "fr" || param === "en" ? param : null;
+  const forced = param === "fr" || param === "en" || param === "nl" ? param : null;
   const cookie = req.cookies.get(LANG_COOKIE)?.value;
   const accept = (req.headers.get("accept-language") || "").toLowerCase();
-  const guessed = !cookie && !forced && /^\s*fr\b/.test(accept) ? "fr" : null;
+  // première langue du navigateur : fr-BE → français, nl-BE → néerlandais, le reste → anglais
+  const first = accept.split(",")[0]?.trim() ?? "";
+  const guessed = !cookie && !forced ? (/^fr\b/.test(first) ? "fr" : /^nl\b/.test(first) ? "nl" : null) : null;
   const lang = forced ?? guessed;
 
   const src = req.nextUrl.searchParams.get("source");

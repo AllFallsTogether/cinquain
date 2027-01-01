@@ -1,18 +1,31 @@
 /** Journal des nouveautés, affiché sur /nouveautes (le plus récent d'abord). */
-export const CHANGELOG: { date: string; en: { title: string; items: string[] }; fr: { title: string; items: string[] } }[] = [
+import type { Locale } from "./i18n";
+type Entry = { title: string; items: string[] };
+/** Version de l'entrée dans la langue demandée ; le néerlandais retombe sur l'anglais s'il manque. */
+export const pickEntry = (c: { en: Entry; fr: Entry; nl?: Entry }, L: Locale): Entry => (L === "fr" ? c.fr : L === "nl" ? (c.nl ?? c.en) : c.en);
+export const CHANGELOG: { date: string; en: Entry; fr: Entry; nl?: Entry }[] = [
   {
     date: "2027-01-01",
-    en: { title: "Belgian terms and a withdrawal button", items: [
+    en: { title: "Belgian terms, a withdrawal button and Dutch", items: [
+      "Cinquain now speaks Dutch: interface, games, questions and facts.",
       "Our terms now follow Belgian law, where Cinquain is published: Belgian consumer code, Data Protection Authority, consumer mediation service.",
       "New “Withdraw from contract here” function: within 14 days of subscribing, Premium is cancelled and the unused part refunded automatically, with an acknowledgement by email.",
       "Accounts can be created from age 13 (or the higher age set in your country).",
       "17 new events, 5 new questions and 3 new cities from Belgium: Atomium, Merckx, Lemaître, Magritte, the Smurfs…",
     ] },
-    fr: { title: "Conditions belges et bouton de rétractation", items: [
+    fr: { title: "Conditions belges, bouton de rétractation et néerlandais", items: [
+      "Cinquain parle désormais néerlandais : interface, jeux, questions et anecdotes.",
       "Nos conditions suivent désormais le droit belge, pays d'édition de Cinquain : Code de droit économique, Autorité de protection des données, Service de médiation pour le consommateur.",
       "Nouvelle fonction « Se rétracter du contrat ici » : dans les 14 jours suivant la souscription, Premium est résilié et la période non utilisée remboursée automatiquement, avec un accusé de réception par e-mail.",
       "Création de compte dès 13 ans (ou l'âge plus élevé fixé dans votre pays).",
       "17 nouveaux événements, 5 nouvelles questions et 3 nouvelles villes venus de Belgique : Atomium, Merckx, Lemaître, Magritte, les Schtroumpfs…",
+    ] },
+    nl: { title: "Belgische voorwaarden, een herroepingsknop en Nederlands", items: [
+      "Cinquain is nu ook in het Nederlands: interface, spellen, vragen en weetjes.",
+      "Onze voorwaarden volgen voortaan het Belgische recht, het land waar Cinquain wordt uitgegeven: Wetboek van economisch recht, Gegevensbeschermingsautoriteit, Consumentenombudsdienst.",
+      "Nieuwe functie “Hier herroepen”: binnen 14 dagen na je inschrijving wordt Premium opgezegd en het ongebruikte deel automatisch terugbetaald, met een ontvangstbevestiging per e-mail.",
+      "Je kunt een account aanmaken vanaf 13 jaar (of de hogere leeftijd die in je land geldt).",
+      "17 nieuwe gebeurtenissen, 5 nieuwe vragen en 3 nieuwe steden uit België: Atomium, Merckx, Lemaître, Magritte, de Smurfen…",
     ] },
   },
   {
@@ -26,6 +39,11 @@ export const CHANGELOG: { date: string; en: { title: string; items: string[] }; 
       "59 nouveaux événements historiques, 37 nouvelles questions pour Échelle et Duel et 55 nouvelles villes : les jeux du jour se répètent beaucoup moins souvent.",
       "Chargement plus fluide : le texte ne saute plus à l'arrivée des polices.",
       "L'application Android et le site ne se mélangent plus quand les deux sont ouverts.",
+    ] },
+    nl: { title: "Meer te ontdekken", items: [
+      "59 nieuwe historische gebeurtenissen, 37 nieuwe vragen voor Schaal en Duel en 55 nieuwe steden: de spellen herhalen zich veel minder vaak.",
+      "Vlotter laden: de tekst verspringt niet meer wanneer de lettertypes binnenkomen.",
+      "De Android-app en de website raken niet meer in de war als ze allebei open staan.",
     ] },
   },
   {
@@ -46,6 +64,14 @@ export const CHANGELOG: { date: string; en: { title: string; items: string[] }; 
       "Corrections : les épingles du Globe apparaissent exactement là où vous les plantez ; corrections de formulation dans Boussole et Globe.",
       "Installez Cinquain sur l'écran d'accueil de votre téléphone ; une page claire en cas de coupure réseau ; une page publique qui explique comment supprimer son compte.",
     ] },
+    nl: { title: "Open voor iedereen", items: [
+      "Toegankelijkheid: elk spel is nu volledig met het toetsenbord te spelen (ook de wereldbol), grotere tekstgroottes en een modus 'makkelijk lezen' in de instellingen, overal zichtbare focus en een openbare toegankelijkheidsverklaring.",
+      "Een pagina per spel (/jeux) met regels, score en tips, en een persmap.",
+      "Meld een profiel dat de regels overtreedt; moderatietools voor het team.",
+      "Volledige juridische pagina's: gebruiksvoorwaarden, verkoopvoorwaarden, privacybeleid, juridische vermeldingen, veiligheidsbeleid.",
+      "Verbeteringen: de spelden van Globe staan nu precies waar je ze prikt; tekstverbeteringen in Kompas en Globe.",
+      "Installeer Cinquain op het startscherm van je telefoon; een duidelijke offlinepagina als de verbinding wegvalt; een openbare pagina die uitlegt hoe je je account verwijdert.",
+    ] },
   },
   {
     date: "2026-12-14",
@@ -60,6 +86,12 @@ export const CHANGELOG: { date: string; en: { title: string; items: string[] }; 
       "Les 7 dernières éditions se rejouent gratuitement ; Premium ouvre l'archive complète.",
       "Des sons plus doux et plus riches, et une musique d'ambiance facultative (désactivée par défaut, muette pendant les jeux).",
       "Corrections : un bouton de fin de jeu parfois illisible, meilleurs contrastes et accessibilité.",
+    ] },
+    nl: { title: "Jouw middernacht, waar je ook bent", items: [
+      "Elke nieuwe editie verschijnt nu om middernacht in je eigen tijdzone — wie verder naar het oosten woont, krijgt ze gewoon eerder.",
+      "De laatste 7 edities kun je gratis opnieuw spelen; Premium opent het volledige archief.",
+      "Zachtere, rijkere geluiden en een optionele achtergrondmuziek (standaard uit, stil tijdens de spellen).",
+      "Verbeteringen: een knop op het eindscherm die onleesbaar kon zijn, beter contrast en betere toegankelijkheid.",
     ] },
   },
   {
@@ -80,10 +112,21 @@ export const CHANGELOG: { date: string; en: { title: string; items: string[] }; 
       "Profil : créez votre personnage, et de nouvelles bannières, dont certaines se gagnent avec des badges.",
       "Un style plus sobre. Réinitialisation du mot de passe par e-mail, export de vos données.",
     ] },
+    nl: { title: "Elf spellen die elkaar afwisselen", items: [
+      "Vijf families — Plaatsen, Waarneming, Tijd, Grootheden, Geheugen — met elke dag één spel uit elke familie. Hetzelfde spel komt nooit twee dagen na elkaar terug.",
+      "Zes nieuwe spellen: Globe (prik een stad op een 3D-wereldbol), Stemvork (vind een toon op het gehoor), Jaartal (raad het jaar), Duel (wat is groter, en met hoeveel?), Mozaïek (bouw een patroon na) en Echo (speel een reeks na).",
+      "Kompas toont nu de echte route op een 3D-wereldbol.",
+      "Bonusuitdagingen (Premium) zijn nu drie spellen die niet in de editie van vandaag zitten.",
+      "Profiel: bouw je eigen personage, en nieuwe banners — sommige verdien je met badges.",
+      "Een rustiger, redactioneler uiterlijk. Wachtwoord herstellen per e-mail, gegevens exporteren.",
+    ] },
   },
   {
     date: "2026-12-01",
     en: { title: "Launch", items: ["Five daily games, scores out of 500, leaderboards, archives, streaks and Premium."] },
     fr: { title: "Lancement", items: ["Cinq jeux quotidiens, score sur 500, classements, archives, séries et Premium."] },
+    nl: { title: "Lancering", items: [
+      "Vijf dagelijkse spellen, scores op 500, klassementen, archief, reeksen en Premium.",
+    ] },
   },
 ];

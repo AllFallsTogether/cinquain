@@ -7,7 +7,7 @@ import { ServiceWorker } from "./ServiceWorker";
 import { AppModeSync } from "./AppModeSync";
 import { useRouter } from "next/navigation";
 import type { GameId } from "@/lib/games/types";
-import { makeT, type Locale, type T } from "@/lib/i18n";
+import { makeT, registerNl, type Locale, type T } from "@/lib/i18n";
 import type { Prefs } from "@/lib/prefs";
 import { setFxPrefs } from "@/lib/fx";
 import type { Avatar } from "@/lib/progression";
@@ -35,7 +35,9 @@ export function applyTheme(p: Prefs) {
   el.dataset.readable = p.readable ? "on" : "off";
 }
 
-export function AppProvider({ L, prefs: initialPrefs, me, today: initialToday, serverTz, platform = "web", children }: { L: Locale; prefs: Prefs; me: Me | null; today: TodayProgress | null; serverTz?: string; platform?: AppPlatform; children: ReactNode }) {
+export function AppProvider({ L, nl, prefs: initialPrefs, me, today: initialToday, serverTz, platform = "web", children }: { L: Locale; nl?: Record<string, string>; prefs: Prefs; me: Me | null; today: TodayProgress | null; serverTz?: string; platform?: AppPlatform; children: ReactNode }) {
+  // dictionnaire néerlandais : envoyé par le serveur seulement quand la langue est le néerlandais
+  if (nl) registerNl(nl);
   const router = useRouter();
   // Première visite (ou voyage) : la page a été rendue avec un autre fuseau que celui de l'appareil.
   // Le cookie cq_tz vient d'être posé par le script de <head> : on recharge les données du serveur.

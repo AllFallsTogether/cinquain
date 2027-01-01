@@ -1,3 +1,4 @@
+import { pair } from "./i18n";
 import type { Locale } from "./i18n";
 
 export const REPORT_REASONS = ["offensive", "hate", "impersonation", "sexual", "spam", "cheating", "other"] as const;
@@ -12,4 +13,4 @@ const LABELS: Record<ReportReason, [string, string]> = {
   cheating: ["Cheating on the leaderboard", "Triche au classement"],
   other: ["Other (illegal content…)", "Autre (contenu illicite…)"],
 };
-export const reasonLabel = (r: ReportReason, L: Locale) => LABELS[r][L === "fr" ? 1 : 0];
+export const reasonLabel = (r: ReportReason, L: Locale) => pair(L, LABELS[r]);

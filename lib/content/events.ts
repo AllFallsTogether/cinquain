@@ -209,7 +209,11 @@ export const EVENTS: HistEvent[] = [
   { id: "grand-place", label: "La Grand-Place de Bruxelles entre au patrimoine mondial de l'UNESCO", year: 1998, theme: "culture", context: "Victor Hugo la décrivait comme « une merveille »." },
 ];
 
-export function formatYear(e: Pick<HistEvent, "year" | "approx">, L: "en" | "fr" = "fr") {
+export function formatYear(e: Pick<HistEvent, "year" | "approx">, L: "en" | "fr" | "nl" = "fr") {
+  if (L === "nl") {
+    const y = e.year < 0 ? `${Math.abs(e.year).toLocaleString("nl-BE")} v.Chr.` : String(e.year);
+    return e.approx ? `ca. ${y}` : y;
+  }
   if (L === "en") {
     const y = e.year < 0 ? `${Math.abs(e.year).toLocaleString("en-GB")} BC` : String(e.year);
     return e.approx ? `c. ${y}` : y;

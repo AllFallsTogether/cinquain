@@ -1,9 +1,12 @@
 import { QUANTITIES, type Quantity } from "../content/quantities";
 import { QUANTITIES_EN } from "../content/quantities.en";
+import { QUANTITIES_NL } from "../content/quantities.nl";
 import type { Locale } from "../i18n";
 
 export function quantityText(q: Quantity, L: Locale) {
   if (L === "fr") return { question: q.question, unit: q.unit, context: q.context, source: q.source };
+  const nl = L === "nl" ? QUANTITIES_NL[q.id] : undefined;
+  if (nl) return { question: nl[0], unit: nl[1], context: nl[2], source: nl[3] };
   const en = QUANTITIES_EN[q.id];
   if (en) return { question: en[0], unit: en[1], context: en[2], source: en[3] ?? q.source };
   return { question: q.en?.question ?? q.question, unit: q.en?.unit ?? q.unit, context: q.en?.context ?? q.context, source: q.en?.source ?? q.source };

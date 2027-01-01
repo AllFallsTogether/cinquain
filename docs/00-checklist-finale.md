@@ -56,6 +56,10 @@ Coche au fur et à mesure. Chaque étape renvoie au document qui la détaille.
 - [ ] Ajouter des contenus depuis `/admin/banque` (événements, grandeurs, villes) : plus la banque est grande,
       plus les répétitions s'espacent. État actuel : 195 événements, 98 grandeurs, 133 villes (répétitions
       espacées d'environ 39, 52 et 70 jours).
+- [ ] Faire relire les textes néerlandais par un néerlandophone (`lib/i18n/nl.ts`, `lib/content/*.nl.ts`,
+      `lib/games/seo.nl.ts`) : ils sont complets et testés, mais n'ont pas encore été relus par un locuteur natif.
+- [ ] Traduire les pages juridiques en néerlandais (prompt E0 bis, doc 15) : elles s'affichent pour l'instant
+      en anglais, avec un avis en néerlandais et un lien vers la version française, qui fait foi.
 - [ ] Choisir les prochaines mises à jour dans la banque de prompts (doc 15).
 - [ ] Une fois par an : relever la version Android cible (doc 16, section 9).
 
@@ -66,12 +70,12 @@ Coche au fur et à mesure. Chaque étape renvoie au document qui la détaille.
 | Contrôle | Commande | Résultat |
 |---|---|---|
 | Types TypeScript | `npx tsc --noEmit` | aucune erreur |
-| Tests unitaires (dont deux ans d'éditions simulées) | `npx vitest run` | 35 / 35 |
+| Tests unitaires (dont deux ans d'éditions simulées) | `npx vitest run` | 40 / 40 |
 | Compilation de production | `npx next build` | réussie |
 | Intégrité sur une vraie base Postgres | `node scripts/integrity-check.mjs <url>` | toutes les vérifications passent |
-| Accessibilité (axe-core) et liens | `node scripts/e2e/audit.js` | 48 pages × 4 configurations, 0 violation grave |
+| Accessibilité (axe-core) et liens | `node scripts/e2e/audit.js` | 49 pages × 5 configurations (dont néerlandais à 320 px), 0 violation grave |
 | Jeu au clavier seul | `npm run e2e:keyboard` | 11 jeux sur 11, focus toujours visible |
-| Partie complète dans un vrai navigateur | `node scripts/e2e/play.js` | aucune erreur |
+| Partie complète dans un vrai navigateur | `node scripts/e2e/play.js` (et `LANG_TEST=nl`) | aucune erreur, en anglais et en néerlandais (5 jeux + 3 bonus) |
 | Mode application et PWA | `npm run e2e:app` | 24 vérifications, aucune erreur |
 | Performance mobile (4G simulée, processeur ÷ 4) | `node scripts/e2e/perf.js` | LCP < 1,2 s, CLS < 0,03, JS ≈ 160 Ko |
 | Paiement, webhooks et rétractation (faux Stripe + faux Resend) | `npm run stripe:sim` | 41 contrôles |

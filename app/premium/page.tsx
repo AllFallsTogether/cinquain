@@ -1,3 +1,4 @@
+import { tr } from "@/lib/i18n";
 import Link from "next/link";
 import { alts } from "@/lib/i18n/seo";
 import type { Metadata } from "next";
@@ -56,14 +57,14 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
       <div className="plans">
         <section className="card plan">
           <div className="eyebrow">Free</div>
-          <div className="price">{L === "fr" ? "0 €" : "€0"}</div>
+          <div className="price">{tr(L, "€0", "0 €")}</div>
           <ul className="feature-list">{free.map((f) => <li key={f}>{f}</li>)}</ul>
           {!premium && <span className="chip" style={{ justifySelf: "start" }}>{t("Your current plan", "Votre formule actuelle")}</span>}
         </section>
         <section className="card plan premium">
           <span className="ribbon">{t("Optional", "Optionnel")}</span>
           <div className="eyebrow" style={{ color: "var(--gold-on-ink)" }}>Premium ✦</div>
-          {!inApp && <div className="price">{L === "fr" ? "2,99 €" : "€2.99"} <small>/ {t("month", "mois")}</small></div>}
+          {!inApp && <div className="price">{tr(L, "€2.99", "2,99 €")} <small>/ {t("month", "mois")}</small></div>}
           <ul className="feature-list">{pro.map((f) => <li key={f}>{f}</li>)}</ul>
           {premium && until && <p className="small"><b>{t("Active", "Actif")}</b> — {t("until", "jusqu'au")} {formatDateLong(until.toISOString().slice(0, 10), L)}</p>}
           {inApp ? (

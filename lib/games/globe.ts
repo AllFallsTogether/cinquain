@@ -1,3 +1,4 @@
+import { tr } from "../i18n";
 import { CITIES, type City } from "../content/cities";
 import type { Locale } from "../i18n";
 import { cityName } from "./boussole";
@@ -45,10 +46,11 @@ export const globe: GameModule<GlobeFull, GlobePublic, GlobeAnswer, GlobeReveal>
     const c = f.rounds[round];
     const n = cityName(c, L);
     const lat = `${Math.abs(c.lat).toFixed(1)}° ${c.lat >= 0 ? "N" : "S"}`;
-    const lon = `${Math.abs(c.lon).toFixed(1)}° ${c.lon >= 0 ? "E" : (L === "fr" ? "O" : "W")}`;
+    const lon = `${Math.abs(c.lon).toFixed(1)}° ${c.lon >= 0 ? "E" : (tr(L, "W", "O"))}`;
     const where = n.country && n.country !== n.name ? `${n.name} (${n.country})` : n.name;
     const context = L === "fr"
       ? `${where} se trouve à ${lat}, ${lon}. Un degré de latitude vaut environ 111 km.`
+      : L === "nl" ? `${where} ligt op ${lat}, ${lon}. Eén breedtegraad is ongeveer 111 km.`
       : `${where} lies at ${lat}, ${lon}. One degree of latitude is about 111 km.`;
     return { lat: c.lat, lon: c.lon, context };
   },

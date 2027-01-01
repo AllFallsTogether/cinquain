@@ -18,6 +18,8 @@ const note = (where, what) => { problems.push(`${where} — ${what}`); };
     // 320 px de large = un écran de 1280 px zoomé à 400 % (WCAG 1.4.10, redistribution)
     // avec le texte le plus grand et la lecture facilitée : rien ne doit déborder
     { name: 'narrow-320-fr-xl', opts: { viewport: { width: 320, height: 640 }, colorScheme: 'light' }, lang: 'fr', prefs: { text: 'xl', readable: true } },
+    // néerlandais : mots composés longs (verkoopvoorwaarden, reeksbevriezers…), sur l'écran le plus étroit
+    { name: 'narrow-320-nl-xl', opts: { viewport: { width: 320, height: 640 }, colorScheme: 'dark' }, lang: 'nl', prefs: { text: 'xl' } },
   ];
   // Pages dynamiques : une date d'archive, un pseudo et un résultat partagé réels
   const health = await (await fetch(BASE + '/api/health')).json();

@@ -1,4 +1,5 @@
 "use client";
+import { intlLocale, type Locale } from "@/lib/i18n";
 import { useEffect, useState } from "react";
 import { draft } from "@/lib/client";
 import { formatQuantity } from "@/lib/format";
@@ -54,8 +55,8 @@ export function DuelGame({ pub, gs, round, date, mode, submit, onNext, isLast, c
         </div>
       ) : (
         <Verdict acc={st.acc ?? 0} onNext={onNext} isLast={isLast} community={community[round]} fresh={fresh}
-          nearMiss={st.acc === 0 && rv.ratio < 1.6 ? t(`Tough one — only ×${String(rv.ratio).replace(".", L === "fr" ? "," : ".")} apart.`, `Piégeux : seulement ×${String(rv.ratio).replace(".", ",")} d'écart.`) : null}
-          extra={<p className="small" style={{ marginTop: 10 }}><b>{rv.bigger === 0 ? "A" : "B"} {t("wins", "l'emporte")}, ×{rv.ratio.toLocaleString(L === "fr" ? "fr-FR" : "en-GB", { maximumFractionDigits: 1 })}</b></p>}>
+          nearMiss={st.acc === 0 && rv.ratio < 1.6 ? t(`Tough one — only ×${String(rv.ratio).replace(".", (L === "en" ? "." : ","))} apart.`, `Piégeux : seulement ×${String(rv.ratio).replace(".", ",")} d'écart.`) : null}
+          extra={<p className="small" style={{ marginTop: 10 }}><b>{rv.bigger === 0 ? "A" : "B"} {t("wins", "l'emporte")}, ×{rv.ratio.toLocaleString(intlLocale(L as Locale), { maximumFractionDigits: 1 })}</b></p>}>
           {(rv.bigger === 0 ? rv.a : rv.b).context}
         </Verdict>
       )}

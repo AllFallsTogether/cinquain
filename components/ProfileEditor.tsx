@@ -144,7 +144,7 @@ export function ProfileEditor({ p, code, friends }: { p: ProfileData; code: stri
           <div className="field"><label>{t("Banner", "Bannière")}</label>
             <div className="options">{BANNERS.map((b) => { const u = BANNER_UNLOCK[b], ok = bannerAvailable(b, p.premium, badgeIds); const d = u.by === "badge" ? BADGES.find((x) => x.id === u.badge) : null; return (
               <button key={b} type="button" className="opt wide" aria-label={b} aria-pressed={av.banner === b} data-locked={!ok && u.by === "premium"} data-earn={!ok && d ? d.icon : undefined}
-                title={d ? t(`Badge: ${d.en[0]} — ${d.en[1]}`, `Badge : ${d.fr[0]} — ${d.fr[1]}`) : u.by === "premium" ? "Premium" : undefined} onClick={() => pickBanner(b)}><div className="banner" data-b={b} /></button>); })}</div>
+                title={d ? t(`Badge: ${t(d.en[0], d.fr[0])} — ${t(d.en[1], d.fr[1])}`, `Badge : ${d.fr[0]} — ${d.fr[1]}`) : u.by === "premium" ? "Premium" : undefined} onClick={() => pickBanner(b)}><div className="banner" data-b={b} /></button>); })}</div>
             <p className="tiny muted" style={{ marginTop: 6 }}>{t("Some banners are earned with badges — Premium or not.", "Certaines bannières se gagnent avec des badges, Premium ou non.")}</p>
           </div>
           <div className="field">

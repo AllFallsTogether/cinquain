@@ -790,3 +790,7 @@ textarea.input { height: auto; padding: 10px 14px; resize: vertical; font: inher
 @media (max-width: 380px) { .stat-grid { gap: 8px; } .stat { padding: 10px; } .stat .num { font-size: 1.6rem; } }
 :root[data-text="xl"] .stat-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
 h1, h2 { overflow-wrap: break-word; hyphens: auto; }
+
+/* Néerlandais : les mots composés (Gegevensbeschermingsautoriteit…) se coupent avec un trait d'union
+   plutôt que de déborder sur les petits écrans. */
+html[lang="nl"] body { hyphens: auto; overflow-wrap: anywhere; }

@@ -3,7 +3,7 @@ import { addDays, editionDate, worldDates } from "../time";
 import { playerTz, today as todayFor } from "./clock";
 import { GAMES_META, titleFor } from "../games/meta";
 import { GAME_ORDER, type GameId } from "../games/types";
-import type { Locale } from "../i18n";
+import { plural, tr, type Locale } from "../i18n";
 import { BADGES, levelFromXp, normalizeAvatar, type Avatar, type Metric } from "../progression";
 import { q } from "./db";
 import { applyFreezes, computeStreak, streakDates } from "./streak";
@@ -22,7 +22,7 @@ const MAX_RUNS_PER_IP = 5;
 const VISIBLE = `r.mode='daily' and r.finished_at is not null and not r.hidden
   and (r.ip_hash is null or (select count(*) from runs r2 where r2.date=r.date and r2.mode='daily' and r2.ip_hash=r.ip_hash and r2.finished_at is not null) <= ${MAX_RUNS_PER_IP})`;
 
-export const displayName = (nickname: string | null, id: string, L: Locale) => nickname || `${L === "fr" ? "Anonyme" : "Anonymous"} ·${id.slice(0, 4)}`;
+export const displayName = (nickname: string | null, id: string, L: Locale) => nickname || `${tr(L, "Anonymous", "Anonyme")} ·${id.slice(0, 4)}`;
 
 export interface RoundCommunity { game: string; round: number; players: number; avgAcc: number; typical: number | null }
 
@@ -111,7 +111,7 @@ export async function periodLeaderboard(from: string, to: string, pid: string | 
       where r.date between $1::date and $2::date and ${VISIBLE}
       group by p.id order by sum(r.total) desc limit 2000`, [from, to]);
   const fr = L === "fr";
-  return finalize(rows.map((r) => ({ ...base(r, L), score: Number(r.sum), sub: `${r.n} ${fr ? "jour" : "day"}${Number(r.n) > 1 ? "s" : ""} · ${fr ? "moy." : "avg"} ${Math.round(r.avg)}` })), pid, await friendSet(pid), opts.scope ?? "all", opts.limit ?? 50);
+  return finalize(rows.map((r) => ({ ...base(r, L), score: Number(r.sum), sub: `${r.n} ${plural(L, Number(r.n), "day", "days", "jour", "jours")} · ${tr(L, "avg", "moy.")} ${Math.round(r.avg)}` })), pid, await friendSet(pid), opts.scope ?? "all", opts.limit ?? 50);
 }
 
 /** Séries en cours les plus longues. */
@@ -126,7 +126,7 @@ export async function streakLeaderboard(pid: string | null, L: Locale, opts: { l
      select ${P_COLS}, s.n::text as n from s join players p on p.id=s.player_id
       where s.last >= $1::date and s.n > 0 order by s.n desc limit 2000`, [addDays(today, -1)]);
   const fr = L === "fr";
-  return finalize(rows.map((r) => ({ ...base(r, L), score: Number(r.n), sub: fr ? "jours de suite" : "days in a row" })), pid, await friendSet(pid), opts.scope ?? "all", opts.limit ?? 50);
+  return finalize(rows.map((r) => ({ ...base(r, L), score: Number(r.n), sub: tr(L, "days in a row", "jours de suite") })), pid, await friendSet(pid), opts.scope ?? "all", opts.limit ?? 50);
 }
 
 /** Meilleurs scores des N derniers jours. */
@@ -205,7 +205,7 @@ export async function playerStats(pid: string | null, L: Locale) {
     bonusDays: runs.filter((r) => r.mode === "bonus").length, earlyBird: hours.filter((h) => h < 8).length,
     nightOwl: hours.filter((h) => h >= 22).length, level: level.level,
   };
-  const badges = BADGES.map((b) => ({ id: b.id, icon: b.icon, tier: b.tier, name: b[L][0], desc: b[L][1], goal: b.goal, value: Math.min(metrics[b.metric], b.goal), unlocked: metrics[b.metric] >= b.goal }));
+  const badges = BADGES.map((b) => ({ id: b.id, icon: b.icon, tier: b.tier, name: tr(L, b.en[0], b.fr[0]), desc: tr(L, b.en[1], b.fr[1]), goal: b.goal, value: Math.min(metrics[b.metric], b.goal), unlocked: metrics[b.metric] >= b.goal }));
   const titles: Record<string, number> = {};
   for (const t of totals) titles[titleFor(t, L)] = (titles[titleFor(t, L)] ?? 0) + 1;
 

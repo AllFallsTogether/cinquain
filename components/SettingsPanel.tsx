@@ -40,6 +40,7 @@ export function SettingsPanel() {
           <div className="seg" role="group" aria-label={t("Language", "Langue")}>
             <button aria-pressed={L === "en"} onClick={() => { sfx.tap(); setLang("en"); }}>🇬🇧 English</button>
             <button aria-pressed={L === "fr"} onClick={() => { sfx.tap(); setLang("fr"); }}>🇫🇷 Français</button>
+            <button aria-pressed={L === "nl"} onClick={() => { sfx.tap(); setLang("nl"); }} lang="nl">🇧🇪 Nederlands</button>
           </div>
         </Setting>
       </section>

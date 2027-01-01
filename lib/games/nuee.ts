@@ -1,3 +1,4 @@
+import { pair, tr } from "../i18n";
 import { clamp01, type GameModule } from "./types";
 import type { Rng } from "../rng";
 import type { Locale } from "../i18n";
@@ -69,9 +70,9 @@ const CONTEXT: [string, string][] = [
 
 export function nueeTexts(kind: NueeRound["kind"], L: Locale) {
   const fr = L === "fr";
-  if (kind === "deux-couleurs") return { question: fr ? "Combien de points orange ?" : "How many orange dots?", hint: fr ? "Ne comptez que les points orange." : "Only count the orange ones." };
-  if (kind === "essaim") return { question: fr ? "Combien de points dans cet essaim ?" : "How many dots in this swarm?", hint: fr ? "Les points sont regroupés en essaims." : "The dots are bunched into swarms." };
-  return { question: fr ? "Combien de points ?" : "How many dots?", hint: fr ? "Un seul coup d'œil." : "One glance only." };
+  if (kind === "deux-couleurs") return { question: tr(L, "How many orange dots?", "Combien de points orange ?"), hint: tr(L, "Only count the orange ones.", "Ne comptez que les points orange.") };
+  if (kind === "essaim") return { question: tr(L, "How many dots in this swarm?", "Combien de points dans cet essaim ?"), hint: tr(L, "The dots are bunched into swarms.", "Les points sont regroupés en essaims.") };
+  return { question: tr(L, "How many dots?", "Combien de points ?"), hint: tr(L, "One glance only.", "Un seul coup d'œil.") };
 }
 
 export const nuee: GameModule<NueeFull, NueePublic, number, NueeReveal> = {
@@ -93,7 +94,7 @@ export const nuee: GameModule<NueeFull, NueePublic, number, NueeReveal> = {
   },
   reveal(f, round, L = "en") {
     const r = f.rounds[round];
-    return { answer: r.answer, total: r.dots.length, context: (CONTEXT[round] ?? CONTEXT[0])[L === "fr" ? 1 : 0] };
+    return { answer: r.answer, total: r.dots.length, context: pair(L, (CONTEXT[round] ?? CONTEXT[0])) };
   },
   verify(f) {
     const w: string[] = [];

@@ -1,3 +1,4 @@
+import { tr } from "@/lib/i18n";
 import { ADSENSE_CLIENT } from "@/lib/ads";
 import { playerTz } from "@/lib/server/clock";
 import type { Metadata, Viewport } from "next";
@@ -11,13 +12,14 @@ import { progressSummary, todayState } from "@/lib/server/today";
 import { meSummary, readPrefs } from "@/lib/server/me";
 import { readPlayerId } from "@/lib/server/player";
 import { getLocale } from "@/lib/i18n/server";
+import { NL } from "@/lib/i18n/nl";
 import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 import { appPlatform } from "@/lib/server/appmode";
 
 export async function generateMetadata(): Promise<Metadata> {
   const L = await getLocale();
   const fr = L === "fr";
-  const title = fr ? `${SITE_NAME} — cinq jeux par jour` : `${SITE_NAME} — five daily games`;
+  const title = tr(L, `${SITE_NAME} — five daily games`, `${SITE_NAME} — cinq jeux par jour`);
   const description = fr
     ? "Géographie, perception, histoire, ordres de grandeur et mémoire : cinq jeux originaux tirés chaque nuit parmi onze, identiques pour tous. Gratuit, sans inscription."
     : "Geography, perception, history, orders of magnitude and memory: five original games drawn every night from eleven, the same for everyone. Free, no sign-up.";
@@ -25,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(SITE_URL),
     title: { default: title, template: `%s · ${SITE_NAME}` },
     description, applicationName: SITE_NAME,
-    openGraph: { type: "website", siteName: SITE_NAME, locale: fr ? "fr_FR" : "en_GB", title, description: SITE_TAGLINE[L], images: [{ url: "/api/og/site", width: 1200, height: 630 }] },
+    openGraph: { type: "website", siteName: SITE_NAME, locale: L === "fr" ? "fr_BE" : L === "nl" ? "nl_BE" : "en_GB", title, description: SITE_TAGLINE[L], images: [{ url: "/api/og/site", width: 1200, height: 630 }] },
     twitter: { card: "summary_large_image" },
     manifest: "/manifest.webmanifest",
     appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: "default" },
@@ -53,8 +55,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       data-motion={prefs.motion === "reduced" ? "reduced" : "full"} data-contrast={prefs.contrast ? "high" : "normal"} data-text={prefs.text} data-readable={prefs.readable ? "on" : "off"} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} /></head>
       <body>
-        <AppProvider L={L} prefs={prefs} me={me} today={s ? progressSummary(s) : null} serverTz={tz} platform={platform}>
-          <a href="#content" className="sr-only">{L === "fr" ? "Aller au contenu" : "Skip to content"}</a>
+        <AppProvider L={L} nl={L === "nl" ? NL : undefined} prefs={prefs} me={me} today={s ? progressSummary(s) : null} serverTz={tz} platform={platform}>
+          <a href="#content" className="sr-only">{tr(L, "Skip to content", "Aller au contenu")}</a>
           <Header />
           <main id="content">{children}</main>
           <Footer />

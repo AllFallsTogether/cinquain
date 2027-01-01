@@ -1,3 +1,5 @@
+import type { Locale } from "../i18n";
+import { GAME_SEO_NL } from "./seo.nl";
 import type { GameId } from "./types";
 
 type Bi = { en: string; fr: string };
@@ -87,3 +89,10 @@ export const GAME_SEO: Record<GameId, GameSeo> = {
     keywords: { en: "sequence memory game, simon game online, memory span test", fr: "jeu de mémoire de séquence, jeu de simon en ligne, test d'empan" },
   },
 };
+
+/** Textes de la page d'un jeu dans la langue demandée (le néerlandais vient de seo.nl.ts). */
+export function seoText(g: GameId, L: Locale) {
+  if (L === "nl") return GAME_SEO_NL[g];
+  const s = GAME_SEO[g];
+  return { title: s.title[L], intro: s.intro[L], scoring: s.scoring[L], keywords: s.keywords[L], tips: s.tips[L] };
+}

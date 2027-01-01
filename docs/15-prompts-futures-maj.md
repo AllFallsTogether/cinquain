@@ -115,7 +115,9 @@ Chaque prompt ci-dessous est **prêt à coller** dans un assistant de développe
 
 ## E. Langues et international
 
-**E0 — néerlandais (priorité belge).** « Ajoute le néerlandais (`nl`) : la moitié de la Belgique le parle. Remplace l'aide `t(en, fr)` par un dictionnaire par langue (`lib/i18n/{en,fr,nl}.ts`) avec repli sur l'anglais, ajoute `?lang=nl`, le cookie, hreflang `nl-BE`, le sitemap, le manifeste et la fiche Google Play en néerlandais. Traduis les 11 jeux, les banques de contenus (noms de villes : Antwerpen, Gent, Luik…) et les pages juridiques, avec la mention de la version qui fait foi. Vérifie les débordements à 320 px et relance tous les tests e2e dans les trois langues. »
+**E0 — néerlandais : ✅ fait (version du 1er janvier 2027).** Interface, 11 jeux, 195 événements, 98 grandeurs, 133 villes, journal des nouveautés, page et e-mail de rétractation sont en néerlandais (`lib/i18n/nl.ts`, `lib/content/*.nl.ts`, `lib/games/seo.nl.ts`) ; `?lang=nl`, hreflang, sitemap, détection `nl-BE`. Restent en FR/EN avec un avis en néerlandais : CGU, CGV, confidentialité, mentions légales, accessibilité, sécurité.
+**E0 bis — juridique en néerlandais.** « Traduis en néerlandais les pages CGU, CGV, confidentialité, mentions légales, accessibilité, sécurité et suppression de compte (branche `nl` à côté de `fr`), garde la mention « bij verschillen geldt de Franse versie », fais relire par un juriste néerlandophone, puis passe `translated` à `LegalPage`. »
+**E0 ter — fiche Google Play en néerlandais : ✅ texte prêt** (`store/google-play/listing.md`, section Nederlands). Restent les captures d'écran en `?lang=nl`.
 
 **E1.** « Ajoute l'espagnol (`es`) : sélecteur de langue, `?lang=es`, hreflang, sitemap, traductions des 11 jeux et des pages légales (avec la mention "seule la version française fait foi"). Génère les noms de villes en espagnol. »
 

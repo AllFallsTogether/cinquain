@@ -129,7 +129,7 @@ export function DiapasonGame({ pub, gs, round, date, mode, start, submit, onNext
         <Verdict acc={st.acc ?? 0} onNext={onNext} isLast={isLast} community={community[round]} fresh={fresh}
           nearMiss={centsOff != null && centsOff > 15 && centsOff <= 60 ? t("Under a semitone — nice ear!", "Moins d'un demi-ton : belle oreille !") : null}
           extra={<>
-            <p className="small" style={{ marginTop: 10 }}><b>{t("Tone", "Son")} : {rv.hz} Hz ({rv.note})</b> · {t("you", "vous")} : {Math.round(hz)} Hz{centsOff != null && <> · {(centsOff / 100).toFixed(1).replace(".", L === "fr" ? "," : ".")} {t("semitones off", "demi-tons d'écart")}</>}</p>
+            <p className="small" style={{ marginTop: 10 }}><b>{t("Tone", "Son")} : {rv.hz} Hz ({rv.note})</b> · {t("you", "vous")} : {Math.round(hz)} Hz{centsOff != null && <> · {(centsOff / 100).toFixed(1).replace(".", (L === "en" ? "." : ","))} {t("semitones off", "demi-tons d'écart")}</>}</p>
             <div className="row" style={{ gap: 8, marginTop: 10, flexWrap: "wrap" }}>
               <button className="btn ghost small" onClick={() => playUrl(`${visualUrl("diapason", date, mode, round)}&reveal=1`)}>{t("▶ Original", "▶ Original")}</button>
               <button className="btn ghost small" onClick={() => synth.play(hz, 1)}>{t("▶ Yours", "▶ Le vôtre")}</button>

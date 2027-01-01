@@ -1,3 +1,4 @@
+import { pair, tr } from "../i18n";
 import type { Locale } from "../i18n";
 import { clamp01, type GameModule } from "./types";
 
@@ -21,18 +22,20 @@ export const cents = (a: number, b: number) => Math.abs(1200 * Math.log2(a / b))
 export const pitchAccuracy = (c: number) => clamp01(1 - Math.max(0, c - 15) / 385);
 
 const NOTES_EN = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
+const NOTES_NL = ["do", "do♯", "re", "re♯", "mi", "fa", "fa♯", "sol", "sol♯", "la", "la♯", "si"];
 const NOTES_FR = ["do", "do♯", "ré", "ré♯", "mi", "fa", "fa♯", "sol", "sol♯", "la", "la♯", "si"];
 export function noteName(hz: number, L: Locale = "en") {
   const midi = Math.round(69 + 12 * Math.log2(hz / 440));
-  const name = (L === "fr" ? NOTES_FR : NOTES_EN)[((midi % 12) + 12) % 12];
+  // en Belgique (Flandre comprise), on nomme les notes do-ré-mi
+  const name = (L === "fr" ? NOTES_FR : L === "nl" ? NOTES_NL : NOTES_EN)[((midi % 12) + 12) % 12];
   return `${name}${Math.floor(midi / 12) - 1}`;
 }
 
 export function diapasonHint(kind: DiapasonKind, L: Locale) {
   const fr = L === "fr";
-  if (kind === "pur") return fr ? "Un son pur. Écoutez bien." : "A pure tone. Listen closely.";
-  if (kind === "timbre") return fr ? "Un timbre plus riche : visez la hauteur, pas la couleur." : "A richer timbre: match the pitch, not the colour.";
-  return fr ? "Un son très bref." : "A very short beep.";
+  if (kind === "pur") return tr(L, "A pure tone. Listen closely.", "Un son pur. Écoutez bien.");
+  if (kind === "timbre") return tr(L, "A richer timbre: match the pitch, not the colour.", "Un timbre plus riche : visez la hauteur, pas la couleur.");
+  return tr(L, "A very short beep.", "Un son très bref.");
 }
 
 const CONTEXT: Record<DiapasonKind, [string, string]> = {
@@ -73,7 +76,7 @@ export const diapason: GameModule<DiapasonFull, DiapasonPublic, number, Diapason
   },
   reveal(f, round, L = "en") {
     const r = f.rounds[round];
-    return { hz: r.hz, note: noteName(r.hz, L), context: CONTEXT[r.kind][L === "fr" ? 1 : 0] };
+    return { hz: r.hz, note: noteName(r.hz, L), context: pair(L, CONTEXT[r.kind]) };
   },
   verify(f) {
     const w: string[] = [];

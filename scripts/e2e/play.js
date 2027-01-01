@@ -1,6 +1,18 @@
 // Parcours complet d'une édition dans un vrai navigateur, quelle que soit sa composition (rotation v3).
-// Usage : BASE=http://localhost:3100 OUT=./shots node scripts/e2e/play.js   (DESKTOP=1, DARK=1, BONUS=1 en option)
+// Usage : BASE=http://localhost:3100 OUT=./shots node scripts/e2e/play.js   (DESKTOP=1, DARK=1, BONUS=1, LANG=nl en option)
 const { chromium, devices } = require('playwright');
+const fs = require('fs'), path = require('path');
+// LANG=nl : le parcours se fait en néerlandais ; les libellés anglais des sélecteurs sont traduits par le dictionnaire du site.
+const LANG = process.env.LANG_UI || process.env.LANG_TEST || (process.env.LANG === 'nl' ? 'nl' : '');
+const NL = LANG === 'nl' ? Object.fromEntries(fs.readFileSync(path.join(__dirname, '../../lib/i18n/nl.ts'), 'utf8').split('\n')
+  .filter((l) => /^  ".*": ".*",$/.test(l)).map((l) => JSON.parse('[' + l.trim().replace(/,$/, '').replace(/": "/, '", "') + ']'))) : {};
+const tl = (s) => NL[s] ?? (NL[s.replace(/\s*:$/, '')] ? NL[s.replace(/\s*:$/, '')] + s.match(/\s*:$/)[0] : s);
+const tsel = (sel) => LANG === 'nl' ? sel.replace('[aria-label^="Move"][aria-label$="up"]', '[aria-label$="omhoog verplaatsen"]').replace('[aria-label^="Move"][aria-label$="down"]', '[aria-label$="omlaag verplaatsen"]').replace(/(has-text\(|text=|aria-label=)"((?:[^"\\]|\\.)*)"/g, (m, k, v) => `${k}"${tl(v.replace(/\\'/g, "'"))}"`).replace(/text=([^"'\]]+)$/, (m, v) => 'text=' + tl(v)) : sel;
+function localise(p) {
+  if (LANG !== 'nl') return p;
+  for (const f of ['click', 'waitForSelector', 'textContent', 'check', '$$eval', '$eval', 'fill']) { const o = p[f].bind(p); p[f] = (sel, ...a) => o(tsel(sel), ...a); }
+  return p;
+}
 const BASE = process.env.BASE || 'http://localhost:3100';
 const OUT = process.env.OUT || '.';
 const errors = [];
@@ -114,7 +126,8 @@ const PLAY = {
 async function main() {
   const b = await chromium.launch();
   const ctx = await b.newContext({ ...(process.env.DESKTOP ? { viewport: { width: 1280, height: 860 } } : devices['iPhone 13']), colorScheme: process.env.DARK ? 'dark' : 'light' });
-  const p = await ctx.newPage();
+  const p = localise(await ctx.newPage());
+  if (LANG) await p.goto(BASE + '/?lang=' + LANG);
   p.on('pageerror', e => errors.push('pageerror: ' + e.message + ' @ ' + (e.stack || '').split('\n').slice(0, 3).join(' | ') + ' [' + p.url() + ']'));
   p.on('console', m => { if (m.type() === 'error' && !/403|Already seen/.test(m.text())) errors.push('console: ' + m.text() + ' [' + (m.location()?.url || '').slice(0, 90) + ' @ ' + p.url().replace(BASE, '') + ']'); });
   let step = 0;

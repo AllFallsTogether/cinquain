@@ -1,3 +1,4 @@
+import { tr } from "../i18n";
 import "server-only";
 import { randomBytes } from "node:crypto";
 import { GAMES, type GameId } from "../games";
@@ -71,7 +72,7 @@ export function resolveMode(date: string, run: RunRow | null, tz: string, now = 
 export async function getState(playerId: string | null, date: string, requested: Mode | undefined, L: Locale) {
   const tz = await playerTz();
   const today = editionDate(new Date(), tz);
-  if (date > today) throw new PlayError("future", L === "fr" ? "Cette édition n'est pas encore publiée." : "This edition isn't out yet.", 404);
+  if (date > today) throw new PlayError("future", tr(L, "This edition isn't out yet.", "Cette édition n'est pas encore publiée."), 404);
   const day = await getOrCreateDay(date);
   const dailyRows = await loadRows(playerId, date, "daily");
   const canDaily = resolveMode(date, dailyRows.run, tz) === "daily";
@@ -98,21 +99,21 @@ async function guard(playerId: string, date: string, mode: Mode, L: Locale) {
   const fr = L === "fr";
   const tz = await playerTz();
   const today = editionDate(new Date(), tz);
-  if (date > today) throw new PlayError("future", fr ? "Édition non publiée." : "Edition not published.", 404);
+  if (date > today) throw new PlayError("future", tr(L, "Edition not published.", "Édition non publiée."), 404);
   const run = (await q<RunRow>("select started_at, finished_at, total, share_id from runs where player_id=$1 and date=$2::date and mode=$3", [playerId, date, mode]))[0] ?? null;
-  if (mode === "daily" && !rankedWindowOpen(date, run?.started_at ?? null, new Date(), tz)) throw new PlayError("closed", fr ? "Cette édition est terminée : vous pouvez la rejouer en entraînement." : "This edition is over: you can replay it in practice mode.", 409);
-  if (mode === "practice" && date === today) throw new PlayError("no-practice-today", fr ? "L'édition du jour se joue en mode classé." : "Today's edition is played in ranked mode.", 409);
+  if (mode === "daily" && !rankedWindowOpen(date, run?.started_at ?? null, new Date(), tz)) throw new PlayError("closed", tr(L, "This edition is over: you can replay it in practice mode.", "Cette édition est terminée : vous pouvez la rejouer en entraînement."), 409);
+  if (mode === "practice" && date === today) throw new PlayError("no-practice-today", tr(L, "Today's edition is played in ranked mode.", "L'édition du jour se joue en mode classé."), 409);
   if (mode === "practice" && archiveLocked(date, today, await isPremium(playerId))) throw archiveError(fr);
-  if (mode === "bonus" && !(await isPremium(playerId))) throw new PlayError("premium", fr ? "Les défis bonus sont réservés aux membres Premium." : "Bonus challenges are for Premium members.", 402);
+  if (mode === "bonus" && !(await isPremium(playerId))) throw new PlayError("premium", tr(L, "Bonus challenges are for Premium members.", "Les défis bonus sont réservés aux membres Premium."), 402);
   const day = await getOrCreateDay(date);
   return { day, run };
 }
 
 function checkOrder(day: DayRecord, mode: Mode, plays: PlayRow[], game: GameId, round: number, L: Locale) {
-  if (!gamesFor(day, mode).includes(game)) throw new PlayError("game", L === "fr" ? "Jeu indisponible dans ce mode." : "Game not available in this mode.");
+  if (!gamesFor(day, mode).includes(game)) throw new PlayError("game", tr(L, "Game not available in this mode.", "Jeu indisponible dans ce mode."));
   const n = GAMES[game].rounds(contentFor(day, mode)[game]);
-  if (!Number.isInteger(round) || round < 0 || round >= n) throw new PlayError("round", L === "fr" ? "Manche invalide." : "Invalid round.");
-  for (let r = 0; r < round; r++) if (!plays.find((p) => p.game === game && p.round === r && p.done)) throw new PlayError("order", L === "fr" ? "Terminez d'abord la manche précédente." : "Finish the previous round first.", 409);
+  if (!Number.isInteger(round) || round < 0 || round >= n) throw new PlayError("round", tr(L, "Invalid round.", "Manche invalide."));
+  for (let r = 0; r < round; r++) if (!plays.find((p) => p.game === game && p.round === r && p.done)) throw new PlayError("order", tr(L, "Finish the previous round first.", "Terminez d'abord la manche précédente."), 409);
 }
 
 export async function startRound(playerId: string, date: string, mode: Mode, game: GameId, round: number, L: Locale) {
@@ -143,10 +144,10 @@ export async function submit(playerId: string, date: string, mode: Mode, game: G
   const full = contentFor(day, mode)[game];
   const mod = GAMES[game];
   const row = plays.find((p) => p.game === game && p.round === round);
-  if (row?.done) throw new PlayError("done", fr ? "Manche déjà jouée." : "Round already played.", 409);
-  if (mod.needsStart && !row?.started_at) throw new PlayError("not-started", fr ? "Manche non démarrée." : "Round not started.", 409);
+  if (row?.done) throw new PlayError("done", tr(L, "Round already played.", "Manche déjà jouée."), 409);
+  if (mod.needsStart && !row?.started_at) throw new PlayError("not-started", tr(L, "Round not started.", "Manche non démarrée."), 409);
   const answer = mod.parseAnswer(full, round, raw);
-  if (answer === null) throw new PlayError("invalid", fr ? "Réponse invalide." : "Invalid answer.");
+  if (answer === null) throw new PlayError("invalid", tr(L, "Invalid answer.", "Réponse invalide."));
   const previous = row?.answers ?? [];
   const ev = mod.evaluate(full, round, answer, previous);
 
@@ -161,7 +162,7 @@ export async function submit(playerId: string, date: string, mode: Mode, game: G
      returning 1`,
     [playerId, date, mode, game, round, JSON.stringify([answer]), ev.done, ev.done ? ev.acc : null, JSON.stringify([answer]), previous.length],
   );
-  if (!updated.length) throw new PlayError("conflict", fr ? "Réponse déjà enregistrée." : "Answer already recorded.", 409);
+  if (!updated.length) throw new PlayError("conflict", tr(L, "Answer already recorded.", "Réponse déjà enregistrée."), 409);
 
   let state = await getState(playerId, date, mode, L);
   let rewards: { freeze?: boolean } = {};

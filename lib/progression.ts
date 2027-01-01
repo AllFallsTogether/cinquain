@@ -1,5 +1,5 @@
 /** Progression partagée client/serveur : niveaux, badges. */
-import type { Locale } from "./i18n";
+import { tr, type Locale } from "./i18n";
 
 /** XP cumulée nécessaire pour atteindre le niveau n (niveau 1 = 0). */
 export const xpForLevel = (n: number) => 150 * n * (n - 1);
@@ -13,7 +13,7 @@ export function levelName(level: number, L: Locale) {
   const names: [number, string, string][] = [[1, "Apprentice", "Apprenti"], [3, "Rhymer", "Rimailleur"], [6, "Versifier", "Versificateur"], [10, "Poet", "Poète"],
     [15, "Bard", "Barde"], [21, "Laureate", "Lauréat"], [30, "Muse", "Muse"], [45, "Legend", "Légende"]];
   const n = [...names].reverse().find(([min]) => level >= min)!;
-  return L === "fr" ? n[2] : n[1];
+  return tr(L, n[1], n[2]);
 }
 
 export type Metric = "played" | "maxStreak" | "perfectRounds" | "masterpieces" | "gamesMastered" | "practiceDays" | "friends" | "bonusDays" | "earlyBird" | "nightOwl" | "bestTotal" | "level";

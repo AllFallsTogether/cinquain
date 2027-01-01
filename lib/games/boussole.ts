@@ -1,5 +1,6 @@
 import { CITIES, type City } from "../content/cities";
 import { CITIES_EN } from "../content/cities.en";
+import { cityNl } from "../content/cities.nl";
 import type { Locale } from "../i18n";
 import { angleDiff, compassName, distanceKm, greatCircleBearing, rhumbBearing } from "./geo";
 import { clamp01, type GameModule } from "./types";
@@ -32,6 +33,8 @@ function pairId(a: City, b: City) { return `boussole:${a.id}>${b.id}`; }
 /** Nom localisé d'une ville (banque intégrée, ou champs « en » d'un contenu ajouté). */
 export function cityName(c: City, L: Locale) {
   if (L === "fr") return { name: c.name, country: c.country };
+  const nl = L === "nl" ? cityNl(c.id) : undefined;
+  if (nl) return { name: nl[0], country: nl[1] };
   const en = CITIES_EN[c.id];
   return { name: en?.[0] ?? c.en?.name ?? c.name, country: en?.[1] ?? c.en?.country ?? c.country };
 }
@@ -45,6 +48,14 @@ export function contextFor(r: BoussoleRound, L: Locale = "fr"): string {
     if (gap >= 20) return `${base} On a classic flat map, the straight line would point at ${Math.round(r.rhumb)}° (${compassName(r.rhumb, "en")}): ${Math.round(gap)}° off. On a sphere the shortest path curves and passes much closer to the ${r.from.lat >= 0 ? "North" : "South"} Pole than the map suggests.`;
     if (gap >= 6) return `${base} A flat map would have fooled you by about ${Math.round(gap)}°: over long distances, a round Earth bends straight lines.`;
     return `${base} Here the flat map barely lies: ${gap < 1 ? "less than a degree" : `${Math.round(gap)} degree${gap < 1.5 ? "" : "s"}`} of difference.`;
+  }
+  if (L === "nl") {
+    const km = r.distance.toLocaleString("nl-BE");
+    const to = cityName(r.to, L).name, from = cityName(r.from, L).name;
+    const base = `${to} ligt hemelsbreed ${km} km van ${from}. De kortste route vertrekt naar het ${compassName(r.bearing, "nl")} (${Math.round(r.bearing)}°).`;
+    if (gap >= 20) return `${base} Op een klassieke platte kaart zou de rechte lijn naar ${Math.round(r.rhumb)}° wijzen (${compassName(r.rhumb, "nl")}): ${Math.round(gap)}° verschil. Op een bol buigt de kortste weg af en komt hij veel dichter bij de ${r.from.lat >= 0 ? "Noordpool" : "Zuidpool"} dan de kaart doet vermoeden.`;
+    if (gap >= 6) return `${base} Een platte kaart had je ongeveer ${Math.round(gap)}° misleid: over lange afstanden buigt een ronde aarde rechte lijnen.`;
+    return `${base} Hier liegt de platte kaart nauwelijks: ${gap < 1 ? "minder dan een graad" : `${Math.round(gap)} graden`} verschil.`;
   }
   const km = r.distance.toLocaleString("fr-FR").replace(/\u202f/g, "\u00a0");
   const card = compassName(r.bearing, "fr");

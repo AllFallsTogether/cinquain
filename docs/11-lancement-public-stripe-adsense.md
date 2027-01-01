@@ -124,7 +124,7 @@ Google valide les sites qui ont un **contenu original et utile**, des pages lég
 4. Choisir la méthode de validation **« Balise meta »**, déjà en place, puis demander l'examen.
 5. **Consentement (obligatoire en Europe, au Royaume-Uni et en Suisse)** : *Confidentialité et messages → Réglementations européennes* :
    - créer le message ;
-   - choisir les langues (anglais et français) ;
+   - choisir les langues (anglais, français et néerlandais) ;
    - le publier sur le site.
 
    C'est une **plateforme de consentement certifiée par Google**, gratuite. Sans elle, Google ne sert pas d'annonces personnalisées dans ces pays.

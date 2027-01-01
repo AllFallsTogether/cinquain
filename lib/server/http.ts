@@ -1,3 +1,4 @@
+import { tr } from "../i18n";
 import "server-only";
 import { NextResponse } from "next/server";
 import { PlayError } from "./play";
@@ -16,8 +17,8 @@ export async function handle(fn: () => Promise<Response>): Promise<Response> {
   catch (e) {
     if (e instanceof PlayError) return fail(e.code, e.message, e.status);
     console.error("[api]", e);
-    const fr = (await getLocale().catch(() => "en")) === "fr";
-    return fail("server", fr ? "Une erreur inattendue est survenue. Réessayez dans un instant." : "Something went wrong. Please try again in a moment.", 500);
+    const L = await getLocale().catch(() => "en" as const);
+    return fail("server", tr(L, "Something went wrong. Please try again in a moment.", "Une erreur inattendue est survenue. Réessayez dans un instant."), 500);
   }
 }
 export async function body(req: Request): Promise<Record<string, unknown>> {

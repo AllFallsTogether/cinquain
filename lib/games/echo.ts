@@ -1,3 +1,4 @@
+import { pair, tr } from "../i18n";
 import type { Locale } from "../i18n";
 import { clamp01, type GameModule } from "./types";
 
@@ -41,7 +42,7 @@ export const echo: GameModule<EchoFull, EchoPublic, number[], EchoReveal> = {
     return { rounds: [make(rng.int(4, 5), 700), make(rng.int(6, 7), 600), make(8, 520)] };
   },
   toPublic: (f, L = "en") => ({
-    rounds: f.rounds.map((r) => ({ length: r.seq.length, stepMs: r.stepMs, hint: L === "fr" ? `Une suite de ${r.seq.length} notes.` : `A sequence of ${r.seq.length} notes.` })),
+    rounds: f.rounds.map((r) => ({ length: r.seq.length, stepMs: r.stepMs, hint: tr(L, `A sequence of ${r.seq.length} notes.`, `Une suite de ${r.seq.length} notes.`) })),
   }),
   parseAnswer(f, round, raw) {
     if (!Array.isArray(raw) || raw.length < 1 || raw.length > 16) return null;
@@ -53,7 +54,7 @@ export const echo: GameModule<EchoFull, EchoPublic, number[], EchoReveal> = {
     const exact = answer.length === seq.length && answer.every((x, i) => x === seq[i]);
     return { done: true, acc: exact ? 1 : clamp01(lcs(answer, seq) / seq.length - 0.1) };
   },
-  reveal: (f, round, L: Locale = "en") => ({ seq: f.rounds[round].seq, context: (CONTEXT[round] ?? CONTEXT[0])[L === "fr" ? 1 : 0] }),
+  reveal: (f, round, L: Locale = "en") => ({ seq: f.rounds[round].seq, context: pair(L, (CONTEXT[round] ?? CONTEXT[0])) }),
   verify(f) {
     const w: string[] = [];
     if (f.rounds.length !== 3) w.push("Écho doit compter 3 manches.");

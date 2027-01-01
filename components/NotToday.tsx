@@ -1,3 +1,4 @@
+import { tr } from "@/lib/i18n";
 import Link from "next/link";
 import type { GameId } from "@/lib/games/types";
 import { gameMeta } from "@/lib/games/meta";
@@ -15,12 +16,12 @@ export function NotToday({ game, next, L, premium }: { game: GameId; next: strin
         <span className="eyebrow">{m.skill}</span>
         <h1 style={{ marginTop: 6 }}>{m.name}</h1>
         <p className="muted" style={{ margin: "10px 0 18px" }}>
-          {fr ? "Ce jeu ne fait pas partie de l'édition du jour : les jeux tournent pour que chaque journée soit différente." : "This game isn't in today's edition: games rotate so that every day feels different."}
-          {next && <><br />{fr ? "Il revient le " : "It's back on "}<strong>{formatDateLong(next, L)}</strong>.</>}
+          {tr(L, "This game isn't in today's edition: games rotate so that every day feels different.", "Ce jeu ne fait pas partie de l'édition du jour : les jeux tournent pour que chaque journée soit différente.")}
+          {next && <><br />{tr(L, "It's back on ", "Il revient le ")}<strong>{formatDateLong(next, L)}</strong>.</>}
         </p>
         <div className="row" style={{ justifyContent: "center", gap: 10, flexWrap: "wrap" }}>
-          <Link className="btn" href="/">{fr ? "Jouer l'édition du jour" : "Play today's edition"}</Link>
-          <Link className="btn ghost" href={premium ? "/bonus" : "/premium"}>{fr ? "Défis bonus" : "Bonus challenges"}</Link>
+          <Link className="btn" href="/">{tr(L, "Play today's edition", "Jouer l'édition du jour")}</Link>
+          <Link className="btn ghost" href={premium ? "/bonus" : "/premium"}>{tr(L, "Bonus challenges", "Défis bonus")}</Link>
         </div>
       </div>
     </div>

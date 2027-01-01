@@ -1,4 +1,5 @@
 import "server-only";
+import type { Locale } from "../i18n";
 import { randomUUID } from "node:crypto";
 import { q } from "./db";
 import { applySubscription } from "./billing";
@@ -50,7 +51,7 @@ async function lastPayment(sub: any): Promise<{ amount: number; currency: string
  * et l'éditeur la traite à la main. Dans tous les cas, un accusé de réception est envoyé par e-mail
  * avec le contenu de la déclaration, la date et l'heure (art. VI.61/2).
  */
-export async function recordWithdrawal(input: { playerId: string | null; name: string; email: string; contract: string; fr: boolean }): Promise<WithdrawalResult> {
+export async function recordWithdrawal(input: { playerId: string | null; name: string; email: string; contract: string; L: Locale }): Promise<WithdrawalResult> {
   const id = randomUUID();
   const at = new Date();
   let status: "auto" | "pending" = "pending";
@@ -93,10 +94,16 @@ export async function recordWithdrawal(input: { playerId: string | null; name: s
   await q("insert into withdrawals (id, player_id, name, email, contract, status, refund_cents, note, created_at) values ($1,$2,$3,$4,$5,$6,$7,$8,$9)",
     [id, input.playerId, input.name, input.email, input.contract, status, refundCents, note, at.toISOString()]);
 
-  const fr = input.fr;
-  const when = at.toLocaleString(fr ? "fr-BE" : "en-GB", { dateStyle: "full", timeStyle: "long", timeZone: "Europe/Brussels" });
-  const money = refundCents != null && currency ? `${(refundCents / 100).toFixed(2).replace(".", fr ? "," : ".")} ${currency.toUpperCase()}` : null;
-  const text = fr
+  const fr = input.L === "fr", nl = input.L === "nl";
+  const when = at.toLocaleString(fr ? "fr-BE" : nl ? "nl-BE" : "en-GB", { dateStyle: "full", timeStyle: "long", timeZone: "Europe/Brussels" });
+  const money = refundCents != null && currency ? `${(refundCents / 100).toFixed(2).replace(".", fr || nl ? "," : ".")} ${currency.toUpperCase()}` : null;
+  const text = nl
+    ? `Hallo ${input.name},\n\nWe bevestigen de ontvangst van je herroeping.\n\nInhoud van je verklaring:\n“Ik herroep het volgende contract: ${input.contract}”\nNaam: ${input.name}\nE-mail: ${input.email}\nVerstuurd op: ${when} (Brusselse tijd)\nReferentie: ${id}\n\n`
+      + (status === "auto"
+        ? `Je abonnement is met onmiddellijke ingang opgezegd.${money ? ` Terugbetaling: ${money}, via je oorspronkelijke betaalmiddel (reken op enkele bankdagen).` : ""}\n`
+        : `We verwerken je verzoek, en een eventuele terugbetaling, binnen 14 dagen via je oorspronkelijke betaalmiddel.\n`)
+      + `\nVragen: ${CONTACT_EMAIL}.\n\n${LEGAL.publisher || SITE_NAME}`
+    : fr
     ? `Bonjour ${input.name},\n\nNous accusons réception de votre rétractation.\n\nContenu de votre déclaration :\n« Je me rétracte du contrat suivant : ${input.contract} »\nNom : ${input.name}\nE-mail : ${input.email}\nEnvoyée le : ${when} (heure de Bruxelles)\nRéférence : ${id}\n\n`
       + (status === "auto"
         ? `Votre abonnement est résilié dès maintenant.${money ? ` Remboursement : ${money}, sur le moyen de paiement utilisé (délai bancaire de quelques jours).` : ""}\n`
@@ -107,7 +114,7 @@ export async function recordWithdrawal(input: { playerId: string | null; name: s
         ? `Your subscription is cancelled with immediate effect.${money ? ` Refund: ${money}, to the original payment method (allow a few banking days).` : ""}\n`
         : `We will process your request and any refund within 14 days, to the original payment method.\n`)
       + `\nQuestions: ${CONTACT_EMAIL}.\n\n${LEGAL.publisher || SITE_NAME}`;
-  const mailed = await sendMail(input.email, fr ? `Accusé de réception de votre rétractation — ${SITE_NAME}` : `Withdrawal acknowledgement — ${SITE_NAME}`, text);
+  const mailed = await sendMail(input.email, fr ? `Accusé de réception de votre rétractation — ${SITE_NAME}` : nl ? `Ontvangstbevestiging van je herroeping — ${SITE_NAME}` : `Withdrawal acknowledgement — ${SITE_NAME}`, text);
   // Copie à l'éditeur, pour qu'aucune demande ne passe inaperçue.
   if (process.env.NODE_ENV === "production") await sendMail(CONTACT_EMAIL, `[Rétractation] ${status} — ${id}`, `${text}\n\nStatut : ${status}${note ? `\nNote : ${note}` : ""}`);
   return { id, at: at.toISOString(), status, refundCents, currency, mailed };

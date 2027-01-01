@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/`, changeFrequency: "daily", priority: 1 },
     { url: `${SITE_URL}/jeux`, changeFrequency: "weekly", priority: 0.8 },
     ...GAME_ORDER.map((g) => ({ url: `${SITE_URL}/jeux/${g}`, changeFrequency: "daily" as const, priority: 0.7 })),
-    ...["/", "/jeux", ...GAME_ORDER.map((g) => `/jeux/${g}`), "/a-propos", "/premium"].map((p) => ({ url: `${SITE_URL}${p}?lang=fr`, priority: 0.6 })),
+    ...["fr", "nl"].flatMap((l) => ["/", "/jeux", ...GAME_ORDER.map((g) => `/jeux/${g}`), "/a-propos", "/premium"].map((p) => ({ url: `${SITE_URL}${p}?lang=${l}`, priority: 0.6 }))),
     { url: `${SITE_URL}/presse`, priority: 0.3 },
     { url: `${SITE_URL}/classement`, changeFrequency: "hourly", priority: 0.6 },
     { url: `${SITE_URL}/archives`, changeFrequency: "daily", priority: 0.6 },

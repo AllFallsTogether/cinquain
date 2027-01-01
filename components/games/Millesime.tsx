@@ -1,11 +1,12 @@
 "use client";
+import { intlLocale, tr, type Locale } from "@/lib/i18n";
 import { useEffect, useRef, useState } from "react";
 import { draft } from "@/lib/client";
 import { Verdict, type GameUIProps } from "./shared";
 import { useT } from "../AppProvider";
 import { sfx } from "@/lib/fx";
 
-export const fmtYear = (y: number, L: string) => (y < 0 ? `${Math.abs(y).toLocaleString(L === "fr" ? "fr-FR" : "en-GB")} ${L === "fr" ? "av. J.-C." : "BC"}` : String(y));
+export const fmtYear = (y: number, L: Locale) => (y < 0 ? `${Math.abs(y).toLocaleString(intlLocale(L as Locale))} ${tr(L, "BC", "av. J.-C.")}` : String(y));
 
 export function MillesimeGame({ pub, gs, round, date, mode, submit, onNext, isLast, community, fresh }: GameUIProps) {
   const { t, L } = useT();
@@ -74,7 +75,7 @@ export function MillesimeGame({ pub, gs, round, date, mode, submit, onNext, isLa
       ) : (
         <Verdict acc={st.acc ?? 0} onNext={onNext} isLast={isLast} community={community[round]} fresh={fresh}
           nearMiss={(() => { const off = Math.abs(shown - rv.year); return off > 0 && (st.acc ?? 0) >= 0.85 && (st.acc ?? 0) < 1 ? t(`Only ${off} year${off > 1 ? "s" : ""} off!`, `Seulement ${off} an${off > 1 ? "s" : ""} d'écart !`) : null; })()}
-          extra={<p className="small" style={{ marginTop: 10 }}><b>{rv.display}</b> · {t("you", "vous")} : {fmtYear(shown, L)} · {t("off by", "écart")} {Math.abs(shown - rv.year).toLocaleString(L === "fr" ? "fr-FR" : "en-GB")} {t("yrs", "ans")}</p>}>
+          extra={<p className="small" style={{ marginTop: 10 }}><b>{rv.display}</b> · {t("you", "vous")} : {fmtYear(shown, L)} · {t("off by", "écart")} {Math.abs(shown - rv.year).toLocaleString(intlLocale(L as Locale))} {t("yrs", "ans")}</p>}>
           {rv.context}
         </Verdict>
       )}

@@ -61,9 +61,9 @@ export function PrismeGame({ pub, gs, round, date, mode, start, submit, onNext, 
     const [th, ts, tv] = rgbToHsv(fromHex(rv.hex)), [mh, ms, mv] = rgbToHsv(fromHex(mine));
     const dh = ((mh - th + 540) % 360) - 180;
     const tips: string[] = [];
-    if (Math.abs(dh) > 12 && ts > 15) tips.push(t(`hue ${dh > 0 ? "too far" : "not far enough"} along the strip`, `teinte trop ${dh > 0 ? "loin" : "tôt"} sur la bande`));
-    if (Math.abs(ms - ts) > 12) tips.push(t(ms > ts ? "too saturated" : "too washed out", ms > ts ? "trop saturée" : "trop terne"));
-    if (Math.abs(mv - tv) > 12) tips.push(t(mv > tv ? "too bright" : "too dark", mv > tv ? "trop claire" : "trop sombre"));
+    if (Math.abs(dh) > 12 && ts > 15) tips.push(dh > 0 ? t("hue too far along the strip", "teinte trop loin sur la bande") : t("hue not far enough along the strip", "teinte trop tôt sur la bande"));
+    if (Math.abs(ms - ts) > 12) tips.push(ms > ts ? t("too saturated", "trop saturée") : t("too washed out", "trop terne"));
+    if (Math.abs(mv - tv) > 12) tips.push(mv > tv ? t("too bright", "trop claire") : t("too dark", "trop sombre"));
     return (
       <div>
         <p className="prompt">{t("How close was your colour?", "Votre couleur était-elle fidèle ?")}</p>

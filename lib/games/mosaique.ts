@@ -1,3 +1,4 @@
+import { pair } from "../i18n";
 import type { Locale } from "../i18n";
 import { clamp01, type GameModule } from "./types";
 
@@ -37,7 +38,7 @@ export const mosaique: GameModule<MosaiqueFull, MosaiquePublic, number[], Mosaiq
     const hits = answer.filter((x) => cells.has(x)).length;
     return { done: true, acc: clamp01((hits - (answer.length - hits)) / cells.size), feedback: { hits } };
   },
-  reveal: (f, round, L: Locale = "en") => ({ cells: f.rounds[round].cells, context: (CONTEXT[round] ?? CONTEXT[0])[L === "fr" ? 1 : 0] }),
+  reveal: (f, round, L: Locale = "en") => ({ cells: f.rounds[round].cells, context: pair(L, (CONTEXT[round] ?? CONTEXT[0])) }),
   verify(f) {
     const w: string[] = [];
     if (f.rounds.length !== 3) w.push("Mosaïque doit compter 3 manches.");

@@ -1,3 +1,4 @@
+import { pair, tr } from "../i18n";
 import { colorAccuracy, colorName, deltaE, fromHex, hslToRgb, isHex, toHex, type RGB } from "./color";
 import { clamp01, type GameModule } from "./types";
 import type { Locale } from "../i18n";
@@ -28,9 +29,9 @@ const CONTEXT: Record<PrismeKind, [string, string]> = {
 
 export function prismeHint(kind: PrismeKind, L: Locale) {
   const fr = L === "fr";
-  if (kind === "vif") return fr ? "Une couleur franche. Retenez-la bien." : "A bold colour. Take it in.";
-  if (kind === "doux") return fr ? "Une teinte douce : attention aux nuances." : "A soft shade: watch the subtleties.";
-  return fr ? "Un éclair. Soyez rapide." : "A flash. Be quick.";
+  if (kind === "vif") return tr(L, "A bold colour. Take it in.", "Une couleur franche. Retenez-la bien.");
+  if (kind === "doux") return tr(L, "A soft shade: watch the subtleties.", "Une teinte douce : attention aux nuances.");
+  return tr(L, "A flash. Be quick.", "Un éclair. Soyez rapide.");
 }
 
 export const prisme: GameModule<PrismeFull, PrismePublic, string, PrismeReveal> = {
@@ -56,7 +57,7 @@ export const prisme: GameModule<PrismeFull, PrismePublic, string, PrismeReveal> 
   },
   reveal(f, round, L = "en") {
     const r = f.rounds[round];
-    return { hex: r.hex, name: colorName(fromHex(r.hex), L), context: CONTEXT[r.kind][L === "fr" ? 1 : 0] };
+    return { hex: r.hex, name: colorName(fromHex(r.hex), L), context: pair(L, CONTEXT[r.kind]) };
   },
   verify(f) {
     const w: string[] = [];

@@ -23,7 +23,7 @@ export default async function Home() {
   const stats = await dayStats(s.date).catch(() => null);
   const yesterday = addDays(s.date, -1);
   const ld = [
-    { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: SITE_URL, inLanguage: ["en", "fr"], description: SITE_TAGLINE[L] },
+    { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: SITE_URL, inLanguage: ["en", "fr", "nl"], description: SITE_TAGLINE[L] },
     { "@context": "https://schema.org", "@type": "Organization", name: SITE_NAME, url: SITE_URL, logo: `${SITE_URL}/press/cinquain-mark.png`, email: CONTACT_EMAIL },
   ];
   return (

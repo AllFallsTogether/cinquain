@@ -37,7 +37,7 @@ Une **6ᵉ famille**, *Logique* (une déduction courte et une seule solution, g�
 | Chaque trimestre | Un **nouveau jeu** dans une famille, annoncé une semaine à l'avance (vidéo TikTok « nouveau jeu lundi ») | `lib/games/*` |
 | Événements | Éditions spéciales : nouvel an, fête nationale, coupe du monde. Le contenu est choisi à la main dans l'admin (édition du JSON d'un jour) | `/admin/jour/…` |
 
-✅ `/nouveautes` lit `lib/changelog.ts`. Ajouter une entrée en tête du tableau, en anglais et en français, à chaque mise en production. Le lien se trouve dans le pied de page et dans le sitemap.
+✅ `/nouveautes` lit `lib/changelog.ts`. Ajouter une entrée en tête du tableau, en anglais et en français (et en néerlandais via le champ `nl`, sinon l'anglais s'affiche), à chaque mise en production. Le lien se trouve dans le pied de page et dans le sitemap.
 
 **Règle d'or** : ne jamais modifier une édition passée ni le `SEED_SECRET`. Les journées figées en base restent stables, quelles que soient les évolutions du code.
 
